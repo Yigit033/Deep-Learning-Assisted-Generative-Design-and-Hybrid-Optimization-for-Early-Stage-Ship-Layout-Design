@@ -85,3 +85,6 @@ Timeline depends on data access, supervisor and solver runtime; no dates or outc
 ## 8. Claim boundaries
 
 Current deliverables are research planning only. No code, acquired dataset, trained model, benchmark or verified improvement exists. Do not claim full-ship layout automation, regulatory compliance, guaranteed global optimality, industrial readiness or first-ever novelty. Research is successful when the hypothesis is evaluated rigorously, even if it is rejected.
+
+## 2026-12-07 evidence update
+The [focused review](RESEARCH_EVIDENCE.md) supports explicit path-based access proxies and controlled comparison; it does not establish novelty. Phase 1 begins with R0, a reduced classical reference. No learning benefit is asserted.

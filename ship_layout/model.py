@@ -1,0 +1,157 @@
+"""Strict integer-grid scenario contract; no external dependencies."""
+from dataclasses import dataclass
+from math import isfinite
+
+Cell = tuple[int, int]
+Pair = tuple[str, str]
+
+
+def keys(data, required, optional=()):
+    if not isinstance(data, dict):
+        raise ValueError("expected object")
+    missing = set(required) - data.keys()
+    extra = data.keys() - set(required) - set(optional)
+    if missing or extra:
+        raise ValueError(f"missing={sorted(missing)}, unsupported={sorted(extra)}")
+
+
+def integer(x, name, minimum=0):
+    if type(x) is not int or x < minimum:
+        raise ValueError(f"{name} must be integer >= {minimum}")
+    return x
+
+
+def pair(value, name, minimum=0):
+    if not isinstance(value, (list, tuple)) or len(value) != 2:
+        raise ValueError(f"{name} must be a pair")
+    return tuple(integer(x, name, minimum) for x in value)
+
+
+def neighbors(cell):
+    x, y = cell
+    return ((x-1,y), (x+1,y), (x,y-1), (x,y+1))
+
+
+@dataclass(frozen=True)
+class Room:
+    id: str
+    min_area_cells: int
+    shapes: tuple[Cell, ...]
+
+
+@dataclass(frozen=True)
+class Scenario:
+    id: str
+    width: int
+    height: int
+    delta_m: float
+    corridor: frozenset[Cell]
+    blocked: frozenset[Cell]
+    exits: frozenset[Cell]
+    rooms: tuple[Room, ...]
+    relations: tuple[tuple[str,str,int], ...]
+    required: frozenset[Pair]
+    forbidden: frozenset[Pair]
+
+
+@dataclass(frozen=True, order=True)
+class Placement:
+    room_id: str
+    x: int
+    y: int
+    w: int
+    h: int
+    access: Cell
+
+    def cells(self):
+        return frozenset((x,y) for x in range(self.x,self.x+self.w)
+                         for y in range(self.y,self.y+self.h))
+
+
+def distances(corridor, source):
+    """Unweighted 4-neighbor path distances; no diagonal shortcuts."""
+    from collections import deque
+    dist = {source: 0}
+    queue = deque([source])
+    while queue:
+        c = queue.popleft()
+        for n in neighbors(c):
+            if n in corridor and n not in dist:
+                dist[n] = dist[c]+1
+                queue.append(n)
+    return dist
+
+
+def parse_scenario(d):
+    keys(d, ("id","width","height","delta_m","corridor","blocked","exits","rooms",
+             "relations","required","forbidden"))
+    if not isinstance(d["id"], str) or not d["id"].strip():
+        raise ValueError("invalid scenario id")
+    w,h = integer(d["width"],"width",1), integer(d["height"],"height",1)
+    if w*h > 2500:
+        raise ValueError("reference engine supports <=2500 cells")
+    delta = d["delta_m"]
+    if type(delta) not in (int,float) or not isfinite(delta) or delta <= 0:
+        raise ValueError("delta_m must be finite and positive")
+    def cellset(name):
+        raw = d[name]
+        if not isinstance(raw,list):
+            raise ValueError(f"{name} must be a list")
+        cells = [pair(x,name) for x in raw]
+        if len(cells)!=len(set(cells)) or any(x>=w or y>=h for x,y in cells):
+            raise ValueError(f"{name}: duplicate or out-of-bounds cell")
+        return frozenset(cells)
+    corridor, blocked, exits = (cellset(k) for k in ("corridor","blocked","exits"))
+    if not corridor or not exits or not exits <= corridor or corridor & blocked:
+        raise ValueError("invalid corridor, exits or blocked cells")
+    if len(distances(corridor,min(exits))) != len(corridor):
+        raise ValueError("corridor must be connected")
+    if not isinstance(d["rooms"], list) or not 1 <= len(d["rooms"]) <= 20:
+        raise ValueError("reference engine supports 1..20 rooms")
+    rooms = []
+    for r in d["rooms"]:
+        keys(r, ("id","min_area_cells","shapes"))
+        rid = r["id"]
+        if not isinstance(rid,str) or not rid.strip():
+            raise ValueError("invalid room id")
+        area = integer(r["min_area_cells"],"min_area_cells",1)
+        if not isinstance(r["shapes"], list) or not 1 <= len(r["shapes"]) <= 16:
+            raise ValueError("expected 1..16 allowed shapes")
+        shapes = tuple(sorted(set(pair(s,"shape",1) for s in r["shapes"])))
+        if any(a*b < area for a,b in shapes):
+            raise ValueError(f"{rid}: shape below minimum area")
+        rooms.append(Room(rid,area,shapes))
+    ids = {r.id for r in rooms}
+    if len(ids)!=len(rooms):
+        raise ValueError("duplicate room id")
+    def edge(a,b):
+        if not isinstance(a,str) or not isinstance(b,str) or a not in ids or b not in ids or a==b:
+            raise ValueError("invalid relation endpoints")
+        return tuple(sorted((a,b)))
+    def edges(name):
+        result = []
+        if not isinstance(d[name],list):
+            raise ValueError(f"{name} must be list")
+        for v in d[name]:
+            if not isinstance(v,list) or len(v)!=2:
+                raise ValueError("invalid adjacency pair")
+            result.append(edge(*v))
+        if len(set(result))!=len(result):
+            raise ValueError("duplicate adjacency")
+        return frozenset(result)
+    required,forbidden = edges("required"),edges("forbidden")
+    if required & forbidden:
+        raise ValueError("contradictory adjacency")
+    relations=[]
+    if not isinstance(d["relations"],list):
+        raise ValueError("relations must be list")
+    for row in d["relations"]:
+        if not isinstance(row,list) or len(row)!=3:
+            raise ValueError("invalid weighted relation")
+        a,b = edge(row[0],row[1])
+        relations.append((a,b,integer(row[2],"weight")))
+    if len({(a,b) for a,b,_ in relations}) != len(relations):
+        raise ValueError("duplicate weighted relation")
+    return Scenario(d["id"],w,h,float(delta),corridor,blocked,exits,
+                    tuple(sorted(rooms,key=lambda r:r.id)),tuple(sorted(relations)),
+                    required,forbidden)

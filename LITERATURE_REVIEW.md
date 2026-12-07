@@ -75,3 +75,6 @@ Priority order: L01 → L05/L06/L07 → L02/L03/L04 → L08/L09 → L10/L11/L13 
 - [ ] Update the [research gap](RESEARCH_GAP.md) if prior art overlaps.
 
 **Conclusion:** The literature supports feasibility of the research direction, not superiority of the proposed model. No novel algorithm or measured improvement has yet been demonstrated.
+
+## 2026-12-07 follow-up
+See [RESEARCH_EVIDENCE.md](RESEARCH_EVIDENCE.md) for focused full-text findings, source-access limitations and implementation decisions. The initial evidence table above remains a scoping record; systematic review is outstanding.

@@ -1,0 +1,182 @@
+{
+  "id": "synthetic-civilian-service-deck-001",
+  "width": 12,
+  "height": 7,
+  "delta_m": 0.5,
+  "corridor": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      11,
+      3
+    ]
+  ],
+  "blocked": [
+    [
+      11,
+      0
+    ],
+    [
+      11,
+      6
+    ]
+  ],
+  "exits": [
+    [
+      0,
+      3
+    ],
+    [
+      11,
+      3
+    ]
+  ],
+  "rooms": [
+    {
+      "id": "cabin_a",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cabin_b",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cabin_c",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "office",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mess",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "galley",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "store",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "washroom",
+      "min_area_cells": 4,
+      "shapes": [
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ],
+  "relations": [
+    [
+      "mess",
+      "galley",
+      5
+    ],
+    [
+      "cabin_a",
+      "cabin_b",
+      2
+    ],
+    [
+      "cabin_b",
+      "cabin_c",
+      2
+    ],
+    [
+      "office",
+      "store",
+      1
+    ]
+  ],
+  "required": [],
+  "forbidden": []
+}

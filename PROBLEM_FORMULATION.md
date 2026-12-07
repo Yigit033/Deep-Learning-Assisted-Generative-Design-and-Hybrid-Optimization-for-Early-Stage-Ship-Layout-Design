@@ -96,3 +96,6 @@ Illustrative target: ≥20% median reduction in time to first feasible on held-o
 - [ ] Freeze protocol; compare; document negative results as valid findings.
 
 All parameters and choices here are provisional proposals. No implementation, simulation or result is asserted.
+
+## 2026-12-07 executable specification
+[PROTOTYPE_SPEC.md](PROTOTYPE_SPEC.md) freezes v0.2 for the first dependency-free finite-grid reference engine. It narrows the implementation to supported discrete constraints, fixed connected circulation, integer objectives and bounded/exhaustive status semantics. The broader formulation remains future research scope, not implemented functionality.
