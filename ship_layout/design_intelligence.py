@@ -143,7 +143,7 @@ def build(c,archive,pool,raw_preferences):
         contribution={v:prefs["weights"][v]*m["losses"][v] for v in CRITERIA}
         rows.append({"id":did,"layout_sha256":k,"pareto_representative":k in front,
                      "dominated_on_original_objectives":any(dominates(p,q) for p,_ in archive),
-                     "origin_method":method,"observed_s":t,"assessment":m,"placements":[asdict(p) for p in l],
+                     "origin_method":method,"observed_s":t,"assessment":m,"placements":[{**asdict(p),"access":list(p.access)} for p in l],
                      "preference_loss":sum(contribution.values()),"weighted_loss_contributions":contribution})
         layouts[did]=l
     rows.sort(key=lambda r:(r["preference_loss"],r["layout_sha256"]))

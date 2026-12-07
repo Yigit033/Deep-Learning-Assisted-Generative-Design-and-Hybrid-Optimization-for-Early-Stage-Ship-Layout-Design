@@ -10,3 +10,5 @@ Run:
 python -m ship_layout.concept_project examples/concept_project_24_network.json --output results/intelligence24 --seconds 35 --strategy repair --models results/network-learning --trusted-models --preferences examples/design_preferences.json
 ```
 Classical without model options. No preference option means unchanged legacy pipeline and benchmark. CI full 146 tests, two actual 24/32-room AI repair product runs, independently recomputed assessment and diversity, DXF roundtrip and bundle hashes. Pending execution at integration; no real-vessel admission. P0.8 matched 40 runs still in progress when started. Next: verify results then freeze scientific protocol and build UI around measured outputs, not endless feature expansion.
+
+P0.8 upstream closure: 40/40 matched runs, 140 tests, 100 CAD representatives. Classical repair strongest .835015, AI repair .794669. P0.9 AI repair runs are integration demonstrations, not promotion of weaker model. Explicit classical mode supported. Final scientific validation must include classical repair.

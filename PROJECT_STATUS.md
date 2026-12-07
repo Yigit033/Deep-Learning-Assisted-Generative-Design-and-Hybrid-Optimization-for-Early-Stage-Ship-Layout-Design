@@ -119,3 +119,5 @@ P0.7 and V3.1 upstream evidence closed: 135 full tests, 648 network rows and fou
 
 ## P0.9 design intelligence
 P0.8 full 140-test gate succeeded in CI step; matched 40-run benchmark pending at inspection. Opt-in physical area accounting, relationship/path and room/zone margin reports, fixed-scale preference ranking, bounded observed candidate pool and geometry-IoU diverse shortlist implemented. Audited supplemental DXF/SVG, HTML/JSON/CSV. Original optimizer objectives, archive and model defaults unchanged. 146-test full gate and actual 24/32 room intelligent CAD reports pending. See DESIGN_INTELLIGENCE.md. No real deck admission.
+
+P0.8 verified CI 47834664371: 140/140 zero skips, 40 runs, 100 audited CAD representatives. Classical repair HV .835015 vs AI repair .794669, NSGA .765510, legacy AI .753866, legacy classical .746734. AI repair beats NSGA 7/8 but loses to same classical repair 6/8. No learned superiority. P0.9 fixes JSON-native access coordinate serialization for intelligence roundtrip; complete gate pending.
