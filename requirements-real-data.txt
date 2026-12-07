@@ -1,2 +1,3 @@
-# Direct dependency for optional CAD inventory; full transitive lock pending.
+# Direct pins; full transitive lock remains outstanding.
 ezdxf==1.4.2
+shapely==2.1.2

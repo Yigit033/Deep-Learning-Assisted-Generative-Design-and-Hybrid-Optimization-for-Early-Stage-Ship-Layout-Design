@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.13 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.14 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -32,4 +32,9 @@ Product readiness and thesis readiness are separate gates. A credible master's t
 
 ## P5.3 update
 Opt-in exact feature reuse and graph batching verified: 50 tests, 144 paired runs, fixed-branch endpoint parity. Original path remains default for protocol continuity. Adaptive model selection and retraining deferred. Real-data gate remains critical.
-\n## P6.1 update\nPinned Gunnerus metadata inspected (5 levels, 38 entries, 17 reported areas). Non-commercial research intake added; inspect Real civilian reference audit CI for actual DXF acquisition. No verified room polygons or new training labels. See REAL_DATA_ACQUISITION.md.\n
+
+## P6.1 update
+Pinned Gunnerus metadata inspected (5 levels, 38 entries, 17 reported areas). Non-commercial research intake added; inspect Real civilian reference audit CI for actual DXF acquisition. No verified room polygons or new training labels. See REAL_DATA_ACQUISITION.md.
+
+## P6.2 update
+P6.1 real DXF acquisition verified. Metric polygon validator and explicit CAD selection extraction implemented, plus actual drawing survey CI. No verified real deck geometry, no training admission. See METRIC_GEOMETRY.md for review gates.
