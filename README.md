@@ -108,3 +108,6 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [P6.5d.3 gated learning curve](LEARNING_CURVE.md): nested geometry-component data scaling, 48 training runs planned; real-area short-budget failures documented.
 
 - [P6.6 adaptive engine](ADAPTIVE_ENGINE.md): first-feasible local ordering, bounded AI shortlist, exact geometry cache and 408 matched stress runs planned.
+
+- [V3.1 sampling repair](V31_SAMPLING_REPAIR.md): gated retraining, original V3 retained.
+- [Real geometry validation](REAL_GEOMETRY_VALIDATION.md): source-grounded evidence and explicit independent validation blockers.
