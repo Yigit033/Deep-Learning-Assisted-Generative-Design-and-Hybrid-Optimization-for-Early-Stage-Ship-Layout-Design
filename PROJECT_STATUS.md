@@ -59,3 +59,6 @@ Implemented declared synthetic engineering rules integrated into hybrid candidat
 
 ## P6.3b update
 Common engineering domains integrated in classical comparators and expert sampling. Fixed P6.3 test fixture; exact controls, five-method pilot and label certificate checks in CI. No new training or real geometry admission.
+
+## P6.4 update
+P6.3b CI passed (84 executed tests, 3 graph skips). Metric synthetic dataset generator and separate split artifacts implemented; inspect CI for measured counts and readiness. No real calibration or new training. See METRIC_DATASET.md.
