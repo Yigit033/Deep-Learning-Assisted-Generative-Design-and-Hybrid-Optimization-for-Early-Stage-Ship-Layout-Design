@@ -1,0 +1,64 @@
+name: Engineering-aware ML and GNN training
+on:
+  push:
+    paths:
+      - 'ship_layout/metric_training.py'
+      - 'tests/test_metric_training.py'
+      - '.github/workflows/metric-training.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  training:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Full dependency tests, zero skips
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<99: raise SystemExit("Full dependency gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v2-development
+          run-id: 47809450304
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: engineering-aware-development-features
+          run-id: 47812204963
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/engineering-features
+      - run: python -m ship_layout.metric_training --dataset data/processed/metric-v2 --features results/engineering-features
+      - name: Verify training artifacts
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path("results/metric-training")
+          d=json.loads((p/"report.json").read_text())
+          assert len(d["gnn"]["runs"])==9 and d["train_actions"]==1082 and d["validation_actions"]==247
+          assert not d["holdout_files_read"] and d["real_vessel_training_actions"]==0
+          assert hashlib.sha256((p/"metric-ml.joblib").read_bytes()).hexdigest()==d["ml"]["sha256"]
+          assert hashlib.sha256((p/"metric-gnn.pt").read_bytes()).hexdigest()==d["gnn"]["checkpoint_sha256"]
+          print("Metric training artifacts verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-engineering-trained-development
+          path: results/metric-training/

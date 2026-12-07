@@ -73,3 +73,6 @@ V2 dataset CI succeeded: 72 scenarios, 1645 labels, 34 geometry components, zero
 
 ## Full feature QA and independent reference sourcing
 Previous PyG test passed, 1329 feature rows generated; final CI failed on malformed shell quote. Fixed report check, required full pinned dependencies/no skips, added batched message passing and full vector/graph parity + tensor checks. New CI pending. Eight real-vessel references catalogued; Polarstern licensed raster and Aurora technical PDF inspected via web. No new training admission. See EXTERNAL_DATA_PLAN.md and data/reference_registry.json.
+
+## P6.5a
+Full feature CI 47812204963 passed 98/98 zero skips and 1329 parity/tensor checks. New frozen-data ML and GNN development training workflow added, check actual CI before claiming completion. No real-vessel training or online performance evidence yet.
