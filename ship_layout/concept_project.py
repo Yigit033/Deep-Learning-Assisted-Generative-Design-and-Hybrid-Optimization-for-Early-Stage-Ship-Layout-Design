@@ -38,7 +38,7 @@ def compile_project(project):
         raise ValueError("room minimum areas exceed grid capacity")
     return c
 
-def generate(project,seconds,seed,models=None,*,strategy="legacy"):
+def generate(project,seconds,seed,models=None,*,strategy="legacy",design_preferences=None):
     """Sequential multi-start portfolio; same absolute solver deadline across phases."""
     if strategy not in ("legacy","repair","nsga2"):raise ValueError("unknown optimization strategy")
     if strategy=="repair" and project.get("version")!=NETWORK_VERSION:raise ValueError("repair strategy requires network project")
@@ -60,6 +60,10 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy"):
     if strategy=="repair":plan=(("local",.20),("nsga2",.40),("repair",.40))
     elif strategy=="nsga2":plan=(("nsga2",1.),)
     config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if project["version"]==NETWORK_VERSION else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
+    pool=None
+    if design_preferences is not None:
+        from .design_intelligence import ObservedPool,preferences
+        preferences(design_preferences);pool=ObservedPool()
     front={};origins={};phases=[];events=[];first=None
     start=perf_counter();deadline=start+seconds;fraction=0.
     for i,(method,share) in enumerate(plan):
@@ -76,6 +80,7 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy"):
             # Solver callbacks occur only after independent validity checks.
             insert(phase_front,q,layout)
             if first is None:first=t-start
+            if pool is not None:pool.add(q,layout,method,t-start)
             insert(front,q,layout)
             if front.get(q) is layout:
                 origins[q]=method
@@ -122,12 +127,16 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy"):
             "notes":["Search budget excludes compilation, import/model load and final audits/exports. Cooperative deadline, not hard realtime.",
                      "Pareto representatives of observed designs, not global optimality proof. Bounding-box gap is not unused usable area.",
                      "Early learned ranking is experimental. No model benefit asserted from this portfolio."] }
+    if pool is not None:
+        from .design_intelligence import build
+        t=perf_counter();report["design_intelligence"],_=build(c,archive,pool,design_preferences)
+        report["intelligence_s"]=perf_counter()-t
     return c,archive,report
 
-def run(project,output,seconds=10.,seed=7,models=None,*,strategy="legacy"):
+def run(project,output,seconds=10.,seed=7,models=None,*,strategy="legacy",design_preferences=None):
     output=Path(output)
     if output.exists():raise FileExistsError("choose a new output directory")
-    c,archive,report=generate(project,seconds,seed,models,strategy=strategy)
+    c,archive,report=generate(project,seconds,seed,models,strategy=strategy,design_preferences=design_preferences)
     output.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         p=Path(tmp)/"bundle";p.mkdir()
@@ -139,6 +148,23 @@ def run(project,output,seconds=10.,seed=7,models=None,*,strategy="legacy"):
             cols=["id","origin_method","weighted_mean_access_m","bounding_box_gap_m2","room_area_m2","available_area_occupancy"]
             w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
             for row in report["designs"]:w.writerow({k:row[k] for k in cols})
+        if "design_intelligence" in report:
+            from .design_intelligence import html_report
+            from .learning_data import decode_placement
+            intel=report["design_intelligence"];existing={v["id"]:v["exports"] for v in report["designs"]}
+            for row in intel["alternatives"]:
+                did=row["id"]
+                if did in existing:row["exports"]=existing[did]
+                elif did in intel["shortlist_ids"]:
+                    row["exports"]=export_design(c,tuple(map(decode_placement,row["placements"])),p,did)
+            (p/"design-intelligence.json").write_text(json.dumps(intel,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+            (p/"design-intelligence.html").write_text(html_report(intel),encoding="utf-8")
+            with (p/"design-intelligence.csv").open("w",newline="",encoding="utf-8") as f:
+                cols=["id","preference_rank","preference_loss","pareto_representative","dominated_on_original_objectives","unallocated_m2","largest_free_component_m2","weighted_mean_relationship_path_m","max_room_endpoint_path_m"]
+                w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
+                for row in intel["alternatives"]:
+                    data={**row,**row["assessment"]["area"],**row["assessment"]["access"]}
+                    w.writerow({k:data[k] for k in cols})
         report["export_s"]=perf_counter()-start
         (p/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
         manifest={q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in sorted(p.iterdir()) if q.is_file()}
@@ -150,6 +176,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("project",type=Path);p.add_argument("--output",type=Path,required=True)
     p.add_argument("--seconds",type=float,default=10.);p.add_argument("--seed",type=int,default=7)
+    p.add_argument("--preferences",type=Path,help="optional design preference JSON; produces intelligence report and diverse shortlist")
     p.add_argument("--strategy",choices=("legacy","repair","nsga2"),default="legacy")
     p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
     a=p.parse_args();models=None
@@ -162,6 +189,7 @@ def main():
             from .metric_rankers import MetricModels
             models=MetricModels(a.models,trusted=a.trusted_models)
     elif a.trusted_models:p.error("--trusted-models requires --models")
-    r=run(project,a.output,a.seconds,a.seed,models,strategy=a.strategy)
+    prefs=json.loads(a.preferences.read_text(encoding="utf-8")) if a.preferences else None
+    r=run(project,a.output,a.seconds,a.seed,models,strategy=a.strategy,design_preferences=prefs)
     print("CONCEPT_RESULT "+json.dumps({k:r[k] for k in ("room_count","grid_cells","status","search_elapsed_s","first_feasible_s","metrics","phases","designs")},allow_nan=False),flush=True)
 if __name__=="__main__":main()

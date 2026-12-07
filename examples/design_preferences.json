@@ -1,0 +1,12 @@
+{
+  "version": "engineering-intelligence-v1",
+  "weights": {
+    "relationship_access": 0.5,
+    "worst_path_ratio": 0.25,
+    "compactness": 0,
+    "contiguous_reserve": 0.25,
+    "room_occupancy": 0
+  },
+  "shortlist_size": 4,
+  "min_footprint_distance": 0.15
+}

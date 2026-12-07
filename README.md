@@ -119,3 +119,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Network-aware AI](NETWORK_AI.md): mixed room/segment graph, new development training and opt-in network model integration, CI pending. DXF verified; native DWG future adapter.
 
 - [Advanced engineering optimization](ADVANCED_OPTIMIZATION.md): opt-in incumbent-based Pareto repair, AI/classical ablation and audited CAD comparison, v0.34.
+
+- [Engineering design intelligence](DESIGN_INTELLIGENCE.md): physical assessment, user preferences, diverse shortlist and offline CAD comparison report (v0.35, CI pending).
