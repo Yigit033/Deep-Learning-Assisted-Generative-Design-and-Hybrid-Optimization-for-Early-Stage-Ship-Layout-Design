@@ -1,0 +1,25 @@
+name: Licensed real reference acquisition
+on:
+  push:
+    paths:
+      - 'ship_layout/reference_intake.py'
+      - '.github/workflows/reference-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrieve original licensed image
+        run: python -m ship_layout.reference_intake
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polarstern-reference-provenance
+          path: data/processed/reference-intake/polarstern.json
+          retention-days: 30
