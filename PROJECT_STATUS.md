@@ -1,0 +1,29 @@
+# Project status and completion gates
+> v0.9 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+
+## Completed / verified before this commit
+- P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
+- P1–P2: reduced single-deck grid, independent validator, exhaustive oracle, CP-SAT and NSGA-II, five-case paired pilot (30 runs). Mathematical constraints only, no regulatory certification.
+- P3: versioned synthetic generators, grouped splits, action labels, MRV and forward checking, sampled CP audit. v3 pilot: 48 geometry families, 96 scenarios, 480 groups, 2,589 decisions, 28 unknown; ranking and classification pilot gates passed. Difficult cases underrepresented in informative ranking.
+- P4.1: actual ML models trained and validated, ridge/logistic selected; see GNN_PILOT.md for measured metrics. No holdout or real-ship performance evidence.
+
+## Current
+- P4.2: candidate-conditioned GNN, edge-free and tabular neural ablations, three seeds, frozen data, checkpoint and CI. Implementation committed; inspect the corresponding run for measured verification. No graph superiority claim.
+
+## Required work before thesis-grade evidence
+| Gate | Work | Acceptance evidence |
+|---|---|---|
+| R1 (parallel, highest risk) | Acquire rights-cleared civilian GA plans, room schedules, real units and vessel-specific requirements; expert review | Provenance/licensing, verified real examples, frozen lineage holdout, distribution comparison |
+| R2 | Upgrade toy geometry to realistic deck envelope, room dimensions/functions, actual access widths, fixed elements and engineering constraints | Expert-reviewed scenarios, independently validated geometry; no implied SOLAS/class certification |
+| P5 | Shared search controller using heuristic, ridge/logistic and GNN ordering; safe fallback; no hard pruning by model | Same constraints, decoder, budgets; feasibility maintained; actual feature/inference cost and training amortization recorded |
+| P6 | Fresh blinded benchmark, multiple sizes/families/seeds, statistical design and uncertainty | Paired wall-time, censored time-to-feasible, hypervolume, diversity, ablations, OOD and real-reference validation; negative results retained |
+| Academic | Full-text review and closest prior-art comparison, scope and IP agreement | Supervisor-approved research question, frozen hypotheses and methods, reproducible results |
+
+## Required work before an engineering product
+- Geometry: arbitrary deck polygons and exclusions, scale/units, multi-deck allocation, vertical connectivity, realistic functional space schedules. Expand scope only with requirements and validation fixtures.
+- Engineering: vessel-specific rules, weight/CG and stability interfaces where relevant, escape and fire constraints validated with qualified engineers and applicable standards. No automated class approval claim.
+- Platform: canonical schema, solver adapters, job cancellation/progress, durable results, Pareto inspection, interactive scenario editing, 2D/3D visualization and Rhino import/export. Keep frontend separate from solver and validator.
+- Quality: dependency lock, pinned environment, provenance, model/version registry, security review, dataset and model license controls, resource limits, reproducible tests, profiling and real-user acceptance.
+- Deployment: choose local desktop/plugin or web+worker based on actual workflow and IP restrictions. Public repository must not contain confidential vessel plans; review visibility and institutional IP terms.
+
+Product readiness and thesis readiness are separate gates. A credible master's thesis can stop at a rigorously validated single-deck learned-search contribution. A production whole-ship design platform is a substantially larger engineering undertaking. No percent-completion or delivery date is asserted.
