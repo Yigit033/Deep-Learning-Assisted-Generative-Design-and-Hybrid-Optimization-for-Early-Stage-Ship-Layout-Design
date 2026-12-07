@@ -14,12 +14,15 @@ from .dataset import audit_labels
 from .suite import canonical_hash
 from .tabular_features import IncrementalFeatureContext
 
+FROZEN_HASH="8a3d72d84c71f06829a4a9bc89fa5df6b56b4ea2f8204f6d28ac20f0ae0e049a"
+FROZEN_SOURCE="ba9941df795c17650a477ea532ed95743b5cef56"
+
 def load(root,expected_source,*,require_ready=False):
     root=Path(root)
     m=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
     r=json.loads((root/"readiness.json").read_text(encoding="utf-8"))
     h=m["content_sha256"]
-    if m["source_commit"]!=expected_source or canonical_hash({k:v for k,v in m.items() if k not in ("source_commit","python","content_sha256")})!=h or r["dataset_sha256"]!=h:
+    if expected_source!=FROZEN_SOURCE or h!=FROZEN_HASH or m["source_commit"]!=expected_source or canonical_hash({k:v for k,v in m.items() if k not in ("source_commit","python","content_sha256")})!=h or r["dataset_sha256"]!=h:
         raise ValueError("dataset provenance mismatch")
     if m["generator_version"]!=VERSION or m["feature_version"]!=LEGACY_VERSION:
         raise ValueError("unsupported dataset contract")

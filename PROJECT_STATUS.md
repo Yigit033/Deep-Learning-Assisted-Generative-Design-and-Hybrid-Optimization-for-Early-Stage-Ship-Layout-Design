@@ -68,3 +68,5 @@ v1 verified 1140 actions and 97.7% replay agreement, ranking blocked by four nea
 
 ## P6.4.4 update
 Engineering-aware feature contract implemented; 44 tabular, 28 per-node and 4 per-edge fields, shared offline/online encoder, development-only hash-bound audit. New model training remains gated. External source plan updated; no new real vessel admission. See ENGINEERING_FEATURES.md and EXTERNAL_DATA_PLAN.md.
+
+V2 dataset CI succeeded: 72 scenarios, 1645 labels, 34 geometry components, zero near cross-split pairs, both training readiness gates pass. Full engineering feature audit now pinned to its exact dataset hash; pending CI. No new training or real geometry admission.
