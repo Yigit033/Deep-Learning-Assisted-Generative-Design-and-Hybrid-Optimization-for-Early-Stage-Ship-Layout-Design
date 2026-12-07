@@ -6,7 +6,7 @@ from time import perf_counter
 
 from .advanced import compatible
 from .search import _domain,insert
-from .tabular_features import FeatureContext,heuristic
+from .tabular_features import FeatureContext,IncrementalFeatureContext,heuristic
 from .validator import objectives
 
 
@@ -25,7 +25,7 @@ class DeadlineReached(Exception):
 
 
 def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7,
-                 allow_fallback=False):
+                 allow_fallback=False,optimized=False):
     """MRV + forward checking; all policies only reorder existing candidates.
 
     ranker(context, partial, target, candidates, check_deadline) returns one
@@ -71,7 +71,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         p,m,f=a; q,n,_=b
         return compatible(s,p,m,f,q,n)
 
-    def order_candidates(rid,values):
+    def order_candidates(rid,values,domains):
         nonlocal fallback
         check()
         values=list(values)
@@ -89,6 +89,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         work["ranked_candidates"]+=len(values)
         then=perf_counter()
         try:
+            if optimized:
+                ctx.bind(partial,rid,domains,check)
             candidates=tuple(v[0] for v in values)
             if policy=="handcrafted":
                 t=perf_counter()
@@ -137,7 +139,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             work["forward_cuts"]+=1
             return
         rid=min(domains,key=lambda k:(len(domains[k]),-degree[k],k))
-        for item in order_candidates(rid,domains[rid]):
+        for item in order_candidates(rid,domains[rid],domains):
             check()
             if work["attempts"]>=budget:
                 status="BUDGET_EXHAUSTED"
@@ -162,7 +164,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
                     return
     try:
         check()
-        ctx=FeatureContext(s)
+        ctx=(IncrementalFeatureContext if optimized else FeatureContext)(s)
         check()
         degree={r.id:sum(r.id in e for e in s.required|s.forbidden) for r in s.rooms}
         work["setup_s"]=perf_counter()-start

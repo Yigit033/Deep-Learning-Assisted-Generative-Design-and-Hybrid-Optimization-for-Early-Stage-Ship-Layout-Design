@@ -12,9 +12,9 @@ EDGE_DIM=3
 HIDDEN=32
 
 
-def candidate_graph(context,partial,target,candidate,*,tabular=None):
+def candidate_graph(context,partial,target,candidate,*,tabular=None,state_graph=None):
     s=context.s
-    g=graph_features(s,[(p,None,None) for p in partial],target)
+    g=graph_features(s,[(p,None,None) for p in partial],target) if state_graph is None else state_graph
     t=g["target_index"]
     placed={p.room_id:p for p in partial}
     action=[candidate.x/s.width,candidate.y/s.height,candidate.w/s.width,

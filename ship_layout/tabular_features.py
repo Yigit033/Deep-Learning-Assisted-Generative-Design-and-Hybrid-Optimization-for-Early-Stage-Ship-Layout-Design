@@ -30,6 +30,9 @@ class FeatureContext:
         p,m,b=item
         return all(compatible(s,p,m,b,q,n) for q,n,_ in fixed)
     def vector(self,partial,target,candidate):
+        return self._vector(partial,target,candidate)
+
+    def _vector(self,partial,target,candidate,active=None,check=None):
         s=self.s; n=len(s.rooms); area=s.width*s.height
         p=candidate
         if p.room_id!=target or target in {q.room_id for q in partial}:
@@ -38,13 +41,25 @@ class FeatureContext:
         item=self.by_p[p]
         if not self.legal(item,fixed):
             raise ValueError("illegal candidate")
+        if active is not None and (item not in active[target] or set(active)!=set(self.domains)-{q.room_id for q in partial}):
+            raise ValueError('incremental state mismatch')
         with_p=fixed+[item]
         placements=tuple(partial)+(p,)
         chosen={q.room_id for q in placements}
         remaining=[]
         for rid,domain in self.domains.items():
             if rid not in chosen:
-                remaining.append(sum(self.legal(v,with_p) for v in domain)/max(1,len(domain)))
+                if active is None:
+                    count=sum(self.legal(v,with_p) for v in domain)
+                else:
+                    # The controller already removed all placements incompatible
+                    # with the prefix. Only the new candidate needs checking.
+                    count=0
+                    for i,v in enumerate(active[rid]):
+                        if check is not None and i%256==0:
+                            check()
+                        count+=self.legal(v,[item])
+                remaining.append(count/max(1,len(domain)))
         path_norm=max(1,len(s.corridor)-1)*self.total_weight
         incremental=sum(self.weights.get(tuple(sorted((target,q.room_id))),0)*
                         self.paths[p.access][q.access] for q in partial)/path_norm
@@ -61,8 +76,32 @@ class FeatureContext:
                 p.x/s.width,p.y/s.height,p.w/s.width,p.h/s.height,p.access[0]/s.width,p.access[1]/s.height,
                 incremental,gap/area,sum(remaining)/len(remaining) if remaining else 1,
                 min(remaining,default=1),sum(v==0 for v in remaining)/max(1,len(remaining)),
-                sum(self.legal(v,fixed) for v in self.domains[target])/max(1,len(self.domains[target]))]
+                (len(active[target]) if active is not None else sum(self.legal(v,fixed) for v in self.domains[target]))/max(1,len(self.domains[target]))]
         return values
+
+
+class IncrementalFeatureContext(FeatureContext):
+    """Reuse the controller's exact current domains; no persistent/global cache."""
+    optimized=True
+
+    def __init__(self,s):
+        super().__init__(s)
+        self._active=None
+        self._prefix=None
+        self._target=None
+        self._check=None
+
+    def bind(self,partial,target,domains,check):
+        # Controller owns these lists and never mutates them in place.
+        self._prefix=tuple(partial)
+        self._target=target
+        self._active=domains
+        self._check=check
+
+    def vector(self,partial,target,candidate):
+        if tuple(partial)!=self._prefix or target!=self._target or self._active is None:
+            raise ValueError("feature context not bound to current search state")
+        return self._vector(partial,target,candidate,self._active,self._check)
 
 
 def heuristic(values):

@@ -60,14 +60,19 @@ class GraphRanker:
         import torch
         from torch_geometric.loader import DataLoader
         from .graph_learning import candidate_graph
+        from .learning_data import graph_features
+        from torch_geometric.data import Batch
         start=perf_counter(); graphs=[]
+        optimized=getattr(ctx,'optimized',False)
+        state_graph=graph_features(ctx.s,[(p,None,None) for p in partial],target) if optimized else None
         for p in candidates:
             check()
-            graphs.append(candidate_graph(ctx,partial,target,p))
+            graphs.append(candidate_graph(ctx,partial,target,p,state_graph=state_graph))
         feature=perf_counter()-start
         start=perf_counter(); scores=[]
         with torch.inference_mode():
-            for batch in DataLoader(graphs,batch_size=64,shuffle=False):
+            batches=(Batch.from_data_list(graphs[i:i+64]) for i in range(0,len(graphs),64)) if optimized else DataLoader(graphs,batch_size=64,shuffle=False)
+            for batch in batches:
                 check()
                 c,l=self.model(batch)
                 p=torch.sigmoid(l)

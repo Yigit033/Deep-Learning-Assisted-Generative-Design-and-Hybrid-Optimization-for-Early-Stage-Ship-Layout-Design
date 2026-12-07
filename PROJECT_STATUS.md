@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.11 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.12 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -29,3 +29,6 @@
 - Deployment: choose local desktop/plugin or web+worker based on actual workflow and IP restrictions. Public repository must not contain confidential vessel plans; review visibility and institutional IP terms.
 
 Product readiness and thesis readiness are separate gates. A credible master's thesis can stop at a rigorously validated single-deck learned-search contribution. A production whole-ship design platform is a substantially larger engineering undertaking. No percent-completion or delivery date is asserted.
+
+## P5.3 update
+Opt-in exact feature reuse and graph batching implemented; 144 paired development runs configured. Original path remains the default pending parity and timing verification. Adaptive model selection and retraining deferred. Real-data gate remains critical.
