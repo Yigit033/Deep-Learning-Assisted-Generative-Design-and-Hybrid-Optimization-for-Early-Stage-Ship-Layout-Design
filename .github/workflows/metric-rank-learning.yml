@@ -1,0 +1,87 @@
+name: Grouped GNN ranking and online ablations
+on:
+  push:
+    paths:
+      - 'ship_layout/metric_rank_learning.py'
+      - 'ship_layout/metric_rank_benchmark.py'
+      - 'tests/test_metric_rank_learning.py'
+      - '.github/workflows/metric-rank-learning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Full tests without skips
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<105: raise SystemExit("Full test gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v2-development
+          run-id: 47809450304
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: engineering-aware-development-features
+          run-id: 47812204963
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/engineering-features
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-engineering-trained-development
+          run-id: 47813711770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/metric-training
+      - run: python -m ship_layout.metric_rank_learning
+      - name: Preserve verified training outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: metric-grouped-rank-training
+          path: results/metric-rank-learning/
+      - run: python -m ship_layout.metric_rank_benchmark
+      - name: Check paired experiment and hashes
+        run: |
+          python - <<'PY'
+          import json,hashlib,csv
+          from pathlib import Path
+          from ship_layout.suite import canonical_hash
+          p=Path("results/metric-rank-learning")
+          t=json.loads((p/"training.json").read_text())
+          b=json.loads((p/"benchmark.json").read_text())
+          assert len(t["runs"])==12 and len(t["checkpoint_sha256"])==4
+          assert t["train_actions"]==1082 and t["validation_actions"]==247
+          assert len(b["runs"])==230 and len(b["summary"])==23
+          assert sum(r["kind"]=="wall" for r in b["runs"])==160
+          assert sum(r["kind"]=="branches" for r in b["runs"])==70
+          assert all(x["audit"]["engineering_pass"] for r in b["runs"] for x in r["archive"])
+          assert all(e["elapsed_s"]<=r["limit"] for r in b["runs"] if r["kind"]=="wall" for e in r["incumbent_events"])
+          assert all(x["passed"] and x["actions"]==247 for x in b["new_prediction_replay"].values())
+          assert t["protocol_sha256"]==canonical_hash(t["protocol"]) and b["protocol_sha256"]==canonical_hash(b["protocol"])
+          assert not t["holdout_files_read"] and not b["holdout_files_read"] and not b["real_vessel_geometry_used"]
+          assert all(hashlib.sha256((p/(k+".pt")).read_bytes()).hexdigest()==v for k,v in t["checkpoint_sha256"].items())
+          assert len(list(csv.DictReader((p/"runs.csv").open())))==230 and len(list((p/"previews").glob("*.svg")))==40
+          print("12 training runs, 230 paired online runs, 40 previews verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-grouped-rank-development
+          path: results/metric-rank-learning/

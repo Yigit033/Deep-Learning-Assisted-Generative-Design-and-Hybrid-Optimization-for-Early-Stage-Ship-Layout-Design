@@ -2,7 +2,7 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.25
+## Current milestone — v0.26
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
@@ -100,3 +100,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [P6.5a metric development training](METRIC_TRAINING.md): fixed protocol, frozen synthetic data, no holdout reads; check CI.
 
 - [P6.5b matched-budget metric benchmark](METRIC_BENCHMARK.md): new rankers, timed Pareto archive, 220 paired runs planned, see CI for actual outcomes.
+
+- [P6.5c grouped neural ranking](METRIC_RANK_LEARNING.md): fixed ranking objective/architecture ablations and 230 online paired runs planned; v0.25 baseline verified.

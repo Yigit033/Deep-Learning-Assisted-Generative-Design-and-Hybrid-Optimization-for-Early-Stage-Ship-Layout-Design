@@ -81,3 +81,6 @@ P6.5a CI succeeded: 99 tests no skips, nine neural runs, paired ranking 0.766222
 
 ## P6.5b
 Frozen metric model adapters and shared GINE architecture implemented. Timed Pareto observer, 220 paired development runs, independent audits, 40 SVG previews, JSON/CSV. Full CI pending; no claimed improvement, no held-out or real-vessel geometry. See METRIC_BENCHMARK.md.
+
+## P6.5b verified / P6.5c implementation
+220/220 benchmark runs, 102/102 tests, 283 retained layouts, 40 previews. Pairwise highest HV at 0.5s, NSGA-II highest at 2s; GNN not competitive. P6.5c grouped ordinal training, matched pointwise and graph/MLP controls plus 230 online paired runs implemented; CI pending. No new real data or held-out access. See METRIC_BENCHMARK.md and METRIC_RANK_LEARNING.md.
