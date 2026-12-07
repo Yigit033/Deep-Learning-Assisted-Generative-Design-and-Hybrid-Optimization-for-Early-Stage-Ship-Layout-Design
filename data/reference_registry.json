@@ -49,10 +49,16 @@
       "source": "https://bio.au.dk/fileadmin/aar.au.dk/Billeder/Forskning/Forskningsinfrastruktur/AURORA/1230-01-01_A_General_Arrangement.pdf",
       "license": "unconfirmed",
       "format": "PDF",
-      "status": "public_reference_download_requested",
+      "status": "acquired_in_ci",
       "metric_review": false,
       "training_allowed": false,
-      "notes": "Drawing 1230-01-01 A, 2012, 1:100, 500 mm frames, 28 m LOA. Rights request needed; not yet downloaded into project."
+      "notes": "Drawing 1230-01-01 A, 2012, 1:100, 500 mm frames, 28 m LOA. Rights request needed; not yet downloaded into project. Bytes acquired in ephemeral CI; provenance retained, not training-admitted.",
+      "acquisition": {
+        "run_id": 47813925369,
+        "artifact_id": 16056907156,
+        "bytes": 468937,
+        "sha256": "e29da4aac0bb1532e7c243997dbc4a426b16f25934fe303810996db970b783c2"
+      }
     },
     {
       "id": "skagerak",
@@ -129,12 +135,18 @@
       "asset": "https://upload.wikimedia.org/wikipedia/commons/2/26/InsideScillonianIIIorientation.jpg",
       "license": "CC0 1.0 (uploader's photograph; underlying signage rights not independently verified)",
       "format": "JPEG",
-      "status": "download_requested",
+      "status": "acquired_in_ci",
       "metric_review": false,
       "training_allowed": false,
-      "notes": "Orientation photograph, not a dimensional drawing; reference only.",
+      "notes": "Orientation photograph, not a dimensional drawing; reference only. Bytes acquired in ephemeral CI; provenance retained, not training-admitted.",
       "sha1": "7ec2c4c58ee611e1fb18e4c5c4b3ab02738283e2",
-      "bytes": 307550
+      "bytes": 307550,
+      "acquisition": {
+        "run_id": 47813925369,
+        "artifact_id": 16056907156,
+        "bytes": 307550,
+        "sha256": "cc5a7492d9d56b24f26c42a153032e4c51841e2311b7d622fd090489c6c7fcba"
+      }
     },
     {
       "id": "eureka",
@@ -145,10 +157,16 @@
       "asset": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Hurricane_Deck%2C_Passenger_Deck%2C_Main_Deck_Repairs_-_Ferry_EUREKA%2C_Hyde_Street_Pier%2C_San_Francisco%2C_San_Francisco_County%2C_CA_HAER_CAL%2C38-SANFRA%2C194-_%28sheet_4_of_5%29.tif",
       "license": "US public domain (NPS official work)",
       "format": "TIFF",
-      "status": "download_requested",
+      "status": "acquired_in_ci",
       "metric_review": false,
       "training_allowed": false,
-      "notes": "1998 HAER CA-59 sheet 4, historical passenger deck; 17718 x 13632 px. Not contemporary design training data."
+      "notes": "1998 HAER CA-59 sheet 4, historical passenger deck; 17718 x 13632 px. Not contemporary design training data. Bytes acquired in ephemeral CI; provenance retained, not training-admitted.",
+      "acquisition": {
+        "run_id": 47813925369,
+        "artifact_id": 16056907156,
+        "bytes": 1195004,
+        "sha256": "3d1335181c7664836c86e973c055cf035467da10f63ebd3fb524dfdb7785bcb7"
+      }
     }
   ]
 }

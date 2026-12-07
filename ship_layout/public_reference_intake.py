@@ -26,6 +26,8 @@ def run(registry_path=Path("data/reference_registry.json"),out=Path("data/raw/pu
                 if not raw.startswith(b"%PDF-") or b"%%EOF" not in raw[-4096:]:raise ValueError("expected PDF")
                 ext="pdf"
             else:raise ValueError("unsupported format")
+            expected=r.get("acquisition",{}).get("sha256")
+            if expected is not None and hashlib.sha256(raw).hexdigest()!=expected:raise ValueError("asset changed since verified acquisition")
             (out/(r["id"]+"."+ext)).write_bytes(raw)
             item.update(asset_retrieved=True,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
         except (OSError,ValueError) as exc:
