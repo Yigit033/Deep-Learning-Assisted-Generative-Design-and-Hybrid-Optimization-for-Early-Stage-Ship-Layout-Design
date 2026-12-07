@@ -18,5 +18,8 @@ python -m unittest discover -s tests -v
 ```
 Optional --view local JSON keys: revision, git_blob, bounds [xmin,ymin,xmax,ymax] in native units, layers [explicit layer names]. Inspect the original drawing and previous SVG before defining a view. No real view bounds have been approved. Review topology.local.json locally; keep noncommercial raw and derivative files out of Git.
 
+## Real-input regression
+The first actual CAD run exceeded the global 40,000-entity expansion limit despite passing synthetic unit tests. Direct modelspace linework is now processed first; individual INSERT roots are limited to 512 visits and 8,192 vertices, with the original global limits retained. Budget-truncated roots are rolled back entirely, and roots omitted after global exhaustion are counted. This is deliberately incomplete block reconstruction, not complete CAD coverage. A valid candidate report may contain omitted blocks; review coverage before interpreting topology.
+
 ## Exit criteria
 Software and real candidate survey may pass independently of the geometry gate. To close P6.2, choose a civilian accommodation/service deck, verify physical scale with two nonparallel spans, reconstruct and manually review the usable boundary, space functions, circulation and exclusions. A real geometry reviewer must approve the resulting metric model; no fabricated approval or automatic conversion of candidates. P6.3 solver mapping and new training remain blocked until review. If automatic extraction is insufficient, manual CAD tracing of a single selected view is preferred over indefinite heuristic expansion. Additional vessel lineages and rights remain open.

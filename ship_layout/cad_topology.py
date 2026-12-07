@@ -18,6 +18,12 @@ MAX_VERTICES=300000
 MAX_GROUP_LINES=10000
 MAX_FACES=15000
 MAX_DEPTH=8
+MAX_ROOT_VISITS=512
+MAX_ROOT_VERTICES=8192
+
+
+class ExpansionLimit(RuntimeError):
+    pass
 
 
 def collect(doc,*,expand_blocks=True):
@@ -30,11 +36,13 @@ def collect(doc,*,expand_blocks=True):
     from shapely.geometry import LineString
     from ezdxf.math import Vec3
     stats=Counter(); records=[]; vertex_count=0
+    root_visits=0; root_vertices=0
     def visit(e,path,inherited,depth):
-        nonlocal vertex_count
+        nonlocal vertex_count,root_visits,root_vertices
+        root_visits+=1
+        if depth and (root_visits>MAX_ROOT_VISITS or stats["visited"]>=MAX_ENTITIES):
+            raise ExpansionLimit("block entity budget exceeded")
         stats["visited"]+=1
-        if stats["visited"]>MAX_ENTITIES:
-            raise RuntimeError("entity expansion cap exceeded")
         kind=e.dxftype()
         layer=e.dxf.get("layer","0")
         layer=inherited if layer=="0" and inherited else layer
@@ -84,9 +92,12 @@ def collect(doc,*,expand_blocks=True):
             line=LineString(xy)
             if line.is_empty or not line.is_valid or not isfinite(line.length) or line.length<=0:
                 stats["degenerate"]+=1;return
+            if depth and (root_vertices+len(xy)>MAX_ROOT_VERTICES or vertex_count+len(xy)>MAX_VERTICES):
+                raise ExpansionLimit("block vertex budget exceeded")
+            if vertex_count+len(xy)>MAX_VERTICES:
+                raise RuntimeError("top-level vertex cap exceeded")
             vertex_count+=len(xy)
-            if vertex_count>MAX_VERTICES:
-                raise RuntimeError("vertex cap exceeded")
+            root_vertices+=len(xy)
             rec={"id":"/".join(path),"root_handle":path[0],"layer":layer,
                  "kind":kind,"z":float(points[0].z),"xy":[list(p) for p in xy]}
             records.append((rec,line))
@@ -94,8 +105,28 @@ def collect(doc,*,expand_blocks=True):
             if depth:stats["accepted_from_blocks"]+=1
         except (ValueError,TypeError,AttributeError,NotImplementedError):
             stats["linework_error"]+=1
-    for e in doc.modelspace():
+    # Preserve direct linework before spending the remaining expansion budget.
+    direct=[e for e in doc.modelspace() if e.dxftype()!="INSERT"]
+    inserts=[e for e in doc.modelspace() if e.dxftype()=="INSERT"]
+    for e in direct:
+        root_visits=root_vertices=0
         visit(e,[e.dxf.handle],None,0)
+    for e in inserts:
+        if stats["visited"]>=MAX_ENTITIES or vertex_count>=MAX_VERTICES:
+            stats["root_inserts_budget_skipped"]+=1
+            continue
+        root_visits=root_vertices=0
+        before=len(records); before_vertices=vertex_count
+        before_accepted=stats["accepted"]; before_blocks=stats["accepted_from_blocks"]
+        try:
+            visit(e,[e.dxf.handle],None,0)
+        except ExpansionLimit:
+            # Never use partially budget-truncated root blocks as complete linework.
+            del records[before:]
+            vertex_count=before_vertices
+            stats["accepted"]=before_accepted
+            stats["accepted_from_blocks"]=before_blocks
+            stats["root_inserts_budget_rolled_back"]+=1
     return records,dict(sorted(stats.items()))
 
 

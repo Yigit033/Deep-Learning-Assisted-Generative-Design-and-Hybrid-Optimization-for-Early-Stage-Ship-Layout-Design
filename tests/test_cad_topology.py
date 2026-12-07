@@ -53,6 +53,19 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(len(faces),1)
         self.assertEqual(faces[0][1].bounds,(13.,5.,17.,7.))
 
+    def test_root_budget_rolls_back(self):
+        from unittest.mock import patch
+        d=self.doc();m=d.modelspace()
+        self.rectangle(m)
+        b=d.blocks.new("large");self.rectangle(b)
+        m.add_blockref("large",(20,0))
+        with patch("ship_layout.cad_topology.MAX_ROOT_VISITS",3):
+            rec,stats=collect(d)
+        self.assertEqual(len(rec),4)
+        self.assertEqual(stats["root_inserts_budget_rolled_back"],1)
+        self.assertEqual(stats["accepted_from_blocks"],0)
+        self.assertEqual(len(reconstruct(rec)[0]),1)
+
     def test_crop_no_artificial_boundary(self):
         d=self.doc();self.rectangle(d.modelspace())
         rec,_=collect(d)
