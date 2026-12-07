@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.14 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.15 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -38,3 +38,6 @@ Pinned Gunnerus metadata inspected (5 levels, 38 entries, 17 reported areas). No
 
 ## P6.2 update
 P6.1 real DXF acquisition verified. Metric polygon validator and explicit CAD selection extraction implemented, plus actual drawing survey CI. No verified real deck geometry, no training admission. See METRIC_GEOMETRY.md for review gates.
+
+## P6.2.1 update
+Actual GA semantic candidate survey and local review packet implemented. No verified scale, room or deck polygons; human review and extraction remain gates. See CAD_SEMANTIC_REVIEW.md.
