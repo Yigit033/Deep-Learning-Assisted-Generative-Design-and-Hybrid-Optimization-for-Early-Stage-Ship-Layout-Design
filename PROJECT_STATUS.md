@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.10 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.11 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -9,7 +9,8 @@
 
 ## Current
 - P4.2: verified 36 tests and nine runs; GNN mean 69.36% vs Ridge 72.08% on synthetic development validation. No graph superiority claim.
-- P5.1: shared MRV/forward-checking search with five ordering policies and frozen learned model adapters; inspect CI for integration verification. P5.2 matched performance comparison remains outstanding.
+- P5.1: 42 tests and 15 integration runs verified; all exact controls passed.
+- P5.2: 228-run matched development protocol implemented; inspect Hybrid performance benchmark CI. Scientific advantage remains unproven; P5.3 depends on measured bottlenecks.
 
 ## Required work before thesis-grade evidence
 | Gate | Work | Acceptance evidence |
