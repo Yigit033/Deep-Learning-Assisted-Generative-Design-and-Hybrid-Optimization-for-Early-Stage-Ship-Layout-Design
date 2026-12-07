@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.16 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.17 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -44,3 +44,6 @@ Actual GA semantic candidate survey and local review packet implemented. No veri
 
 ## P6.2.2 update
 Topology reconstruction and controlled nested block expansion implemented; inspect CAD topology CI. No real view or calibration approved. P6.2 remains open pending reviewed metric deck. See CAD_TOPOLOGY.md.
+
+## P6.2.3 update
+P6.2.2 real topology CI passed. Selected Gunnerus 1-Deck (12 inventory rows, seven measured areas); source README explicitly documents mm. Local review packet and trace validator implemented. No approved crop, verified physical scale, room polygons or training admission. See DECK_REVIEW.md.

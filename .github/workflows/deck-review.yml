@@ -1,0 +1,32 @@
+name: Selected civilian deck review
+on:
+  push:
+    paths:
+      - 'ship_layout/deck_review.py'
+      - 'tests/test_deck_review.py'
+      - 'ship_layout/cad_topology.py'
+      - '.github/workflows/deck-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-real-data.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Prepare actual 1-Deck review
+        run: python -m ship_layout.deck_review --academic-noncommercial
+      - name: Verify selected inventory and admission boundary
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('data/processed/gunnerus-1deck'); d=json.loads((p/'report.json').read_text()); assert d['selected_deck']=='1-Deck'; assert (d['inventory_entries'],d['reported_areas'],d['missing_areas'])==(12,7,5); assert d['unit_evidence']['documented_meters_per_unit']==.001; assert not d['unit_evidence']['physical_scale_verified']; assert d['verified_spaces']==0 and d['training_gate']=='BLOCKED'; assert (p/'deck-review.local.html').stat().st_size>0; print('Selected deck evidence verified; qualified review still required')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gunnerus-1deck-aggregate
+          path: data/processed/gunnerus-1deck/report.json
+          retention-days: 14
