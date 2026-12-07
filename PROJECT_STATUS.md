@@ -99,3 +99,6 @@ V3 scaling verified 144 scenarios, 4839 actions and 70 components. Ranking gate 
 V3.1 pre-label sampling repair and gated learning curves implemented. Old V3 failure retained, unchanged thresholds. CI pending. No new training results yet.
 
 Real geometry source evidence gate implemented: per-feature cited line coverage, label containment and explicit independent-lineage blockers; actual pinned DXF audit CI pending. No approved real decks or actual independent real geometry benchmark. See REAL_GEOMETRY_VALIDATION.md.
+
+## Verified evidence closure (development)
+Adaptive CI 47823195332 success: 115 tests, 408 experiments, 537 audited retained layouts; both adaptive methods 24/24 feasible at .5 and 2s on area-conditioned cases, but no HV superiority over local at 2s and below NSGA-II. Real source gate CI 47824748405 success: 3 tests, 2 candidates, 0 line-supported, 0 approved decks. V3.1 generation still running; no new checkpoint. See SCIENTIFIC_EVIDENCE.md. No scientific final validation claim.
