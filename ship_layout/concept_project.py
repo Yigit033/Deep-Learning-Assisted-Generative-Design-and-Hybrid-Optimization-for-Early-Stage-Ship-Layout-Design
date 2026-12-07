@@ -38,8 +38,11 @@ def compile_project(project):
         raise ValueError("room minimum areas exceed grid capacity")
     return c
 
-def generate(project,seconds,seed,models=None):
+def generate(project,seconds,seed,models=None,*,strategy="legacy"):
     """Sequential multi-start portfolio; same absolute solver deadline across phases."""
+    if strategy not in ("legacy","repair","nsga2"):raise ValueError("unknown optimization strategy")
+    if strategy=="repair" and project.get("version")!=NETWORK_VERSION:raise ValueError("repair strategy requires network project")
+    if strategy=="nsga2" and models is not None:raise ValueError("NSGA-only strategy cannot accept learned models")
     if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=120:
         raise ValueError("search budget must be positive and at most 120 seconds")
     if type(seed) is not int or not 0<=seed<=2**32-4:raise ValueError("invalid seed")
@@ -54,6 +57,8 @@ def generate(project,seconds,seed,models=None):
         import torch
     warm_s=perf_counter()-t
     plan=(("local",.25),("nsga2",.75)) if models is None else (("local",.20),("pairwise",.25),("gnn",.25),("nsga2",.30))
+    if strategy=="repair":plan=(("local",.20),("nsga2",.40),("repair",.40))
+    elif strategy=="nsga2":plan=(("nsga2",1.),)
     config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if project["version"]==NETWORK_VERSION else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
     front={};origins={};phases=[];events=[];first=None
     start=perf_counter();deadline=start+seconds;fraction=0.
@@ -75,7 +80,11 @@ def generate(project,seconds,seed,models=None):
             if front.get(q) is layout:
                 origins[q]=method
                 events.append({"elapsed_s":t-start,"method":method,"objectives":list(q)})
-        if method=="nsga2":
+        if method=="repair":
+            from .neighborhood import solve_repair
+            rankers=() if models is None else (models.ranker(c,"pairwise"),models.ranker(c,"gnn"))
+            r=solve_repair(c,tuple(sorted(front.items())),max(1e-9,cutoff-perf_counter()),seed+i,rankers=rankers,on_incumbent=observe)
+        elif method=="nsga2":
             r=solve_nsga2(s,32,100000,seed+i,seconds=max(1e-9,cutoff-perf_counter()),constraints=c,on_incumbent=observe)
         else:
             policy="local" if method=="local" else ("ml" if method=="pairwise" else "gnn")
@@ -102,7 +111,7 @@ def generate(project,seconds,seed,models=None):
                         "room_area_m2":occupied,
                         "available_area_occupancy":occupied/c.mapping["available_continuous_area_m2"],
                         "placements":[asdict(p) for p in layout],"audit":audit})
-    report={"version":project["version"],"project_sha256":canonical_hash(project),"scope":SCOPE if project["version"]==VERSION else "Declared civilian single-deck concept geometry, fixed orthogonal corridor network and rectangular rooms; no certification.","seed":seed,
+    report={"version":project["version"],"optimization_strategy":strategy,"phase_plan":[list(v) for v in plan],"project_sha256":canonical_hash(project),"scope":SCOPE if project["version"]==VERSION else "Declared civilian single-deck concept geometry, fixed orthogonal corridor network and rectangular rooms; no certification.","seed":seed,
             "circulation_network":c.circulation_network,"learned_policy_admitted":models is not None,
             "declared_project":True,"verified_real_vessel":False,"model_digests":models.digests if models is not None else None,
             "search_budget_s":seconds,"search_elapsed_s":search_s,"compile_s":compile_s,"warm_import_s":warm_s,
@@ -115,10 +124,10 @@ def generate(project,seconds,seed,models=None):
                      "Early learned ranking is experimental. No model benefit asserted from this portfolio."] }
     return c,archive,report
 
-def run(project,output,seconds=10.,seed=7,models=None):
+def run(project,output,seconds=10.,seed=7,models=None,*,strategy="legacy"):
     output=Path(output)
     if output.exists():raise FileExistsError("choose a new output directory")
-    c,archive,report=generate(project,seconds,seed,models)
+    c,archive,report=generate(project,seconds,seed,models,strategy=strategy)
     output.parent.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as tmp:
         p=Path(tmp)/"bundle";p.mkdir()
@@ -141,6 +150,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("project",type=Path);p.add_argument("--output",type=Path,required=True)
     p.add_argument("--seconds",type=float,default=10.);p.add_argument("--seed",type=int,default=7)
+    p.add_argument("--strategy",choices=("legacy","repair","nsga2"),default="legacy")
     p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
     a=p.parse_args();models=None
     project=json.loads(a.project.read_text(encoding="utf-8"))
@@ -152,6 +162,6 @@ def main():
             from .metric_rankers import MetricModels
             models=MetricModels(a.models,trusted=a.trusted_models)
     elif a.trusted_models:p.error("--trusted-models requires --models")
-    r=run(project,a.output,a.seconds,a.seed,models)
+    r=run(project,a.output,a.seconds,a.seed,models,strategy=a.strategy)
     print("CONCEPT_RESULT "+json.dumps({k:r[k] for k in ("room_count","grid_cells","status","search_elapsed_s","first_feasible_s","metrics","phases","designs")},allow_nan=False),flush=True)
 if __name__=="__main__":main()

@@ -111,3 +111,6 @@ v0.31 CI 47829523830 passed 126/126 tests, 5 audited DXF alternatives, 113 succe
 
 ## P0.7 — Network-aware AI
 P0.6 verified 132 tests and 5 actual 24/32-room CAD alternatives, classic only. New room/segment graph, network teacher, independent training and explicit model provider integrated; 135-test full gate, 9 neural fits + pairwise control and matched AI/classic CAD examples pending. No real geometry or independent superiority claim. See NETWORK_AI.md. DWG adapter deferred, DXF verified.
+
+## P0.8 advanced optimization
+V3.1 verified 5987 actions, 144 witnesses, 105/159 informative validation groups (66.04%), both quality gates PASS; learning curve running. Network P0.7 training step and full QA passed, CAD comparison pending at inspection. New opt-in Pareto neighborhood repair integrated, 40 matched CAD runs and 140-test full gate pending. No superiority/default promotion or real-vessel claim. See ADVANCED_OPTIMIZATION.md.

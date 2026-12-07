@@ -117,3 +117,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Expanded geometry and circulation](EXPANDED_GEOMETRY.md): v0.32 opt-in network project, expanded limits and exact bitboard search; frozen models excluded until validated.
 
 - [Network-aware AI](NETWORK_AI.md): mixed room/segment graph, new development training and opt-in network model integration, CI pending. DXF verified; native DWG future adapter.
+
+- [Advanced engineering optimization](ADVANCED_OPTIMIZATION.md): opt-in incumbent-based Pareto repair, AI/classical ablation and audited CAD comparison, v0.34.

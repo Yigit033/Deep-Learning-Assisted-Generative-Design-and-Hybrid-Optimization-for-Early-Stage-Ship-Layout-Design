@@ -1,40 +1,12 @@
-# P2.2 — Classical Optimization Comparators
-> v0.3 · Research prototype · civilian single-deck benchmark
+# P0.8 — Advanced engineering optimization v0.34
+Product goal: generate and improve feasible concept layouts, not train indefinitely. P0.6 confirmed 132 tests and actual 24/32-room CAD outputs. P0.7 training artifact from run 47833020265 (full tests and training succeeded at inspection, CAD comparison still open). V3.1 run 47829523769 confirmed 144 witnesses, 5987 actions, 919 groups, validation informative 105/159=.660377 (unchanged .60 threshold), both readiness gates pass; 24 CP checks, 8 certified negatives/8 confirmed positives, no contradiction, budget agreement 106/106. Learning curve training pending. No real geometry admitted.
 
-## Design
+## Opt-in neighborhood repair
+Legacy defaults unchanged. New network-only strategy repair uses local 20%, NSGA-II 40%, Pareto destroy/repair 40%, same absolute search deadline. Existing validated nondominated designs seed the repair phase; random and high weighted-path relationship neighborhoods release 2–3 rooms, preserve all others. One domain context, exact compatibility and corridor distances. Each node samples at most 16 diverse footprints/access candidates including original placement if legal, with at most 48 attempted branches/neighborhood. This is intentionally bounded heuristic search, not exhaustive enumeration. Alternating scalar preferences affect order only. AI variant alternates network Pairwise/GNN ranking of identical pre-score pools (same policy, not identical trajectories), nominal rank budget 25% of repair, 120 ms per call, expiry reverts to classical ordering; invalid scores fatal. True objective values determine Pareto acceptance. Cached exact scores independently recomputed on potential archive improvements, full continuous validation before insertion, no late accepted results. Keep prior seed frontier or improve its hypervolume. No seed = explicit NO_SEED. No guarantee to improve or establish global optimality. Keep actual AI calls, repair attempts/improvements, timing, audited export data.
 
-The v0.2 exhaustive/budgeted reference remains unchanged. Two comparators share its candidate domains and independent evaluator. No learning or regulatory claim.
-
-| Method | Formulation | Termination |
-|---|---|---|
-| R0 | Finite-grid depth-first search | Complete enumeration or candidate-attempt limit |
-| B1 | OR-Tools CP-SAT: candidate indices, interval no-overlap, adjacency tables, corridor path costs, bounding rectangle area | Discrete Pareto certificate or time limit |
-| B2 | pymoo NSGA-II: random keys, fixed minimum-domain-first greedy decoder, constrained fitness | Fixed generations; no certificate |
-
-CP-SAT minimizes (deck cell count + 1) × access + gap, then adds a strict upper bound on gap after each proven optimum. This lexicographic epsilon-cut sequence enumerates the discrete objective front when all solves complete. Feasible but unproven incumbents are independently validated and retained. The total time allowance includes model building; construction and solver shutdown can overrun the nominal allowance. The archive is one representative per objective vector.
-
-NSGA-II decodes preferences into valid partial placements; a dead-end is penalized, not labeled infeasible. Decoder bias and repeat evaluations are counted; greedy decoding may exclude feasible solutions. Both algorithms call the same exact integer evaluator. Any mismatch fails loudly.
-
-## Reproduce
-
-Python 3.10 or 3.12:
+## Matched development comparison
+40 runs = four cases (two known 24/32 product examples and two new parametric roots 18/19, not train/validation IDs), two seeds, five methods: NSGA-only, legacy classical, legacy AI, repair classical, repair AI. Fixed 12/24/10/14 s budgets respectively; search only, compile/import/model load and audit/export not part of budget. Same geometry per paired block, randomized method order. Every bundle independently validated and DXF coordinate roundtrip checked; failures to find feasible solutions counted as zero HV. Comparison reports paired wins/ties/losses and delta HV, latency, diversity, AI calls and improvements. Small correlated development pilot, not independent test or statistical superiority. No post-hoc promotion. 140-test full gate target. 
 ```bash
-python -m pip install -r requirements-optimization.txt
-python -m unittest discover -s tests -v
-python -m ship_layout.benchmark examples/civilian_deck.json --nodes 25000 --seconds 10 --population 32 --generations 20 --seed 1 --output comparison.json
+python -m ship_layout.concept_project examples/concept_project_24_network.json --output results/repair24 --seconds 35 --strategy repair --models results/network-learning --trusted-models
 ```
-
-References: [CP-SAT](https://developers.google.com/optimization/cp/cp_solver), [pymoo NSGA-II](https://pymoo.org/algorithms/moo/nsga2.html), [NSGA-II paper](https://doi.org/10.1109/4235.996017). Direct versions pinned; transitive lock and reproducible machine configuration outstanding.
-
-## Acceptance criteria
-
-- CP-SAT exact tiny-front equality to R0 for ordinary, required/forbidden adjacency, zero relation weights, variable sizes and infeasible instances.
-- NSGA-II deterministic seeded repeat and independent validation of every retained layout.
-- Explicit failed-decode and timeout semantics.
-- Three-solver smoke comparison with machine-readable output and CI artifacts.
-
-The smoke comparison uses **different budget units** and is not evidence that one method is faster. Next stage: matched wall-time and controlled evaluation protocols, family-level seeds, dataset manifests, and held-out benchmarks. Runtime is measured within each solver call, excluding import time; include environment and setup in controlled future benchmarks. No superiority claim until paired experiments.
-
-## Known limitations
-
-Rectangular grid, fixed corridor, reduced civilian scope. CP tables may grow quadratically; reference enumeration is exponential. Decoder is greedy and not guaranteed to reach every arrangement. No real CAD or statutory validation. Data generation and deep learning remain future work.
+Omit model options for same classical repair. DWG adapter remains future professional CAD integration; verified DXF retained. 
