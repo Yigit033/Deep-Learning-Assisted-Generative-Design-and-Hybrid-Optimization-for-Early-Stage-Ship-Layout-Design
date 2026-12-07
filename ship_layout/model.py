@@ -82,14 +82,16 @@ def distances(corridor, source):
     return dist
 
 
-def parse_scenario(d):
+def parse_scenario(d,*,max_cells=2500,max_rooms=20):
+    if type(max_cells) is not int or not 1<=max_cells<=6000 or type(max_rooms) is not int or not 1<=max_rooms<=32:
+        raise ValueError('invalid engine capacity')
     keys(d, ("id","width","height","delta_m","corridor","blocked","exits","rooms",
              "relations","required","forbidden"))
     if not isinstance(d["id"], str) or not d["id"].strip():
         raise ValueError("invalid scenario id")
     w,h = integer(d["width"],"width",1), integer(d["height"],"height",1)
-    if w*h > 2500:
-        raise ValueError("reference engine supports <=2500 cells")
+    if w*h > max_cells:
+        raise ValueError(f"engine supports <={max_cells} cells")
     delta = d["delta_m"]
     if type(delta) not in (int,float) or not isfinite(delta) or delta <= 0:
         raise ValueError("delta_m must be finite and positive")
@@ -106,8 +108,8 @@ def parse_scenario(d):
         raise ValueError("invalid corridor, exits or blocked cells")
     if len(distances(corridor,min(exits))) != len(corridor):
         raise ValueError("corridor must be connected")
-    if not isinstance(d["rooms"], list) or not 1 <= len(d["rooms"]) <= 20:
-        raise ValueError("reference engine supports 1..20 rooms")
+    if not isinstance(d["rooms"], list) or not 1 <= len(d["rooms"]) <= max_rooms:
+        raise ValueError(f"engine supports 1..{max_rooms} rooms")
     rooms = []
     for r in d["rooms"]:
         keys(r, ("id","min_area_cells","shapes"))

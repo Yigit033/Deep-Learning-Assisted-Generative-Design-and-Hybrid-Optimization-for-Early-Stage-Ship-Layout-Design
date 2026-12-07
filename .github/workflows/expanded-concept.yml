@@ -1,0 +1,61 @@
+name: Expanded deck and circulation network validation
+on:
+  push:
+    paths:
+      - 'ship_layout/circulation_network.py'
+      - 'tests/test_circulation_network.py'
+      - 'examples/concept_project_*_network.json'
+      - '.github/workflows/expanded-concept.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  expanded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Full tests without skips
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<131:raise SystemExit("full dependency gate failed")
+          PY
+      - name: Generate larger actual CAD alternatives
+        run: |
+          python -m ship_layout.concept_project examples/concept_project_24_network.json --output results/network24 --seconds 35
+          python -m ship_layout.concept_project examples/concept_project_32_network.json --output results/network32 --seconds 50
+      - name: Verify expanded CAD outputs
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          for n in (24,32):
+              p=Path(f"results/network{n}");r=json.loads((p/"report.json").read_text())
+              assert r["room_count"]==n and r["grid_cells"]>2500
+              assert r["status"]=="FEASIBLE_ALTERNATIVES" and r["designs"]
+              assert r["circulation_network"]["segment_count"]==2 and r["circulation_network"]["full_width_joins"]==1
+              assert not r["learned_policy_admitted"] and r["model_digests"] is None
+              for d in r["designs"]:
+                  assert len(d["placements"])==n and d["audit"]["engineering_pass"] and d["exports"]["dxf_roundtrip_pass"]
+              assert all(e["elapsed_s"]<=r["search_budget_s"] for e in r["events"])
+              for k,v in json.loads((p/"manifest.json").read_text())["file_sha256"].items():assert hashlib.sha256((p/k).read_bytes()).hexdigest()==v
+              print("NETWORK_VERIFIED",n,r["grid_cells"],len(r["designs"]),r["metrics"]["normalized_hypervolume"],r["first_feasible_s"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-concept-design-output
+          path: |
+            results/network24/
+            results/network32/

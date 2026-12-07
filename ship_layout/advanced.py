@@ -249,13 +249,17 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, const
                               {"evaluations":evaluations,"valid_decodes":valid,
                                "failed_decodes":failed,"placement_checks":checks},
                               tuple(sorted(archive.items())),first)
+    class SetupDeadline(Exception):pass
+    def setup_check():
+        if timed_out():raise SetupDeadline
     for r in s.rooms:
         d=[]
-        for item in _domain(s,r):
-            if timed_out():
-                return result("TIME_LIMIT")
-            if constraints is None or constraints.accepts(item[0]):
-                d.append(item)
+        try:
+            for item in _domain(s,r,setup_check):
+                if timed_out():raise SetupDeadline
+                if constraints is None or constraints.accepts(item[0]):d.append(item)
+        except SetupDeadline:return result("TIME_LIMIT")
+        # Domain generation above includes cooperative checks even for empty domains.
         ds[r.id]=d
         if timed_out():
             return result("TIME_LIMIT")
@@ -281,6 +285,7 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, const
                 domain=ds[rid]
                 offset=min(len(domain)-1,max(0,floor(float(key)*len(domain))))
                 for step in range(len(domain)):
+                    if step%256==0 and timed_out():raise DeadlineReached
                     p,mask,border=domain[(offset+step)%len(domain)]
                     checks+=1
                     if all(compatible(s,p,mask,border,q,qmask)

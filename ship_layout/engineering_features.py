@@ -25,6 +25,8 @@ EDGE_DIM=4
 
 class EngineeringEncoder:
     def __init__(self,contract,context=None,*,check=None):
+        if getattr(contract,"circulation_network",None) is not None or contract.scenario.width*contract.scenario.height>2500 or len(contract.scenario.rooms)>20:
+            raise ValueError("frozen engineering features not validated on expanded network scope")
         self.c=contract
         self.ctx=context if context is not None else FeatureContext(contract.scenario,contract.accepts)
         if self.ctx.s!=contract.scenario:

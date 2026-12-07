@@ -105,3 +105,6 @@ Adaptive CI 47823195332 success: 115 tests, 408 experiments, 537 audited retaine
 
 ## v0.31 product-first vertical slice
 Declared concept project input and shared constraint compile, early bounded diverse learned exploration + local/NSGA multi-start portfolio, strict observed Pareto archive, independently audited physical outputs and metric DXF roundtrip. 10/14 room CI examples pending. V3.1 run 47824380307 failed after 144 scenarios on missing rollout_seed for forward_diverse; metadata persistence fixed with exact replay regression and re-triggered workflow. No new model or real deck admission. See CONCEPT_PRODUCT.md.
+
+## P0.6 — expanded concept geometry
+v0.31 CI 47829523830 passed 126/126 tests, 5 audited DXF alternatives, 113 successful AI calls. v0.32 expanded network contract, 32 rooms / 6000 cells, fast exact domain enumeration and bounded lazy paths, 24/32-room synthetic CAD validation pending. Frozen V2 learned models explicitly rejected for network contract. V3.1 retry 47829523769 pending. See EXPANDED_GEOMETRY.md.

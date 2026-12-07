@@ -8,11 +8,13 @@ from .model import parse_scenario,Placement
 from .metric_geometry import polygon
 from .validator import objectives
 
-def compile_design(raw):
+def compile_design(raw,*,expanded=False):
     from shapely.geometry import box,Point
     from shapely.ops import unary_union
     if raw["source_kind"] not in ("synthetic_design_demo","declared_concept_design") or raw["units"]!="m":
         raise ValueError("only explicit synthetic or user-declared metric concept inputs are admitted")
+    if expanded and raw["source_kind"]!="declared_concept_design":raise ValueError("expanded capacity requires declared project")
+    max_cells,max_rooms=(6000,32) if expanded else (2500,20)
     delta=raw["delta_m"]
     if type(delta) not in (int,float) or not isfinite(delta) or delta<=0:
         raise ValueError("invalid grid resolution")
@@ -26,7 +28,7 @@ def compile_design(raw):
         raise ValueError("circulation overlaps exclusion")
     x0,y0,x1,y1=boundary.bounds
     w,h=ceil((x1-x0)/delta),ceil((y1-y0)/delta)
-    if w*h>2500:
+    if w*h>max_cells:
         raise ValueError("grid exceeds reference engine limit")
     corridor=[];blocked=[];available=[]
     for y in range(h):
@@ -65,7 +67,7 @@ def compile_design(raw):
                       "shapes":[[dimension(a),dimension(b)] for a,b in r["shapes_m"]]})
     s=parse_scenario({"id":raw["id"],"width":w,"height":h,"delta_m":delta,
                       "corridor":corridor,"blocked":blocked,"exits":exits,"rooms":rooms,
-                      "relations":raw["relations"],"required":raw["required"],"forbidden":raw["forbidden"]})
+                      "relations":raw["relations"],"required":raw["required"],"forbidden":raw["forbidden"]},max_cells=max_cells,max_rooms=max_rooms)
     usable=boundary.difference(hall.union(reserved)).area
     return s,{"origin_m":[x0,y0],"boundary_area_m2":boundary.area,
               "circulation_area_m2":hall.area,"available_continuous_area_m2":usable,

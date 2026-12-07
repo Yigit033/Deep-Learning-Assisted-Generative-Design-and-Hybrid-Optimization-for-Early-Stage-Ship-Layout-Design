@@ -47,6 +47,7 @@ class EngineeringConstraints:
     zones:dict
     zone_cells:dict
     nearest:dict
+    circulation_network:dict | None=None
 
     def accepts(self,p):
         """Unary hard filters before search and ML scoring."""
@@ -80,6 +81,9 @@ class EngineeringConstraints:
             shared=g.boundary.intersection(hall.boundary)
             parts=list(shared.geoms) if hasattr(shared,"geoms") else [shared]
             contact=max((part.length for part in parts if part.distance(marker)<=EPS),default=0.)
+            if self.circulation_network is not None:
+                from .circulation_network import continuous_contact
+                contact=continuous_contact(g,hall,marker)
             path=min(m[p.access] for m in path_maps)*d
             zone=rule["zone"]
             if (min(p.w*d,p.h*d)+EPS<rule["min_side_m"]
@@ -92,25 +96,30 @@ class EngineeringConstraints:
         return {**result,"engineering_pass":True,"rules":rows,
                 "scope":"synthetic declared constraints; corridor-center path and shared wall contact only, not actual doors or escape compliance"}
 
-def compile_engineering(raw,spec):
+def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False):
     """Compile a frozen declared program. Only synthetic metric inputs accepted."""
     import copy
     raw=copy.deepcopy(raw);spec=copy.deepcopy(spec)
-    s,mapping=compile_design(raw)
+    s,mapping=compile_design(raw,expanded=expanded)
     basis={"synthetic_design_demo":"synthetic_research_assumptions","declared_concept_design":"declared_project_requirements"}[raw["source_kind"]]
     if set(spec)!={"rule_version","basis","corridor_min_width_m","zones","rooms"} or spec["rule_version"]!=RULE_VERSION or spec["basis"]!=basis:
         raise ValueError("explicit matching concept rule contract required")
     hall=polygon(raw["circulation"])
     x1,y1,x2,y2=hall.bounds
-    if not hall.equals(rectangle(x1,y1,x2-x1,y2-y1)):
+    if corridor_segments is None and not hall.equals(rectangle(x1,y1,x2-x1,y2-y1)):
         raise ValueError("v1 supports only a straight rectangular corridor")
     # Exact grid coverage is required: a fractional corridor strip would make
     # continuous contact and the grid access proxy inconsistent.
     if abs(mapping["corridor_grid_area_m2"]-hall.area)>EPS:
         raise ValueError("corridor must align fully to grid")
     min_width=positive(spec["corridor_min_width_m"])
-    if min(x2-x1,y2-y1)+EPS<min_width:
-        raise ValueError("fixed corridor below declared minimum width")
+    network=None
+    if corridor_segments is None:
+        if min(x2-x1,y2-y1)+EPS<min_width:raise ValueError("fixed corridor below declared minimum width")
+    else:
+        if not expanded or raw["source_kind"]!="declared_concept_design":raise ValueError("network requires expanded declared project")
+        from .circulation_network import validate_segments
+        network=validate_segments(raw,corridor_segments,min_width,mapping["origin_m"])
     boundary=polygon(raw["boundary"])
     zones={};zone_cells={}; ox,oy=mapping["origin_m"];d=s.delta_m
     if not isinstance(spec["zones"],dict) or not isinstance(spec["rooms"],dict):
@@ -135,7 +144,7 @@ def compile_engineering(raw,spec):
             positive(r[k])
     maps=[distances(s.corridor,e) for e in s.exits]
     nearest={c:min(m[c] for m in maps) for c in s.corridor}
-    return EngineeringConstraints(s,raw,mapping,spec,zones,zone_cells,nearest)
+    return EngineeringConstraints(s,raw,mapping,spec,zones,zone_cells,nearest,network)
 
 def domain_counts(c):
     out={}

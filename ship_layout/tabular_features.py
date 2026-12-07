@@ -2,6 +2,7 @@
 from .advanced import compatible
 from .model import distances
 from .search import _domain
+from collections import OrderedDict
 
 FEATURE_VERSION="tabular-v1"
 FEATURE_NAMES=(
@@ -14,6 +15,19 @@ FEATURE_NAMES=(
     "remaining_domain_min","empty_domain_fraction","target_domain_fraction",
 )
 
+
+class LazyPaths:
+    """Bounded per-context BFS cache; no approximated path distances."""
+    def __init__(self,corridor,check=None,capacity=128):
+        self.corridor=corridor;self.check=check;self.capacity=capacity;self.cache=OrderedDict()
+    def __getitem__(self,cell):
+        if cell in self.cache:
+            self.cache.move_to_end(cell);return self.cache[cell]
+        if self.check is not None:self.check()
+        v=distances(self.corridor,cell)
+        self.cache[cell]=v
+        if len(self.cache)>self.capacity:self.cache.popitem(last=False)
+        return v
 
 class FeatureContext:
     """Precompute static domains and path distances for one scenario."""
@@ -34,10 +48,13 @@ class FeatureContext:
                 self.domains[r.id]=admitted
                 self._domain_evidence[r.id]=(total,tuple(admitted))
         self.by_p={v[0]:v for d in self.domains.values() for v in d}
-        self.paths={}
-        for c in s.corridor:
-            if setup_check is not None:setup_check()
-            self.paths[c]=distances(s.corridor,c)
+        if s.width*s.height>2500 or len(s.rooms)>20:
+            self.paths=LazyPaths(s.corridor,setup_check)
+        else:
+            self.paths={}
+            for c in s.corridor:
+                if setup_check is not None:setup_check()
+                self.paths[c]=distances(s.corridor,c)
         self.weights={(a,b):w for a,b,w in s.relations}
         self.rooms={r.id:r for r in s.rooms}
         self.total_weight=max(1,sum(self.weights.values()))

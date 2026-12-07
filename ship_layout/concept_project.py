@@ -17,17 +17,21 @@ from .suite import canonical_hash
 from .concept_export import export_design
 
 VERSION="concept-project-v1"
+NETWORK_VERSION="concept-project-v2"
 SCOPE="Civilian single-deck concept design, declared geometry and requirements only. Fixed rectangular corridor and rectangular rooms. No ship-class, escape, stability or structural certification."
 
 def compile_project(project):
-    keys(project,("version","design","requirements"))
-    if project["version"]!=VERSION:raise ValueError("unsupported project schema")
+    if not isinstance(project,dict):raise ValueError("project object required")
+    version=project.get("version")
+    if version not in (VERSION,NETWORK_VERSION):raise ValueError("unsupported project schema")
+    expanded=version==NETWORK_VERSION
+    keys(project,("version","design","requirements","corridor_segments") if expanded else ("version","design","requirements"))
     raw=project["design"];spec=project["requirements"]
     keys(raw,("id","source_kind","units","delta_m","boundary","circulation","exclusions","access_points_m","rooms","relations","required","forbidden"))
     if raw["source_kind"]!="declared_concept_design":raise ValueError("explicit declared concept geometry required; real source admission is separate")
     if not isinstance(raw["rooms"],list):raise ValueError("room program must be a list")
     for r in raw["rooms"]:keys(r,("id","min_area_m2","shapes_m"))
-    c=compile_engineering(raw,spec)
+    c=compile_engineering(raw,spec,corridor_segments=project["corridor_segments"] if expanded else None,expanded=expanded)
     if sum(r.min_area_cells for r in c.scenario.rooms)>c.mapping["available_grid_area_m2"]/c.scenario.delta_m**2+1e-7:
         raise ValueError("room minimum areas exceed grid capacity")
     return c
@@ -38,6 +42,8 @@ def generate(project,seconds,seed,models=None):
         raise ValueError("search budget must be positive and at most 120 seconds")
     if type(seed) is not int or not 0<=seed<=2**32-4:raise ValueError("invalid seed")
     t=perf_counter();c=compile_project(project);compile_s=perf_counter()-t;s=c.scenario
+    if project["version"]==NETWORK_VERSION and models is not None:
+        raise ValueError("frozen V2 models not admitted for expanded corridor-network projects")
     # Import cost excluded equally; reported separately. Frozen model is loaded by caller.
     t=perf_counter()
     import pymoo.optimize,pymoo.algorithms.moo.nsga2
@@ -93,7 +99,8 @@ def generate(project,seconds,seed,models=None):
                         "room_area_m2":occupied,
                         "available_area_occupancy":occupied/c.mapping["available_continuous_area_m2"],
                         "placements":[asdict(p) for p in layout],"audit":audit})
-    report={"version":VERSION,"project_sha256":canonical_hash(project),"scope":SCOPE,"seed":seed,
+    report={"version":project["version"],"project_sha256":canonical_hash(project),"scope":SCOPE if project["version"]==VERSION else "Declared civilian single-deck concept geometry, fixed orthogonal corridor network and rectangular rooms; no certification.","seed":seed,
+            "circulation_network":c.circulation_network,"learned_policy_admitted":models is not None,
             "declared_project":True,"verified_real_vessel":False,"model_digests":models.digests if models is not None else None,
             "search_budget_s":seconds,"search_elapsed_s":search_s,"compile_s":compile_s,"warm_import_s":warm_s,
             "first_feasible_s":first,"audit_s":perf_counter()-audit_start,"mapping":c.mapping,
@@ -133,10 +140,12 @@ def main():
     p.add_argument("--seconds",type=float,default=10.);p.add_argument("--seed",type=int,default=7)
     p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
     a=p.parse_args();models=None
+    project=json.loads(a.project.read_text(encoding="utf-8"))
+    if a.models is not None and project.get("version")==NETWORK_VERSION:p.error("network projects require new feature/model validation; use classical mode")
     if a.models is not None:
         from .metric_rankers import MetricModels
         models=MetricModels(a.models,trusted=a.trusted_models)
     elif a.trusted_models:p.error("--trusted-models requires --models")
-    project=json.loads(a.project.read_text(encoding="utf-8"));r=run(project,a.output,a.seconds,a.seed,models)
+    r=run(project,a.output,a.seconds,a.seed,models)
     print("CONCEPT_RESULT "+json.dumps({k:r[k] for k in ("room_count","grid_cells","status","search_elapsed_s","first_feasible_s","metrics","phases","designs")},allow_nan=False),flush=True)
 if __name__=="__main__":main()

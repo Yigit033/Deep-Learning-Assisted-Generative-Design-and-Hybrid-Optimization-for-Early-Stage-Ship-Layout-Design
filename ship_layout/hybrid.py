@@ -92,7 +92,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         def local(v):
             p=v[0]
             return sum(ctx.weights.get(tuple(sorted((rid,q.room_id))),0)*
-                       ctx.paths[p.access][q.access] for q in partial)
+                       ctx.paths[p.access][q.access] for q in partial if ctx.weights.get(tuple(sorted((rid,q.room_id))),0))
         if policy=="local" or fallback:
             return sorted(values,key=local)
         tail=[]
@@ -221,7 +221,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             ctx.cache_geometry=True
             work['adaptive_domain_candidates']=sum(map(len,ctx.domains.values()))
         else:
-            ctx=context_type(s,None if constraints is None else constraints.accepts)
+            expanded=s.width*s.height>2500 or len(s.rooms)>20 or getattr(constraints,'circulation_network',None) is not None
+            ctx=context_type(s,None if constraints is None else constraints.accepts,setup_check=check if expanded else None)
         check()
         degree={r.id:sum(r.id in e for e in s.required|s.forbidden) for r in s.rooms}
         work["setup_s"]=perf_counter()-start

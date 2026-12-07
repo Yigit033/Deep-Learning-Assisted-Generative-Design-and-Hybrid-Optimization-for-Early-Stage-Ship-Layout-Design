@@ -32,6 +32,9 @@ def insert(archive,score,layout):
 
 
 def _domain(s,r,check=None):
+    if s.width*s.height>2500 or len(s.rooms)>20:
+        yield from fast_domain(s,r,check)
+        return
     reserved=s.corridor|s.blocked
     for w,h in r.shapes:
         for y in range(s.height-h+1):
@@ -126,3 +129,33 @@ def solve(s,budget=25000,seed=None,*,seconds=None):
         dfs(0,0)
     return Result("TIME_LIMIT" if timed else ("BUDGET_EXHAUSTED" if exhausted else "COMPLETE"),attempts,valid,invalid,
                   perf_counter()-start,first,tuple(sorted(archive.items())))
+
+def fast_domain(s,r,check=None):
+    """Exact bitboard rectangle enumeration; no per-candidate cell-set construction."""
+    W,H=s.width,s.height
+    reserved=sum(1<<(y*W+x) for x,y in s.blocked|s.corridor)
+    corridor=sum(1<<(y*W+x) for x,y in s.corridor)
+    for w,h in r.shapes:
+        if w>W or h>H:continue
+        row=(1<<w)-1
+        base=sum(row<<(j*W) for j in range(h))
+        side=sum(1<<(j*W) for j in range(h))
+        for y in range(H-h+1):
+            for x in range(W-w+1):
+                if check is not None and x%16==0:check()
+                shift=y*W+x
+                mask=base<<shift
+                if mask&reserved:continue
+                border=0
+                if x:border|=side<<(shift-1)
+                if x+w<W:border|=side<<(shift+w)
+                if y:border|=row<<(shift-W)
+                if y+h<H:border|=row<<(shift+h*W)
+                access=border&corridor
+                if not access:continue
+                doors=[]
+                while access:
+                    bit=access&-access;i=bit.bit_length()-1;access^=bit
+                    doors.append((i%W,i//W))
+                for door in sorted(doors):
+                    yield Placement(r.id,x,y,w,h,door),mask,border

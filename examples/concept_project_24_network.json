@@ -1,0 +1,921 @@
+{
+  "version": "concept-project-v2",
+  "design": {
+    "id": "network-concept-24",
+    "source_kind": "declared_concept_design",
+    "units": "m",
+    "delta_m": 0.5,
+    "boundary": {
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          44,
+          0
+        ],
+        [
+          48,
+          6
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          44,
+          14
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "holes": []
+    },
+    "circulation": {
+      "shell": [
+        [
+          0,
+          6
+        ],
+        [
+          23,
+          6
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          6
+        ],
+        [
+          48,
+          6
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          23,
+          14
+        ],
+        [
+          23,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "holes": []
+    },
+    "exclusions": [
+      {
+        "shell": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "holes": []
+      },
+      {
+        "shell": [
+          [
+            0,
+            12
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "holes": []
+      }
+    ],
+    "access_points_m": [
+      [
+        0.25,
+        6.25
+      ],
+      [
+        47.75,
+        7.75
+      ],
+      [
+        23.25,
+        0.25
+      ],
+      [
+        24.75,
+        13.75
+      ]
+    ],
+    "rooms": [
+      {
+        "id": "Room-01",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-02",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-03",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-04",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-05",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-06",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-07",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-08",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-09",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-10",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-11",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-12",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-13",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-14",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-15",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-16",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-17",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-18",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-19",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-20",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-21",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-22",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-23",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Room-24",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ],
+          [
+            3,
+            2.5
+          ]
+        ]
+      }
+    ],
+    "relations": [
+      [
+        "Room-01",
+        "Room-05",
+        2
+      ],
+      [
+        "Room-02",
+        "Room-06",
+        3
+      ],
+      [
+        "Room-03",
+        "Room-07",
+        1
+      ],
+      [
+        "Room-04",
+        "Room-08",
+        2
+      ],
+      [
+        "Room-05",
+        "Room-09",
+        3
+      ],
+      [
+        "Room-06",
+        "Room-10",
+        1
+      ],
+      [
+        "Room-07",
+        "Room-11",
+        2
+      ],
+      [
+        "Room-08",
+        "Room-12",
+        3
+      ],
+      [
+        "Room-09",
+        "Room-13",
+        1
+      ],
+      [
+        "Room-10",
+        "Room-14",
+        2
+      ],
+      [
+        "Room-11",
+        "Room-15",
+        3
+      ],
+      [
+        "Room-12",
+        "Room-16",
+        1
+      ],
+      [
+        "Room-13",
+        "Room-17",
+        2
+      ],
+      [
+        "Room-14",
+        "Room-18",
+        3
+      ],
+      [
+        "Room-15",
+        "Room-19",
+        1
+      ],
+      [
+        "Room-16",
+        "Room-20",
+        2
+      ],
+      [
+        "Room-17",
+        "Room-21",
+        3
+      ],
+      [
+        "Room-18",
+        "Room-22",
+        1
+      ],
+      [
+        "Room-19",
+        "Room-23",
+        2
+      ],
+      [
+        "Room-20",
+        "Room-24",
+        3
+      ]
+    ],
+    "required": [
+      [
+        "Room-01",
+        "Room-05"
+      ]
+    ],
+    "forbidden": []
+  },
+  "requirements": {
+    "rule_version": "metric-engineering-v1",
+    "basis": "declared_project_requirements",
+    "corridor_min_width_m": 2,
+    "zones": {
+      "southwest": {
+        "shell": [
+          [
+            2,
+            0
+          ],
+          [
+            23,
+            0
+          ],
+          [
+            23,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "holes": []
+      },
+      "southeast": {
+        "shell": [
+          [
+            25,
+            0
+          ],
+          [
+            44,
+            0
+          ],
+          [
+            44,
+            6
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            25,
+            0
+          ]
+        ],
+        "holes": []
+      },
+      "northwest": {
+        "shell": [
+          [
+            2,
+            8
+          ],
+          [
+            23,
+            8
+          ],
+          [
+            23,
+            14
+          ],
+          [
+            2,
+            14
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "holes": []
+      },
+      "northeast": {
+        "shell": [
+          [
+            25,
+            8
+          ],
+          [
+            44,
+            8
+          ],
+          [
+            44,
+            14
+          ],
+          [
+            25,
+            14
+          ],
+          [
+            25,
+            8
+          ]
+        ],
+        "holes": []
+      }
+    },
+    "rooms": {
+      "Room-01": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-02": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-03": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-04": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-05": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-06": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-07": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-08": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-09": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-10": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-11": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-12": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-13": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-14": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-15": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-16": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-17": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-18": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-19": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-20": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-21": {
+        "zone": "southwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-22": {
+        "zone": "southeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-23": {
+        "zone": "northwest",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      },
+      "Room-24": {
+        "zone": "northeast",
+        "min_side_m": 2.5,
+        "min_contact_m": 1.5,
+        "max_corridor_path_m": 62
+      }
+    }
+  },
+  "corridor_segments": [
+    {
+      "shell": [
+        [
+          0,
+          6
+        ],
+        [
+          48,
+          6
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "holes": []
+    },
+    {
+      "shell": [
+        [
+          23,
+          0
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          25,
+          14
+        ],
+        [
+          23,
+          14
+        ],
+        [
+          23,
+          0
+        ]
+      ],
+      "holes": []
+    }
+  ]
+}

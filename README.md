@@ -113,3 +113,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Real geometry validation](REAL_GEOMETRY_VALIDATION.md): source-grounded evidence and explicit independent validation blockers.
 
 - [End-to-end concept design engine](CONCEPT_PRODUCT.md): versioned project input, multi-start learned/classic portfolio, audited metric DXF/SVG export. v0.31 implementation, CI pending.
+
+- [Expanded geometry and circulation](EXPANDED_GEOMETRY.md): v0.32 opt-in network project, expanded limits and exact bitboard search; frozen models excluded until validated.
