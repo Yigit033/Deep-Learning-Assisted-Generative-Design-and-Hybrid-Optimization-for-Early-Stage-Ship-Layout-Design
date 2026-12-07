@@ -1,0 +1,25 @@
+name: Public civilian reference acquisition
+on:
+  push:
+    paths:
+      - 'ship_layout/public_reference_intake.py'
+      - 'data/reference_registry.json'
+      - '.github/workflows/public-reference-intake.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m ship_layout.public_reference_intake
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-reference-provenance
+          path: data/processed/reference-intake/public-references.json
