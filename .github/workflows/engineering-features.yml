@@ -1,0 +1,44 @@
+name: Engineering-aware feature audit
+on:
+  push:
+    paths:
+      - 'ship_layout/engineering_features.py'
+      - 'ship_layout/engineering_feature_audit.py'
+      - 'tests/test_engineering_features.py'
+      - '.github/workflows/engineering-features.yml'
+  workflow_run:
+    workflows: ["Advanced metric dataset and quality gates"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contract:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha == 'ba9941df795c17650a477ea532ed95743b5cef56' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-real-data.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Download only pinned development artifact
+        if: github.event_name != 'push'
+        uses: actions/download-artifact@v4
+        with:
+          name: metric-v2-development
+          run-id: 47809450304
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v2
+      - name: Encode and verify development features
+        if: github.event_name != 'push'
+        run: python -m ship_layout.engineering_feature_audit --dataset data/processed/metric-v2 --source-commit ba9941df795c17650a477ea532ed95743b5cef56
+      - name: Upload feature audit
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineering-aware-development-features
+          path: results/engineering-features/

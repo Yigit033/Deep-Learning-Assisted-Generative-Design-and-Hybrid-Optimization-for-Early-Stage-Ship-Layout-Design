@@ -65,3 +65,6 @@ P6.3b CI passed (84 executed tests, 3 graph skips). Metric synthetic dataset gen
 
 ## P6.4.2–P6.4.3 update
 v1 verified 1140 actions and 97.7% replay agreement, ranking blocked by four near-geometry pairs. v2 36-root generator and geometry-only component splitting, four profiles, budget and CP challenges implemented; inspect Advanced metric dataset and quality gates CI. No training or real-data claim. See METRIC_DATASET_QUALITY.md.
+
+## P6.4.4 update
+Engineering-aware feature contract implemented; 44 tabular, 28 per-node and 4 per-edge fields, shared offline/online encoder, development-only hash-bound audit. New model training remains gated. External source plan updated; no new real vessel admission. See ENGINEERING_FEATURES.md and EXTERNAL_DATA_PLAN.md.
