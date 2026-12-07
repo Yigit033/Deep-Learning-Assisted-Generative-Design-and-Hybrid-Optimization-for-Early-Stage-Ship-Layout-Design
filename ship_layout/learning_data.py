@@ -188,7 +188,7 @@ def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'
                        "target":target,"graph":graph_features(s,prefix,target),
                        "candidate_pool_size":len(candidates),"rollout_budget":budget,
                        "actions":records})
-        if profile=="stratified":
+        if profile in ("stratified","forward_diverse"):
             output[-1].update(rollout_seed=rollout_seed,sampling_profile=profile,
                               requested_depth=depth,actual_depth=len(prefix))
     return output

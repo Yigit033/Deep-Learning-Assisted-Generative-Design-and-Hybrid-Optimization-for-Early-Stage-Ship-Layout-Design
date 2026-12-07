@@ -97,8 +97,9 @@ def compile_engineering(raw,spec):
     import copy
     raw=copy.deepcopy(raw);spec=copy.deepcopy(spec)
     s,mapping=compile_design(raw)
-    if set(spec)!={"rule_version","basis","corridor_min_width_m","zones","rooms"} or spec["rule_version"]!=RULE_VERSION or spec["basis"]!="synthetic_research_assumptions":
-        raise ValueError("explicit research-only rule contract required")
+    basis={"synthetic_design_demo":"synthetic_research_assumptions","declared_concept_design":"declared_project_requirements"}[raw["source_kind"]]
+    if set(spec)!={"rule_version","basis","corridor_min_width_m","zones","rooms"} or spec["rule_version"]!=RULE_VERSION or spec["basis"]!=basis:
+        raise ValueError("explicit matching concept rule contract required")
     hall=polygon(raw["circulation"])
     x1,y1,x2,y2=hall.bounds
     if not hall.equals(rectangle(x1,y1,x2-x1,y2-y1)):

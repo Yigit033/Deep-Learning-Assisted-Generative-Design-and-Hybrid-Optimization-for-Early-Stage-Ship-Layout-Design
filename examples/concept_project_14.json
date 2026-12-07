@@ -1,0 +1,473 @@
+{
+  "version": "concept-project-v1",
+  "design": {
+    "id": "concept-project-14",
+    "source_kind": "declared_concept_design",
+    "units": "m",
+    "delta_m": 0.5,
+    "boundary": {
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          34,
+          4.5
+        ],
+        [
+          34,
+          6
+        ],
+        [
+          30,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "holes": []
+    },
+    "circulation": {
+      "shell": [
+        [
+          0,
+          4.5
+        ],
+        [
+          34,
+          4.5
+        ],
+        [
+          34,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          4.5
+        ]
+      ],
+      "holes": []
+    },
+    "exclusions": [
+      {
+        "shell": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "holes": []
+      },
+      {
+        "shell": [
+          [
+            0,
+            8
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "holes": []
+      }
+    ],
+    "access_points_m": [
+      [
+        0.25,
+        4.75
+      ],
+      [
+        33.75,
+        5.75
+      ]
+    ],
+    "rooms": [
+      {
+        "id": "Cabin-1",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-2",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-3",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-4",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-5",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-6",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-7",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Cabin-8",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Lab-1",
+        "min_area_m2": 9,
+        "shapes_m": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Lab-2",
+        "min_area_m2": 9,
+        "shapes_m": [
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Mess",
+        "min_area_m2": 10.5,
+        "shapes_m": [
+          [
+            3.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Galley",
+        "min_area_m2": 7.5,
+        "shapes_m": [
+          [
+            2.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "Office",
+        "min_area_m2": 5,
+        "shapes_m": [
+          [
+            2,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "Store",
+        "min_area_m2": 4,
+        "shapes_m": [
+          [
+            2,
+            2
+          ]
+        ]
+      }
+    ],
+    "relations": [
+      [
+        "Mess",
+        "Galley",
+        5
+      ],
+      [
+        "Lab-1",
+        "Lab-2",
+        3
+      ],
+      [
+        "Office",
+        "Lab-1",
+        2
+      ],
+      [
+        "Cabin-1",
+        "Cabin-2",
+        1
+      ],
+      [
+        "Cabin-2",
+        "Cabin-3",
+        1
+      ],
+      [
+        "Cabin-3",
+        "Cabin-4",
+        1
+      ],
+      [
+        "Cabin-4",
+        "Cabin-5",
+        1
+      ],
+      [
+        "Cabin-5",
+        "Cabin-6",
+        1
+      ],
+      [
+        "Cabin-6",
+        "Cabin-7",
+        1
+      ],
+      [
+        "Cabin-7",
+        "Cabin-8",
+        1
+      ]
+    ],
+    "required": [
+      [
+        "Mess",
+        "Galley"
+      ]
+    ],
+    "forbidden": []
+  },
+  "requirements": {
+    "rule_version": "metric-engineering-v1",
+    "basis": "declared_project_requirements",
+    "corridor_min_width_m": 1.5,
+    "zones": {
+      "service": {
+        "shell": [
+          [
+            2,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            30,
+            4.5
+          ],
+          [
+            2,
+            4.5
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "holes": []
+      },
+      "living": {
+        "shell": [
+          [
+            2,
+            6
+          ],
+          [
+            30,
+            6
+          ],
+          [
+            30,
+            10
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            6
+          ]
+        ],
+        "holes": []
+      }
+    },
+    "rooms": {
+      "Cabin-1": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-2": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-3": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-4": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-5": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-6": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-7": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Cabin-8": {
+        "zone": "living",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Lab-1": {
+        "zone": "service",
+        "min_side_m": 3,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Lab-2": {
+        "zone": "service",
+        "min_side_m": 3,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Mess": {
+        "zone": "service",
+        "min_side_m": 3,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Galley": {
+        "zone": "service",
+        "min_side_m": 2.5,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Office": {
+        "zone": "living",
+        "min_side_m": 2,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      },
+      "Store": {
+        "zone": "service",
+        "min_side_m": 2,
+        "min_contact_m": 1,
+        "max_corridor_path_m": 34
+      }
+    }
+  }
+}

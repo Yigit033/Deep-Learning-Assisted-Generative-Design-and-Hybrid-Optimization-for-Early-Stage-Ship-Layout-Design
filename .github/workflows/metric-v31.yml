@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'ship_layout/metric_dataset_v31.py'
+      - 'ship_layout/learning_data.py'
+      - 'tests/test_metric_v31.py'
       - 'ship_layout/metric_v31_training.py'
       - '.github/workflows/metric-v31.yml'
   workflow_dispatch:

@@ -102,3 +102,6 @@ Real geometry source evidence gate implemented: per-feature cited line coverage,
 
 ## Verified evidence closure (development)
 Adaptive CI 47823195332 success: 115 tests, 408 experiments, 537 audited retained layouts; both adaptive methods 24/24 feasible at .5 and 2s on area-conditioned cases, but no HV superiority over local at 2s and below NSGA-II. Real source gate CI 47824748405 success: 3 tests, 2 candidates, 0 line-supported, 0 approved decks. V3.1 generation still running; no new checkpoint. See SCIENTIFIC_EVIDENCE.md. No scientific final validation claim.
+
+## v0.31 product-first vertical slice
+Declared concept project input and shared constraint compile, early bounded diverse learned exploration + local/NSGA multi-start portfolio, strict observed Pareto archive, independently audited physical outputs and metric DXF roundtrip. 10/14 room CI examples pending. V3.1 run 47824380307 failed after 144 scenarios on missing rollout_seed for forward_diverse; metadata persistence fixed with exact replay regression and re-triggered workflow. No new model or real deck admission. See CONCEPT_PRODUCT.md.

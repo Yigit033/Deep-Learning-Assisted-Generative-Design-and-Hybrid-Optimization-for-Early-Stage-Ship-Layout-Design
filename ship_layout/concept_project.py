@@ -1,0 +1,142 @@
+"""Versioned single-deck concept project input and validated portfolio generation."""
+import argparse,copy,hashlib,json,math,csv
+from dataclasses import asdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter
+from .model import keys
+from .engineering import compile_engineering
+from .metric_geometry import polygon
+from .hybrid import solve_hybrid
+from .advanced import solve_nsga2
+from .adaptive_policy import AdaptiveConfig
+from .search import insert
+from .metrics import archive_metrics
+from .validator import objectives
+from .suite import canonical_hash
+from .concept_export import export_design
+
+VERSION="concept-project-v1"
+SCOPE="Civilian single-deck concept design, declared geometry and requirements only. Fixed rectangular corridor and rectangular rooms. No ship-class, escape, stability or structural certification."
+
+def compile_project(project):
+    keys(project,("version","design","requirements"))
+    if project["version"]!=VERSION:raise ValueError("unsupported project schema")
+    raw=project["design"];spec=project["requirements"]
+    keys(raw,("id","source_kind","units","delta_m","boundary","circulation","exclusions","access_points_m","rooms","relations","required","forbidden"))
+    if raw["source_kind"]!="declared_concept_design":raise ValueError("explicit declared concept geometry required; real source admission is separate")
+    if not isinstance(raw["rooms"],list):raise ValueError("room program must be a list")
+    for r in raw["rooms"]:keys(r,("id","min_area_m2","shapes_m"))
+    c=compile_engineering(raw,spec)
+    if sum(r.min_area_cells for r in c.scenario.rooms)>c.mapping["available_grid_area_m2"]/c.scenario.delta_m**2+1e-7:
+        raise ValueError("room minimum areas exceed grid capacity")
+    return c
+
+def generate(project,seconds,seed,models=None):
+    """Sequential multi-start portfolio; same absolute solver deadline across phases."""
+    if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=120:
+        raise ValueError("search budget must be positive and at most 120 seconds")
+    if type(seed) is not int or not 0<=seed<=2**32-4:raise ValueError("invalid seed")
+    t=perf_counter();c=compile_project(project);compile_s=perf_counter()-t;s=c.scenario
+    # Import cost excluded equally; reported separately. Frozen model is loaded by caller.
+    t=perf_counter()
+    import pymoo.optimize,pymoo.algorithms.moo.nsga2
+    if models is not None:
+        import torch
+    warm_s=perf_counter()-t
+    plan=(("local",.25),("nsga2",.75)) if models is None else (("local",.20),("pairwise",.25),("gnn",.25),("nsga2",.30))
+    config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
+    front={};origins={};phases=[];events=[];first=None
+    start=perf_counter();deadline=start+seconds;fraction=0.
+    for i,(method,share) in enumerate(plan):
+        fraction+=share;cutoff=min(deadline,start+seconds*fraction);remaining=cutoff-perf_counter()
+        if remaining<=0:
+            phases.append({"method":method,"status":"SKIPPED_DEADLINE","successful_ai_calls":0,"late_incumbents":0})
+            continue
+        phase_start=perf_counter();late=0;phase_front={}
+        def observe(elapsed,q,layout):
+            nonlocal first,late
+            t=perf_counter()
+            if t>cutoff or t>deadline:
+                late+=1;return
+            # Solver callbacks occur only after independent validity checks.
+            insert(phase_front,q,layout)
+            if first is None:first=t-start
+            insert(front,q,layout)
+            if front.get(q) is layout:
+                origins[q]=method
+                events.append({"elapsed_s":t-start,"method":method,"objectives":list(q)})
+        if method=="nsga2":
+            r=solve_nsga2(s,32,100000,seed+i,seconds=max(1e-9,cutoff-perf_counter()),constraints=c,on_incumbent=observe)
+        else:
+            policy="local" if method=="local" else ("ml" if method=="pairwise" else "gnn")
+            ranker=None if method=="local" else models.ranker(c,method)
+            r=solve_hybrid(s,policy,ranker=ranker,seconds=max(1e-9,cutoff-perf_counter()),budget=10**12,
+                           seed=seed+i,optimized=True,constraints=c,on_incumbent=observe,
+                           adaptive=config if ranker is not None else None)
+            if r.work["fallback_count"]:raise RuntimeError("unexpected silent fallback")
+        phases.append({"method":method,"allocated_s":remaining,"elapsed_s":perf_counter()-phase_start,
+                       "status":r.status,"strict_archive_size":len(phase_front),"late_incumbents":late,
+                       "successful_ai_calls":r.work.get("adaptive_rank_success",0),"work":r.work})
+    search_s=perf_counter()-start
+    archive=tuple(sorted(front.items()));audit_start=perf_counter()
+    designs=[]
+    for i,(q,layout) in enumerate(archive):
+        if objectives(s,layout)!=q:raise RuntimeError("objective mismatch")
+        audit=c.validate(layout)
+        if not audit["engineering_pass"]:raise RuntimeError("engineering audit failed")
+        occupied=sum(r["area_m2"] for r in audit["rooms"])
+        weight=sum(w for _,_,w in s.relations)
+        designs.append({"id":f"design-{i+1:03d}","origin_method":origins[q],"objectives":list(q),
+                        "weighted_mean_access_m":q[0]*s.delta_m/weight if weight else None,
+                        "bounding_box_gap_m2":q[1]*s.delta_m**2,
+                        "room_area_m2":occupied,
+                        "available_area_occupancy":occupied/c.mapping["available_continuous_area_m2"],
+                        "placements":[asdict(p) for p in layout],"audit":audit})
+    report={"version":VERSION,"project_sha256":canonical_hash(project),"scope":SCOPE,"seed":seed,
+            "declared_project":True,"verified_real_vessel":False,"model_digests":models.digests if models is not None else None,
+            "search_budget_s":seconds,"search_elapsed_s":search_s,"compile_s":compile_s,"warm_import_s":warm_s,
+            "first_feasible_s":first,"audit_s":perf_counter()-audit_start,"mapping":c.mapping,
+            "room_count":len(s.rooms),"grid_cells":s.width*s.height,
+            "status":"FEASIBLE_ALTERNATIVES" if designs else "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+            "metrics":archive_metrics(s,archive),"phases":phases,"events":events,"designs":designs,
+            "notes":["Search budget excludes compilation, import/model load and final audits/exports. Cooperative deadline, not hard realtime.",
+                     "Pareto representatives of observed designs, not global optimality proof. Bounding-box gap is not unused usable area.",
+                     "Early learned ranking is experimental. No model benefit asserted from this portfolio."] }
+    return c,archive,report
+
+def run(project,output,seconds=10.,seed=7,models=None):
+    output=Path(output)
+    if output.exists():raise FileExistsError("choose a new output directory")
+    c,archive,report=generate(project,seconds,seed,models)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as tmp:
+        p=Path(tmp)/"bundle";p.mkdir()
+        start=perf_counter()
+        (p/"project.json").write_text(json.dumps(project,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+        for row,(_,layout) in zip(report["designs"],archive):
+            row["exports"]=export_design(c,layout,p,row["id"])
+        with (p/"alternatives.csv").open("w",newline="",encoding="utf-8") as f:
+            cols=["id","origin_method","weighted_mean_access_m","bounding_box_gap_m2","room_area_m2","available_area_occupancy"]
+            w=csv.DictWriter(f,fieldnames=cols);w.writeheader()
+            for row in report["designs"]:w.writerow({k:row[k] for k in cols})
+        report["export_s"]=perf_counter()-start
+        (p/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+        manifest={q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in sorted(p.iterdir()) if q.is_file()}
+        (p/"manifest.json").write_text(json.dumps({"file_sha256":manifest},indent=2)+"\n",encoding="utf-8")
+        p.rename(output)
+    return report
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("project",type=Path);p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--seconds",type=float,default=10.);p.add_argument("--seed",type=int,default=7)
+    p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
+    a=p.parse_args();models=None
+    if a.models is not None:
+        from .metric_rankers import MetricModels
+        models=MetricModels(a.models,trusted=a.trusted_models)
+    elif a.trusted_models:p.error("--trusted-models requires --models")
+    project=json.loads(a.project.read_text(encoding="utf-8"));r=run(project,a.output,a.seconds,a.seed,models)
+    print("CONCEPT_RESULT "+json.dumps({k:r[k] for k in ("room_count","grid_cells","status","search_elapsed_s","first_feasible_s","metrics","phases","designs")},allow_nan=False),flush=True)
+if __name__=="__main__":main()

@@ -1,7 +1,7 @@
 """Shared exact-search controller with interchangeable soft ordering policies."""
 from dataclasses import dataclass
 from math import isfinite
-from .adaptive_policy import AdaptiveConfig, RankAllowanceExpired
+from .adaptive_policy import AdaptiveConfig, RankAllowanceExpired, diverse_partition
 from random import Random
 from time import perf_counter
 
@@ -99,7 +99,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         rank_check=check
         if adaptive is not None:
             values=sorted(values,key=local)
-            if first is None:
+            if first is None and adaptive.local_first:
                 work["adaptive_local_before_first"]+=1
                 return values
             remaining=deadline-perf_counter()
@@ -113,7 +113,12 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             if count<2:
                 work["adaptive_skipped_cost"]+=1
                 return values
-            tail=values[count:];values=values[:count]
+            if adaptive.diverse_shortlist:
+                original=values
+                values,tail=diverse_partition(values,count)
+            else:
+                original=values
+                tail=values[count:];values=values[:count]
             work["adaptive_shortlisted"]+=len(values)
             work["adaptive_preserved_tail"]+=len(tail)
             rank_deadline=perf_counter()+allowance
@@ -151,7 +156,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         except RankAllowanceExpired:
             if adaptive is None:raise
             work['adaptive_rank_expired']+=1
-            return values+tail
+            return original
         except DeadlineReached:
             raise
         except Exception as exc:

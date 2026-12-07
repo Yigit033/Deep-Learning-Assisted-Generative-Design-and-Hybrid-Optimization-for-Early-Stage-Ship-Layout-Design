@@ -11,8 +11,8 @@ from .validator import objectives
 def compile_design(raw):
     from shapely.geometry import box,Point
     from shapely.ops import unary_union
-    if raw["source_kind"]!="synthetic_design_demo" or raw["units"]!="m":
-        raise ValueError("only explicitly synthetic metric design inputs are admitted")
+    if raw["source_kind"] not in ("synthetic_design_demo","declared_concept_design") or raw["units"]!="m":
+        raise ValueError("only explicit synthetic or user-declared metric concept inputs are admitted")
     delta=raw["delta_m"]
     if type(delta) not in (int,float) or not isfinite(delta) or delta<=0:
         raise ValueError("invalid grid resolution")

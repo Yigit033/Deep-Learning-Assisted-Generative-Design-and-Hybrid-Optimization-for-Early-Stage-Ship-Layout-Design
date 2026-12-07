@@ -111,3 +111,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 
 - [V3.1 sampling repair](V31_SAMPLING_REPAIR.md): gated retraining, original V3 retained.
 - [Real geometry validation](REAL_GEOMETRY_VALIDATION.md): source-grounded evidence and explicit independent validation blockers.
+
+- [End-to-end concept design engine](CONCEPT_PRODUCT.md): versioned project input, multi-start learned/classic portfolio, audited metric DXF/SVG export. v0.31 implementation, CI pending.

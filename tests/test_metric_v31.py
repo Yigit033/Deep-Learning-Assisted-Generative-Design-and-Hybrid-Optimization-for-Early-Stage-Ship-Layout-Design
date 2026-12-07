@@ -18,4 +18,21 @@ class SamplingTests(unittest.TestCase):
                 for labs in [[("NO_COMPLETION",None)],[("FOUND",2)],[("FOUND",2),("FOUND",2)],[("FOUND",2),("FOUND",3)]]]
         r=next(iter(diagnosis(cases,groups).values()))
         self.assertEqual([r[k] for k in ("groups","zero_found","one_found","tied_found_only","informative")],[4,1,1,1,1])
+    def test_forward_profile_metadata_and_exact_replay(self):
+        import importlib.util
+        if importlib.util.find_spec("shapely") is None:self.skipTest("optional geometry")
+        from ship_layout.engineering_comparison import tiny
+        from ship_layout.learning_data import action_groups
+        from ship_layout.metric_dataset import replay
+        from ship_layout.tabular_features import FeatureContext
+        c=tiny();s=c.scenario
+        groups=action_groups(s,7,3,4,40,profile="forward_diverse",constraints=c)
+        self.assertTrue(groups)
+        for g in groups:
+            self.assertIsInstance(g["rollout_seed"],int)
+            self.assertEqual(g["sampling_profile"],"forward_diverse")
+            self.assertEqual(g["actual_depth"],len(g["partial"]))
+            g["split"]="train"
+        self.assertGreater(replay({s.id:(c,FeatureContext(s,c.accepts))},groups)["replayed_actions"],0)
 if __name__=="__main__":unittest.main()
+
