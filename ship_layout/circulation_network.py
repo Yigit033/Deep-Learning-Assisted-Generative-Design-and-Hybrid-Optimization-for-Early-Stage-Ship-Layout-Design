@@ -37,7 +37,7 @@ def validate_segments(raw,segments,min_width,origin):
         for j in links[stack.pop()]-visited:
             visited.add(j);stack.append(j)
     if len(visited)!=len(shapes):raise ValueError("corridor segments must form a connected full-width network")
-    return {"segment_count":len(shapes),"full_width_joins":sum(map(len,links))//2,
+    return {"segments_m":[list(g.bounds) for g in shapes],"links":[[i,j] for i,ns in enumerate(links) for j in sorted(ns) if i<j],"segment_count":len(shapes),"full_width_joins":sum(map(len,links))//2,
             "minimum_segment_width_m":min(min(g.bounds[2]-g.bounds[0],g.bounds[3]-g.bounds[1]) for g in shapes),
             "declared_min_width_m":min_width,"scope":"segment and joint span checks, not certified clear widths or escape routes"}
 

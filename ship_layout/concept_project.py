@@ -45,7 +45,8 @@ def generate(project,seconds,seed,models=None):
     if type(seed) is not int or not 0<=seed<=2**32-4:raise ValueError("invalid seed")
     t=perf_counter();c=compile_project(project);compile_s=perf_counter()-t;s=c.scenario
     if project["version"]==NETWORK_VERSION and models is not None:
-        raise ValueError("frozen V2 models not admitted for expanded corridor-network projects")
+        from .network_rankers import NetworkModels
+        if not isinstance(models,NetworkModels):raise ValueError("frozen V2 models not admitted for expanded corridor-network projects")
     # Import cost excluded equally; reported separately. Frozen model is loaded by caller.
     t=perf_counter()
     import pymoo.optimize,pymoo.algorithms.moo.nsga2
@@ -53,7 +54,7 @@ def generate(project,seconds,seed,models=None):
         import torch
     warm_s=perf_counter()-t
     plan=(("local",.25),("nsga2",.75)) if models is None else (("local",.20),("pairwise",.25),("gnn",.25),("nsga2",.30))
-    config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
+    config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if project["version"]==NETWORK_VERSION else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
     front={};origins={};phases=[];events=[];first=None
     start=perf_counter();deadline=start+seconds;fraction=0.
     for i,(method,share) in enumerate(plan):
@@ -143,10 +144,13 @@ def main():
     p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
     a=p.parse_args();models=None
     project=json.loads(a.project.read_text(encoding="utf-8"))
-    if a.models is not None and project.get("version")==NETWORK_VERSION:p.error("network projects require new feature/model validation; use classical mode")
     if a.models is not None:
-        from .metric_rankers import MetricModels
-        models=MetricModels(a.models,trusted=a.trusted_models)
+        if project.get("version")==NETWORK_VERSION:
+            from .network_rankers import NetworkModels
+            models=NetworkModels(a.models,trusted=a.trusted_models)
+        else:
+            from .metric_rankers import MetricModels
+            models=MetricModels(a.models,trusted=a.trusted_models)
     elif a.trusted_models:p.error("--trusted-models requires --models")
     r=run(project,a.output,a.seconds,a.seed,models)
     print("CONCEPT_RESULT "+json.dumps({k:r[k] for k in ("room_count","grid_cells","status","search_elapsed_s","first_feasible_s","metrics","phases","designs")},allow_nan=False),flush=True)

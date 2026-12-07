@@ -108,3 +108,6 @@ Declared concept project input and shared constraint compile, early bounded dive
 
 ## P0.6 — expanded concept geometry
 v0.31 CI 47829523830 passed 126/126 tests, 5 audited DXF alternatives, 113 successful AI calls. v0.32 expanded network contract, 32 rooms / 6000 cells, fast exact domain enumeration and bounded lazy paths, 24/32-room synthetic CAD validation pending. Frozen V2 learned models explicitly rejected for network contract. V3.1 retry 47829523769 pending. See EXPANDED_GEOMETRY.md.
+
+## P0.7 — Network-aware AI
+P0.6 verified 132 tests and 5 actual 24/32-room CAD alternatives, classic only. New room/segment graph, network teacher, independent training and explicit model provider integrated; 135-test full gate, 9 neural fits + pairwise control and matched AI/classic CAD examples pending. No real geometry or independent superiority claim. See NETWORK_AI.md. DWG adapter deferred, DXF verified.
