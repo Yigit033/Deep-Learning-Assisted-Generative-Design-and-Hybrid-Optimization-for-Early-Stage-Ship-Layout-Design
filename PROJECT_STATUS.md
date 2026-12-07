@@ -62,3 +62,6 @@ Common engineering domains integrated in classical comparators and expert sampli
 
 ## P6.4 update
 P6.3b CI passed (84 executed tests, 3 graph skips). Metric synthetic dataset generator and separate split artifacts implemented; inspect CI for measured counts and readiness. No real calibration or new training. See METRIC_DATASET.md.
+
+## P6.4.2–P6.4.3 update
+v1 verified 1140 actions and 97.7% replay agreement, ranking blocked by four near-geometry pairs. v2 36-root generator and geometry-only component splitting, four profiles, budget and CP challenges implemented; inspect Advanced metric dataset and quality gates CI. No training or real-data claim. See METRIC_DATASET_QUALITY.md.

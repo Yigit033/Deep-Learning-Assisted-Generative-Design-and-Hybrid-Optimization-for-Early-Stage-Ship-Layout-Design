@@ -167,10 +167,10 @@ def assess(cases,groups,contexts,geometry,replay_limit):
             "classification_checks":clf,"ranking_ready":all(rank.values()),"classification_ready":all(clf.values()),
             "real_data_ready":False,"limitations":"Development pilot; thresholds not statistical power; no real-vessel calibration or blind final benchmark."}
 
-def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,replay_limit=6):
+def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,replay_limit=6,*,generator=None,quality_hook=None):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget,baseline_nodes,replay_limit)):
         raise ValueError("positive integer budgets required")
-    generated=generate(seed,variants);cases=[r for r,_ in generated]
+    generated=(generate if generator is None else generator)(seed,variants);cases=[r for r,_ in generated]
     geometry=audit_splits(cases)
     samples=[];baselines=[];coverage=[];contexts={}
     for i,(row,c) in enumerate(generated):
@@ -199,20 +199,22 @@ def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,r
         if (i+1)%8==0:print(f"METRIC_DATA_PROGRESS {i+1}/{len(cases)}",flush=True)
     counts=audit_labels(cases,samples)
     quality=assess(cases,samples,contexts,geometry,replay_limit)
+    if quality_hook is not None:
+        quality=quality_hook(cases,samples,contexts,quality)
     splits={}
     for split in SPLITS:
         cc=[r for r in cases if r["split"]==split];gg=[g for g in samples if g["split"]==split]
         # Only coverage for held-out splits. No outcome breakdown used for tuning.
         splits[split]={"families":len({r["family_id"] for r in cc}),"scenarios":len(cc),
                        "groups":len(gg),"actions":sum(len(g["actions"]) for g in gg)}
-    manifest={"schema_version":"0.21","generator_version":VERSION,"feature_version":FEATURE_VERSION,
+    manifest={"schema_version":"0.21" if generator is None else "0.22","generator_version":cases[0]["generator_version"],"feature_version":FEATURE_VERSION,
               "feature_names":list(FEATURE_NAMES),"rule_version":RULE_VERSION,"source":"synthetic metric engineering program; no real geometry",
               "parameters":{"seed":seed,"variants":variants,"groups":groups,"actions":actions,"rollout_budget":budget,
                             "baseline_nodes":baseline_nodes,"replay_limit":replay_limit},
-              "counts":{"families":24,"scenarios":len(cases),"groups":len(samples),"actions":sum(counts.values()),
+              "counts":{"families":len({r["family_id"] for r in cases}),"scenarios":len(cases),"groups":len(samples),"actions":sum(counts.values()),
                         "verified_constructive_witnesses":len(cases)},
               "split_counts":splits,"coverage":coverage,"quality":quality,
-              "limitations":"12 width template groups; synthetic straight corridors, rectangular rooms, no real calibration. Held-out files generated and audited, not blind final evidence. Bounded labels are not global optima."}
+              "limitations":"Synthetic straight corridors, rectangular rooms, no real calibration. Held-out files generated and audited, not blind final evidence. Bounded labels are not global optima." if generator is not None else "12 width template groups; synthetic straight corridors, rectangular rooms, no real calibration. Held-out files generated and audited, not blind final evidence. Bounded labels are not global optima."}
     return {"cases":cases,"groups":samples,"baselines":baselines,"manifest":manifest}
 
 def main():
