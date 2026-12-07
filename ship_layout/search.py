@@ -1,6 +1,7 @@
 """Finite-grid reference search. Complete enumeration is for tiny cases."""
 from dataclasses import dataclass
 from random import Random
+from math import isfinite
 from time import perf_counter
 from .model import Placement, neighbors
 from .validator import violations, _score_valid
@@ -49,11 +50,25 @@ def _domain(s,r):
                     yield Placement(r.id,x,y,w,h,door),mask,border
 
 
-def solve(s,budget=25000,seed=None):
+def solve(s,budget=25000,seed=None,*,seconds=None):
     if type(budget) is not int or budget<1:
         raise ValueError("budget must be positive integer")
+    if seconds is not None and (not isfinite(seconds) or seconds<=0):
+        raise ValueError('seconds must be finite and positive')
     start=perf_counter()
-    domains={r.id:list(_domain(s,r)) for r in s.rooms}
+    deadline=None if seconds is None else start+seconds
+    def timed_out():
+        return deadline is not None and perf_counter()>=deadline
+    domains={}
+    for r in s.rooms:
+        d=[]
+        for item in _domain(s,r):
+            if timed_out():
+                return Result('TIME_LIMIT',0,0,0,perf_counter()-start,None,())
+            d.append(item)
+        domains[r.id]=d
+        if timed_out():
+            return Result('TIME_LIMIT',0,0,0,perf_counter()-start,None,())
     order=sorted(domains,key=lambda k:(len(domains[k]),k))
     if seed is not None:
         rng=Random(seed)
@@ -63,9 +78,13 @@ def solve(s,budget=25000,seed=None):
     attempts=valid=invalid=0
     first=None
     exhausted=False
+    timed=False
     chosen=[]
     def dfs(level,occupied):
-        nonlocal attempts,valid,invalid,first,exhausted
+        nonlocal attempts,valid,invalid,first,exhausted,timed
+        if timed_out():
+            exhausted=timed=True
+            return
         if level==len(order):
             layout=tuple(sorted(p for p,_,_ in chosen))
             if violations(s,layout):
@@ -79,6 +98,9 @@ def solve(s,budget=25000,seed=None):
             return
         rid=order[level]
         for p,mask,border in domains[rid]:
+            if timed_out():
+                exhausted=timed=True
+                return
             if attempts>=budget:
                 exhausted=True
                 return
@@ -101,5 +123,5 @@ def solve(s,budget=25000,seed=None):
                 return
     if all(domains.values()):
         dfs(0,0)
-    return Result("BUDGET_EXHAUSTED" if exhausted else "COMPLETE",attempts,valid,invalid,
+    return Result("TIME_LIMIT" if timed else ("BUDGET_EXHAUSTED" if exhausted else "COMPLETE"),attempts,valid,invalid,
                   perf_counter()-start,first,tuple(sorted(archive.items())))

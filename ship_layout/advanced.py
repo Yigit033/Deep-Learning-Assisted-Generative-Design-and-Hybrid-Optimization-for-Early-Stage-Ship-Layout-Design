@@ -20,6 +20,7 @@ class AdvancedResult:
     budget: dict
     work: dict
     archive: tuple
+    first_feasible_s: float | None = None
 
 
 def domains(s):
@@ -48,8 +49,9 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
     if type(seed) is not int or not 0 <= seed <= 2**31-1:
         raise ValueError("seed must be a nonnegative signed 32-bit integer")
     start = perf_counter()
-    ds = domains(s)
+    ds = {}
     archive = {}
+    first = None
     solves = branches = conflicts = incumbents = 0
 
     def result(status):
@@ -57,8 +59,17 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
                               {"seconds": seconds, "seed": seed, "workers": 1},
                               {"solver_calls": solves, "branches": branches,
                                "conflicts": conflicts, "validated_incumbents": incumbents},
-                              tuple(sorted(archive.items())))
+                              tuple(sorted(archive.items())),first)
 
+    for r in s.rooms:
+        d=[]
+        for item in _domain(s,r):
+            if perf_counter()-start>=seconds:
+                return result('TIME_LIMIT')
+            d.append(item)
+        ds[r.id]=d
+        if perf_counter()-start>=seconds:
+            return result('TIME_LIMIT')
     if not all(ds.values()):
         return result("COMPLETE")
     model = cp_model.CpModel()
@@ -142,6 +153,19 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
     model.add(gap==box-sum(areas.values()))
     # Lexicographic objective; the multiplier exceeds the full range of gap.
     model.minimize((area_bound+1)*access+gap)
+
+    class Observe(cp_model.CpSolverSolutionCallback):
+        def on_solution_callback(self):
+            nonlocal first,incumbents
+            layout=tuple(sorted(ds[rid][self.value(var)][0] for rid,var in idx.items()))
+            score=objectives(s,layout)
+            if score!=(self.value(access),self.value(gap)):
+                raise RuntimeError('CP-SAT callback and evaluator disagree')
+            incumbents+=1
+            if first is None:
+                first=perf_counter()-start
+            insert(archive,score,layout)
+
     while True:
         remaining=seconds-(perf_counter()-start)
         if remaining<=0:
@@ -150,7 +174,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         solver.parameters.max_time_in_seconds=remaining
         solver.parameters.num_search_workers=1
         solver.parameters.random_seed=seed
-        status=solver.solve(model)
+        status=solver.solve(model,Observe())
         solves+=1
         branches+=solver.num_branches
         conflicts+=solver.num_conflicts
@@ -164,7 +188,9 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         score=objectives(s,layout)
         if score!=(solver.value(access),solver.value(gap)):
             raise RuntimeError("CP-SAT and independent evaluator disagree")
-        incumbents+=1
+        if first is None:
+            first=perf_counter()-start
+            incumbents+=1
         insert(archive,score,layout)
         if status!=cp_model.OPTIMAL:
             return result("TIME_LIMIT")
@@ -173,7 +199,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         model.add(gap<score[1])
 
 
-def solve_nsga2(s, population=32, generations=20, seed=1):
+def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None):
     """NSGA-II with continuous random-key encoding and greedy decoder.
 
     No optimality certificate. A failed decoder is not proof of infeasibility.
@@ -190,27 +216,47 @@ def solve_nsga2(s, population=32, generations=20, seed=1):
         raise ValueError("generations must be positive integer")
     if type(seed) is not int or not 0 <= seed <= 2**32-1:
         raise ValueError("seed must be a nonnegative unsigned 32-bit integer")
+    if seconds is not None and (not isfinite(seconds) or seconds<=0):
+        raise ValueError('seconds must be finite and positive')
     start=perf_counter()
-    ds=domains(s)
-    order=sorted(ds,key=lambda rid:(len(ds[rid]),rid))
+    deadline=None if seconds is None else start+seconds
+    def timed_out():
+        return deadline is not None and perf_counter()>=deadline
+    ds={}
     archive={}
+    first=None
     evaluations=valid=failed=checks=0
     def result(status):
         return AdvancedResult("nsga2",status,perf_counter()-start,
-                              {"population":population,"generations":generations,"seed":seed},
+                              {"population":population,"generations":generations,"seed":seed,"seconds":seconds},
                               {"evaluations":evaluations,"valid_decodes":valid,
                                "failed_decodes":failed,"placement_checks":checks},
-                              tuple(sorted(archive.items())))
+                              tuple(sorted(archive.items())),first)
+    for r in s.rooms:
+        d=[]
+        for item in _domain(s,r):
+            if timed_out():
+                return result("TIME_LIMIT")
+            d.append(item)
+        ds[r.id]=d
+        if timed_out():
+            return result("TIME_LIMIT")
+    order=sorted(ds,key=lambda rid:(len(ds[rid]),rid))
     if not all(ds.values()):
         return result("EMPTY_DOMAIN")
     penalty=(1+sum(w for _,_,w in s.relations)*(len(s.corridor)-1),1+s.width*s.height)
+
+    class DeadlineReached(Exception):
+        pass
 
     class LayoutProblem(ElementwiseProblem):
         def __init__(self):
             super().__init__(n_var=len(order),n_obj=2,n_ieq_constr=1,
                              xl=0.0,xu=1.0)
         def _evaluate(self,x,out,*args,**kwargs):
-            nonlocal evaluations,valid,failed,checks
+            nonlocal evaluations,valid,failed,checks,first
+            if timed_out():
+                raise DeadlineReached
             evaluations+=1
             chosen=[]
             for key,rid in zip(x,order):
@@ -231,9 +277,14 @@ def solve_nsga2(s, population=32, generations=20, seed=1):
             layout=tuple(sorted(p for p,_,_ in chosen))
             score=objectives(s,layout)
             valid+=1
+            if first is None:
+                first=perf_counter()-start
             insert(archive,score,layout)
             out["F"]=np.asarray(score,dtype=float)
             out["G"]=np.asarray([0.0])
     algorithm=NSGA2(pop_size=population,eliminate_duplicates=False)
-    minimize(LayoutProblem(),algorithm,("n_gen",generations),seed=seed,verbose=False)
+    try:
+        minimize(LayoutProblem(),algorithm,("n_gen",generations),seed=seed,verbose=False)
+    except DeadlineReached:
+        return result("TIME_LIMIT")
     return result("GENERATION_LIMIT")
