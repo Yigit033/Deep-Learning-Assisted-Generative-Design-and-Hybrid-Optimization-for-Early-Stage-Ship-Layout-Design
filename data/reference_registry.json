@@ -26,10 +26,20 @@
       "license": "CC BY-SA 2.5",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.5/",
       "format": "PNG",
-      "status": "licensed_reference_image_inspected",
+      "status": "acquired_in_ci",
       "metric_review": false,
       "training_allowed": false,
-      "notes": "Six levels A–F, color-coded functions; image reviewed in browser. No metric scale established; verify design date and rights attribution before derivatives. No CAD equivalence."
+      "notes": "Six levels A–F, color-coded functions; original raster inspected and CI retrieved with PNG CRC checks. No metric scale established; no approved polygons or training admission. Raw bytes local to runner, provenance artifact retained; exact original URL available.",
+      "acquisition": {
+        "run_id": 47812478380,
+        "artifact_id": 16055482884,
+        "bytes": 841930,
+        "sha256": "18aba11a8b12f5eee1b151c1db820554871dfc5c62292662ef733fd472a6d319",
+        "dimensions_px": [
+          2382,
+          3368
+        ]
+      }
     },
     {
       "id": "aurora",

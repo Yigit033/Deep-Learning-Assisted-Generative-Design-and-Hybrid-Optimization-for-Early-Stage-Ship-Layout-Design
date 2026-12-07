@@ -20,3 +20,5 @@ See data/reference_registry.json: eight named real-vessel candidates including G
 
 ### Licensed raster acquisition
 Run `python -m ship_layout.reference_intake` to retrieve the exact Polarstern original file and attribution into ignored data/raw/polarstern. Bounded download, exact URL, PNG chunk CRC and expected 2382×3368 dimensions; calculate SHA-256 and publish only provenance in separate CI. First digest records acquired bytes, not independently pre-pinned identity. No other source downloaded without verified terms; no geometry/training admission. Inspect acquisition CI for actual success.
+
+Acquisition verified: CI run 47812478380, artifact 16055482884. Polarstern original PNG retrieved, 841930 bytes, SHA-256 18aba11a8b12f5eee1b151c1db820554871dfc5c62292662ef733fd472a6d319. Two real vessel references have now been acquired at least once (Gunnerus CAD and Polarstern raster); zero reviewed real deck geometries. Raw bytes were not uploaded; download from licensed original source. Retain published license and attribution.
