@@ -2,7 +2,7 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.12
+## Current milestone — v0.13
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
@@ -12,7 +12,7 @@ Reference exhaustive/budgeted search, independent constraint validator, CP-SAT d
 - [Existing solutions](EXISTING_SOLUTIONS.md) · [Dataset research](DATASET_RESEARCH.md)
 - [Problem formulation](PROBLEM_FORMULATION.md) · [Research gap](RESEARCH_GAP.md)
 - [Executable prototype](PROTOTYPE_SPEC.md) · [Reference results](BASELINE_RESULTS.md)
-- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md) · [Expert labeling](EXPERT_LABELING.md) · [ML baseline](ML_BASELINE.md) · [Data realism](DATA_REALISM.md) · [GNN pilot](GNN_PILOT.md) · [Project status](PROJECT_STATUS.md) · [Hybrid foundation](HYBRID_FOUNDATION.md) · [Hybrid benchmark](HYBRID_BENCHMARK.md) · [Search optimization](SEARCH_OPTIMIZATION.md)
+- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md) · [Expert labeling](EXPERT_LABELING.md) · [ML baseline](ML_BASELINE.md) · [Data realism](DATA_REALISM.md) · [GNN pilot](GNN_PILOT.md) · [Project status](PROJECT_STATUS.md) · [Hybrid foundation](HYBRID_FOUNDATION.md) · [Hybrid benchmark](HYBRID_BENCHMARK.md) · [Search optimization](SEARCH_OPTIMIZATION.md) · [Real data acquisition](REAL_DATA_ACQUISITION.md)
 
 ## Quick start
 
@@ -79,7 +79,8 @@ P5.3: opt-in incremental features and shared graph state; run `python -m ship_la
 - P4.2: graph pilot passed; GNN mean ranking 69.36%, Ridge 72.08% (development validation).
 - P5.1: integration verified, 42 tests and 15 runs passed.
 - P5.2: matched wall/branch development benchmark; inspect Hybrid performance benchmark CI.
-- P5.3: implementation ablation, incremental domain features and graph reuse; inspect CI before enabling by default.
-- Next: review performance evidence; prioritize realistic engineering data/model.
+- P5.3: 50 tests and 144 runs passed; fixed-branch median speed ratios 1.90 heuristic, 1.69 ML, 1.54 GNN. Optimized path remains explicit for reproducibility.
+- P6.1: pinned Gunnerus metadata inspected; research-only acquisition/audit workflow added. CAD and training gates remain separate.
+- Next: P6.2 calibrated geometry and human-reviewed deck extraction; obtain more vessel lineages.
 
 No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.

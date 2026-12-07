@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.12 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.13 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -31,4 +31,5 @@
 Product readiness and thesis readiness are separate gates. A credible master's thesis can stop at a rigorously validated single-deck learned-search contribution. A production whole-ship design platform is a substantially larger engineering undertaking. No percent-completion or delivery date is asserted.
 
 ## P5.3 update
-Opt-in exact feature reuse and graph batching implemented; 144 paired development runs configured. Original path remains the default pending parity and timing verification. Adaptive model selection and retraining deferred. Real-data gate remains critical.
+Opt-in exact feature reuse and graph batching verified: 50 tests, 144 paired runs, fixed-branch endpoint parity. Original path remains default for protocol continuity. Adaptive model selection and retraining deferred. Real-data gate remains critical.
+\n## P6.1 update\nPinned Gunnerus metadata inspected (5 levels, 38 entries, 17 reported areas). Non-commercial research intake added; inspect Real civilian reference audit CI for actual DXF acquisition. No verified room polygons or new training labels. See REAL_DATA_ACQUISITION.md.\n
