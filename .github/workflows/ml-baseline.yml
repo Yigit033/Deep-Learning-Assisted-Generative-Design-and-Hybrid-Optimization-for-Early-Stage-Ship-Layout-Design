@@ -1,0 +1,39 @@
+name: ML baseline pilot
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install learning dependencies
+        run: python -m pip install -r requirements-learning.txt
+      - name: All tests
+        run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: expert-labeling-pilot
+          run-id: 47766470742
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/pilot-v3
+      - name: Fit and compare development models
+        run: python -m ship_layout.ml_baseline --output results/ml-pilot
+      - name: Audit output
+        run: |
+          python -c "import json; d=json.load(open('results/ml-pilot/report.json')); assert d['train_actions']==1398 and d['validation_actions']==292; assert not d['holdout_files_read']; print('Selected:',d['selection']); print('Ranking beats handcrafted:',d['ranking_beats_handcrafted'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-baseline-development
+          path: results/ml-pilot/

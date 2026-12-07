@@ -1,0 +1,70 @@
+"""Inference-available tabular features shared by future learned search."""
+from .advanced import compatible
+from .model import distances
+from .search import _domain
+
+FEATURE_VERSION="tabular-v1"
+FEATURE_NAMES=(
+    "width","height","delta_m","room_count","placed_fraction","blocked_fraction",
+    "corridor_fraction","occupied_fraction","minimum_area_fraction",
+    "target_min_area_fraction","target_shape_count","target_weight_fraction",
+    "target_required_fraction","target_forbidden_fraction","candidate_x","candidate_y",
+    "candidate_w","candidate_h","candidate_door_x","candidate_door_y",
+    "incremental_access","partial_bbox_gap","remaining_domain_mean",
+    "remaining_domain_min","empty_domain_fraction","target_domain_fraction",
+)
+
+
+class FeatureContext:
+    """Precompute static domains and path distances for one scenario."""
+    def __init__(self,s):
+        self.s=s
+        self.domains={r.id:list(_domain(s,r)) for r in s.rooms}
+        self.by_p={v[0]:v for d in self.domains.values() for v in d}
+        self.paths={c:distances(s.corridor,c) for c in s.corridor}
+        self.weights={(a,b):w for a,b,w in s.relations}
+        self.rooms={r.id:r for r in s.rooms}
+        self.total_weight=max(1,sum(self.weights.values()))
+    def legal(self,item,fixed):
+        s=self.s
+        p,m,b=item
+        return all(compatible(s,p,m,b,q,n) for q,n,_ in fixed)
+    def vector(self,partial,target,candidate):
+        s=self.s; n=len(s.rooms); area=s.width*s.height
+        p=candidate
+        if p.room_id!=target or target in {q.room_id for q in partial}:
+            raise ValueError("invalid target")
+        fixed=[self.by_p[q] for q in partial]
+        item=self.by_p[p]
+        if not self.legal(item,fixed):
+            raise ValueError("illegal candidate")
+        with_p=fixed+[item]
+        placements=tuple(partial)+(p,)
+        chosen={q.room_id for q in placements}
+        remaining=[]
+        for rid,domain in self.domains.items():
+            if rid not in chosen:
+                remaining.append(sum(self.legal(v,with_p) for v in domain)/max(1,len(domain)))
+        path_norm=max(1,len(s.corridor)-1)*self.total_weight
+        incremental=sum(self.weights.get(tuple(sorted((target,q.room_id))),0)*
+                        self.paths[p.access][q.access] for q in partial)/path_norm
+        gap=(max(q.x+q.w for q in placements)-min(q.x for q in placements))*(
+            max(q.y+q.h for q in placements)-min(q.y for q in placements))-sum(q.w*q.h for q in placements)
+        room=self.rooms[target]
+        values=[s.width,s.height,s.delta_m,n,len(partial)/n,len(s.blocked)/area,
+                len(s.corridor)/area,sum(q.w*q.h for q in partial)/area,
+                sum(r.min_area_cells for r in s.rooms)/area,
+                room.min_area_cells/area,len(room.shapes),
+                sum(w for e,w in self.weights.items() if target in e)/self.total_weight,
+                sum(target in e for e in s.required)/max(1,n-1),
+                sum(target in e for e in s.forbidden)/max(1,n-1),
+                p.x/s.width,p.y/s.height,p.w/s.width,p.h/s.height,p.access[0]/s.width,p.access[1]/s.height,
+                incremental,gap/area,sum(remaining)/len(remaining) if remaining else 1,
+                min(remaining,default=1),sum(v==0 for v in remaining)/max(1,len(remaining)),
+                sum(self.legal(v,fixed) for v in self.domains[target])/max(1,len(self.domains[target]))]
+        return values
+
+
+def heuristic(values):
+    """Lower is preferred. Fixed, untuned local cost and domain pressure."""
+    return values[20]+values[21]+(1-values[23])+2*values[24]
