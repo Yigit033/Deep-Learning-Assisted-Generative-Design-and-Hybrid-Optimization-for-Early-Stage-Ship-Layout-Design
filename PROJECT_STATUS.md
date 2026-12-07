@@ -87,3 +87,6 @@ Frozen metric model adapters and shared GINE architecture implemented. Timed Par
 
 ## P6.5d initial implementation
 Pinned Gunnerus 1-Deck reported area challenge (12 synthetic cases, 120 planned frozen-policy runs) and separate fresh v3 synthetic scaling (72 roots, 144 scenarios, up to 6912 labels, stricter gates) implemented. P6.5c full tests passed; experiments still running at time of change. No real deck polygons admitted, no new training. See REAL_CALIBRATION_SCALING.md.
+
+## P6.5d.3
+P6.5c verified 105 tests, 12 training and 230 online runs. Real-area challenge passed 108 tests and 120 runs; local and NSGA feasible 24/24, learned and handcrafted 0/24 at 0.5s. V3 learning curve gated on exact producer artifact and both readiness flags; full feature re-audit and 48 training runs implemented, pending results. No real geometry admission. See LEARNING_CURVE.md.
