@@ -25,7 +25,7 @@ class DeadlineReached(Exception):
 
 
 def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7,
-                 allow_fallback=False,optimized=False,constraints=None):
+                 allow_fallback=False,optimized=False,constraints=None,on_incumbent=None):
     """MRV + forward checking; all policies only reorder existing candidates.
 
     ranker(context, partial, target, candidates, check_deadline) returns one
@@ -138,6 +138,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             if first is None:
                 first=perf_counter()-start
             insert(archive,score,layout)
+            if on_incumbent is not None and archive.get(score) is layout:
+                on_incumbent(perf_counter()-start,score,layout)
             return
         if any(not d for d in domains.values()):
             work["forward_cuts"]+=1

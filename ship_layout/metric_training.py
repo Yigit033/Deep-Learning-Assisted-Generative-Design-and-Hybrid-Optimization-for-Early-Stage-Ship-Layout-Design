@@ -130,24 +130,8 @@ def train_graph(tr,va,out):
         x=torch.cat(xs);return x.mean(0),x.std(0,unbiased=False).clamp_min(1e-6)
     tm,ts=stats([g.tabular for g in train]);nm,ns=stats([g.x for g in train])
     em,es=stats([g.edge_attr for g in train if len(g.edge_attr)])
-    class Net(nn.Module):
-        def __init__(self,mode):
-            super().__init__();self.mode=mode
-            for k,v in (("tm",tm),("ts",ts),("nm",nm),("ns",ns),("em",em),("es",es)):self.register_buffer(k,v.clone())
-            self.tab=nn.Sequential(nn.Linear(44,32),nn.ReLU(),nn.Linear(32,32),nn.ReLU())
-            self.node=nn.Linear(NODE_DIM,32)
-            self.convs=nn.ModuleList([GINEConv(nn.Sequential(nn.Linear(32,32),nn.ReLU(),nn.Linear(32,32)),edge_dim=EDGE_DIM) for _ in range(2)])
-            self.norms=nn.ModuleList([nn.LayerNorm(32) for _ in range(2)])
-            self.head=nn.Linear(32 if mode=="tabular" else 96,2)
-        def forward(self,b):
-            t=self.tab((b.tabular-self.tm)/self.ts)
-            if self.mode!="tabular":
-                h=self.node((b.x-self.nm)/self.ns)
-                e=b.edge_index if self.mode=="graph" else b.edge_index[:,:0]
-                a=(b.edge_attr-self.em)/self.es if self.mode=="graph" else b.edge_attr[:0]
-                for conv,norm in zip(self.convs,self.norms):h=norm(h+F.relu(conv(h,e,a)))
-                t=torch.cat([t,global_mean_pool(h,b.batch),h[b.target_mask]],dim=1)
-            y=self.head(t);return 2*torch.sigmoid(y[:,0]),y[:,1]
+    from .metric_graph_model import MetricGNN
+    def Net(mode):return MetricGNN(mode,tm,ts,nm,ns,em,es)
     def predict(model):
         model.eval();c=[];p=[]
         with torch.no_grad():

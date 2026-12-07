@@ -36,7 +36,7 @@ def compatible(s, p, mask, border, q, qmask):
                 (edge in s.forbidden and touches))
 
 
-def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints=None):
+def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints=None,on_incumbent=None):
     """Enumerate the discrete Pareto front via lexicographic epsilon cuts.
 
     COMPLETE certifies the front only for this finite model. Timeout/unknown
@@ -174,6 +174,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints
             if first is None:
                 first=perf_counter()-start
             insert(archive,score,layout)
+            if on_incumbent is not None and archive.get(score) is layout:
+                on_incumbent(perf_counter()-start,score,layout)
 
     while True:
         remaining=seconds-(perf_counter()-start)
@@ -203,6 +205,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints
             first=perf_counter()-start
             incumbents+=1
         insert(archive,score,layout)
+        if on_incumbent is not None and archive.get(score) is layout:
+            on_incumbent(perf_counter()-start,score,layout)
         if status!=cp_model.OPTIMAL:
             return result("TIME_LIMIT")
         if scalar or score[1]==0:
@@ -210,7 +214,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints
         model.add(gap<score[1])
 
 
-def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, constraints=None):
+def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, constraints=None,on_incumbent=None):
     """NSGA-II with continuous random-key encoding and greedy decoder.
 
     No optimality certificate. A failed decoder is not proof of infeasibility.
@@ -296,6 +300,8 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, const
             if first is None:
                 first=perf_counter()-start
             insert(archive,score,layout)
+            if on_incumbent is not None and archive.get(score) is layout:
+                on_incumbent(perf_counter()-start,score,layout)
             out["F"]=np.asarray(score,dtype=float)
             out["G"]=np.asarray([0.0])
     algorithm=NSGA2(pop_size=population,eliminate_duplicates=False)

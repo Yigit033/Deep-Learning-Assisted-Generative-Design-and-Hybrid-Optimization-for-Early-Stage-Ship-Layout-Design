@@ -1,0 +1,77 @@
+name: Metric AI-assisted hybrid benchmark
+on:
+  push:
+    paths:
+      - 'ship_layout/metric_benchmark.py'
+      - 'ship_layout/metric_rankers.py'
+      - 'ship_layout/metric_graph_model.py'
+      - 'tests/test_metric_benchmark.py'
+      - '.github/workflows/metric-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Mandatory tests without skips
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<102:raise SystemExit("Full dependency gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v2-development
+          run-id: 47809450304
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: engineering-aware-development-features
+          run-id: 47812204963
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/engineering-features
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-engineering-trained-development
+          run-id: 47813711770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/metric-training
+      - run: python -m ship_layout.metric_benchmark
+      - name: Verify paired result matrix
+        run: |
+          python - <<'PY'
+          import json,csv
+          from pathlib import Path
+          from ship_layout.suite import canonical_hash
+          p=Path("results/metric-benchmark")
+          d=json.loads((p/"report.json").read_text())
+          assert len(d["runs"])==220 and len(d["summary"])==22
+          assert sum(r["kind"]=="wall" for r in d["runs"])==160
+          assert sum(r["kind"]=="branches" for r in d["runs"])==60
+          assert d["protocol_sha256"]==canonical_hash(d["protocol"]) and d["prediction_replay"]["passed"]
+          assert all(x["audit"]["engineering_pass"] for r in d["runs"] for x in r["archive"])
+          assert all(e["elapsed_s"]<=r["limit"] for r in d["runs"] if r["kind"]=="wall" for e in r["incumbent_events"])
+          assert not d["holdout_files_read"] and not d["real_vessel_geometry_used"]
+          assert len(list(csv.DictReader((p/"runs.csv").open())))==220 and len(list((p/"previews").glob("*.svg")))==40
+          print("220 metric paired runs and 40 previews verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-hybrid-benchmark-development
+          path: results/metric-benchmark/
