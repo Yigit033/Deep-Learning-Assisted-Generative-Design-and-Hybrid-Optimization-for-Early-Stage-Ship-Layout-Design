@@ -76,3 +76,5 @@ Previous PyG test passed, 1329 feature rows generated; final CI failed on malfor
 
 ## P6.5a
 Full feature CI 47812204963 passed 98/98 zero skips and 1329 parity/tensor checks. New frozen-data ML and GNN development training workflow added, check actual CI before claiming completion. No real-vessel training or online performance evidence yet.
+
+P6.5a CI succeeded: 99 tests no skips, nine neural runs, paired ranking 0.766222 vs heuristic 0.691111 family macro on development validation; GNN mean 0.669494. Artifacts verified. Online inference and matched-budget comparison pending; real reference count five acquired, ten catalogued, zero reviewed metric decks, zero real training labels. No real-world or end-to-end superiority claim.
