@@ -30,7 +30,7 @@ PROGRAMS=(
     (("wet_lab","dry_lab","sample_store","utility","workshop"),("cabin_a","office","data_room","washroom","cabin_b")),
     (("galley","mess","provision","laundry","store"),("cabin_a","cabin_b","cabin_c","washroom","office")),
 )
-def root(i,variant,seed):
+def root(i,variant,seed,*,prefix='metric2'):
     if not 0<=i<ROOTS:raise ValueError("invalid template")
     rng=Random(seed+104729*i)
     profile=i%4
@@ -53,7 +53,7 @@ def root(i,variant,seed):
     if ood:obstacles.append(rect(1.,lower+cw,1.,1.))
     exits=[[.25,lower+.25]]
     if i%5!=0:exits.append([length-.25,lower+cw-.25])
-    fid=f"metric2-t{i:02d}"
+    fid=f"{prefix}-t{i:02d}"
     raw={"id":f"{fid}-v{variant:02d}","source_kind":"synthetic_design_demo","units":"m","delta_m":.5,
          "boundary":boundary,"circulation":hall,"exclusions":obstacles,
          "access_points_m":exits,"rooms":[],"relations":[],"required":[],"forbidden":[]}
@@ -108,7 +108,7 @@ def root(i,variant,seed):
             "design":raw,"requirements":spec,"contract_sha256":canonical_hash({"design":raw,"requirements":spec}),
             "witness_verified":True},c
 
-def assign(roots):
+def assign(roots,*,targets=None):
     """Connected near-geometry groups are indivisible, including OOD."""
     parent=list(range(len(roots)))
     def find(i):
@@ -123,7 +123,7 @@ def assign(roots):
     for i in range(len(roots)):components[find(i)].append(i)
     groups=sorted(components.values(),key=lambda g:canonical_hash([roots[i]["family_id"] for i in g]))
     totals=Counter();profile_counts=defaultdict(Counter);assignment={}
-    targets={"train":24,"validation":5,"test":3}
+    targets={"train":24,"validation":5,"test":3} if targets is None else targets
     # Assignment uses only geometry and declared profiles, never teacher outcomes.
     for group in groups:
         if any(roots[i]["ood_template"] for i in group):

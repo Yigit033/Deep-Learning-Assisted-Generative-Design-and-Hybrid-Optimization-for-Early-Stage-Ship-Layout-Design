@@ -1,0 +1,102 @@
+name: Real-area calibration and controlled synthetic scaling
+on:
+  push:
+    paths:
+      - 'ship_layout/real_area_calibration.py'
+      - 'ship_layout/metric_dataset_v3.py'
+      - 'tests/test_real_area_calibration.py'
+      - '.github/workflows/metric-calibration-scaling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Full dependency gate
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<108:raise SystemExit("Full dependency gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-engineering-trained-development
+          run-id: 47813711770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/metric-training
+      - run: python -m ship_layout.real_area_calibration --academic-noncommercial
+      - name: Verify aggregate calibration report
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("results/real-area-challenge/report.json").read_text())
+          assert d["observed_room_count"]==7 and abs(d["observed_area_total_m2"]-67.8)<1e-9
+          assert len(d["cases"])==12 and len(d["runs"])==120 and d["source_lineages"]==1
+          assert all(x["witness_verified"] and not x["real_geometry"] for x in d["cases"])
+          assert d["real_deck_geometry_admitted"]==0 and d["real_training_actions"]==0
+          print("120 area-conditioned stress runs verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-area-calibration-aggregate
+          path: results/real-area-challenge/report.json
+  scaling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-real-data.txt -r requirements-optimization.txt
+      - run: python -m ship_layout.metric_dataset_v3
+      - name: Verify dataset integrity
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          from ship_layout.suite import canonical_hash
+          p=Path("data/processed/metric-v3")
+          m=json.loads((p/"manifest.json").read_text());r=json.loads((p/"readiness.json").read_text())
+          assert m["counts"]["scenarios"]==144 and m["counts"]["families"]==72
+          assert m["counts"]["verified_constructive_witnesses"]==144
+          assert len(m["file_sha256"])==12 and all(hashlib.sha256((p/k).read_bytes()).hexdigest()==v for k,v in m["file_sha256"].items())
+          assert m["content_sha256"]==canonical_hash({k:v for k,v in m.items() if k not in ("source_commit","python","content_sha256")})
+          assert r["dataset_sha256"]==m["content_sha256"] and not r["real_data_ready"]
+          assert not m["quality"]["all_split_near_pairs"]
+          print("Scaled dataset integrity verified; inspect actual readiness gates")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-v3-development
+          path: |
+            data/processed/metric-v3/manifest.json
+            data/processed/metric-v3/readiness.json
+            data/processed/metric-v3/train.*.jsonl
+            data/processed/metric-v3/validation.*.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metric-v3-heldout
+          path: |
+            data/processed/metric-v3/test.*.jsonl
+            data/processed/metric-v3/ood.*.jsonl

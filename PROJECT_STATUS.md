@@ -84,3 +84,6 @@ Frozen metric model adapters and shared GINE architecture implemented. Timed Par
 
 ## P6.5b verified / P6.5c implementation
 220/220 benchmark runs, 102/102 tests, 283 retained layouts, 40 previews. Pairwise highest HV at 0.5s, NSGA-II highest at 2s; GNN not competitive. P6.5c grouped ordinal training, matched pointwise and graph/MLP controls plus 230 online paired runs implemented; CI pending. No new real data or held-out access. See METRIC_BENCHMARK.md and METRIC_RANK_LEARNING.md.
+
+## P6.5d initial implementation
+Pinned Gunnerus 1-Deck reported area challenge (12 synthetic cases, 120 planned frozen-policy runs) and separate fresh v3 synthetic scaling (72 roots, 144 scenarios, up to 6912 labels, stricter gates) implemented. P6.5c full tests passed; experiments still running at time of change. No real deck polygons admitted, no new training. See REAL_CALIBRATION_SCALING.md.
