@@ -92,11 +92,12 @@ def _rollout(s,ds,order,prefix,budget):
             "best_layout":[_placement(p) for p in best_layout] if best_layout is not None else None}
 
 
-def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'):
+def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform', teacher=None):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget)):
         raise ValueError("positive integer group/action/rollout budgets required")
     if profile not in ('uniform','stratified'):
         raise ValueError('unknown state sampling profile')
+    teacher=_rollout if teacher is None else teacher
     rng=Random(seed)
     base={r.id:list(_domain(s,r)) for r in s.rooms}
     order=sorted(base,key=lambda rid:(len(base[rid]),rid))
@@ -138,7 +139,7 @@ def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'
         records=[]
         for item in sampled:
             p=item[0]
-            label=_rollout(s,ds,order,prefix+[item],budget)
+            label=teacher(s,ds,order,prefix+[item],budget)
             records.append({"action":_placement(p),
                             "action_features":[p.x/s.width,p.y/s.height,p.w/s.width,p.h/s.height,
                                                p.access[0]/s.width,p.access[1]/s.height],

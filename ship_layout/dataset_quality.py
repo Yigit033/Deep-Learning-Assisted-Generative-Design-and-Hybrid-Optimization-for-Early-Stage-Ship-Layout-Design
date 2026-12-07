@@ -104,7 +104,7 @@ def ranking_stats(groups):
             "no_completion_fraction":outcomes["NO_COMPLETION"]/max(1,outcomes["FOUND"]+outcomes["NO_COMPLETION"])}
 
 
-def replay_audit(cases,groups,limit=12):
+def replay_audit(cases,groups,limit=12,*,teacher=_rollout):
     """Exact replay and alternate-order sensitivity on train/validation only."""
     lookup={r["scenario"]["id"]:parse_scenario(r["scenario"]) for r in cases}
     verified=compared=agree=tied_alt=lost=0
@@ -128,11 +128,11 @@ def replay_audit(cases,groups,limit=12):
             costs=[]
             for a in g["actions"]:
                 item=by_p[decode_placement(a["action"])]
-                label=_rollout(s,original,order,prefix+[item],g["rollout_budget"])
+                label=teacher(s,original,order,prefix+[item],g["rollout_budget"])
                 if any(a["label"].get(k)!=v for k,v in label.items()):
                     raise ValueError("rollout replay mismatch")
                 verified+=1
-                alt=_rollout(s,alternate,order,prefix+[item],g["rollout_budget"])
+                alt=teacher(s,alternate,order,prefix+[item],g["rollout_budget"])
                 costs.append((label["cost_numerator"],alt["cost_numerator"]))
             for (a,aa),(b,bb) in combinations(costs,2):
                 if a is None or b is None or a==b:
@@ -151,13 +151,13 @@ def replay_audit(cases,groups,limit=12):
             "note":"Original strict pairs with both alternate completions; alternate ties count against agreement. Lost pairs separately reported."}
 
 
-def assess(data,replay_limit=12):
+def assess(data,replay_limit=12,*,teacher=_rollout):
     cases=data["cases"]; groups=data["groups"]
     labels=audit_labels(cases,groups)
     geometry=geometry_audit(cases)
     stats={split:ranking_stats([g for g in groups if g["split"]==split])
            for split in ("train","validation")}
-    replay=replay_audit(cases,groups,replay_limit)
+    replay=replay_audit(cases,groups,replay_limit,teacher=teacher)
     t=THRESHOLDS
     ranking_checks={"train_group_count":stats["train"]["informative_groups"]>=t["train_min_informative_groups"],
                     "validation_group_count":stats["validation"]["informative_groups"]>=t["validation_min_informative_groups"],

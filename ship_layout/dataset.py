@@ -107,7 +107,7 @@ def build(families=24,variants=2,seed=2026,groups=3,actions=6,budget=300,baselin
     return build_from_cases(cases,seed,groups,actions,budget,baseline_nodes)
 
 
-def build_from_cases(cases,seed,groups,actions,budget,baseline_nodes,*,profile='uniform'):
+def build_from_cases(cases,seed,groups,actions,budget,baseline_nodes,*,profile='uniform',teacher=None):
     audit_splits(cases)
     families=len({r['family_id'] for r in cases})
     variants=len(cases)//families
@@ -133,7 +133,7 @@ def build_from_cases(cases,seed,groups,actions,budget,baseline_nodes,*,profile='
                                       "placements":[{"room_id":p.room_id,"x":p.x,"y":p.y,"w":p.w,"h":p.h,
                                                      "access":list(p.access)} for p in layout]}
                                      for score,layout in baseline.archive]})
-        generated=action_groups(s,local_seed,groups,actions,budget,profile=profile)
+        generated=action_groups(s,local_seed,groups,actions,budget,profile=profile,teacher=teacher)
         coverage.append({"scenario_id":s.id,"requested_groups":groups,"actual_groups":len(generated)})
         for g in generated:
             g.update(family_id=row["family_id"],split=row["split"],scenario_sha256=row["scenario_sha256"],

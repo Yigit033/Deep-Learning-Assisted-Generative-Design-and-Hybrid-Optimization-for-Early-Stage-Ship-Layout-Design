@@ -36,7 +36,7 @@ def compatible(s, p, mask, border, q, qmask):
                 (edge in s.forbidden and touches))
 
 
-def solve_cp_sat(s, seconds=10.0, seed=0):
+def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
     """Enumerate the discrete Pareto front via lexicographic epsilon cuts.
 
     COMPLETE certifies the front only for this finite model. Timeout/unknown
@@ -48,6 +48,10 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         raise ValueError("seconds must be finite and positive")
     if type(seed) is not int or not 0 <= seed <= 2**31-1:
         raise ValueError("seed must be a nonnegative signed 32-bit integer")
+    fixed=tuple(fixed)
+    fixed_by_id={p.room_id:p for p in fixed}
+    if len(fixed_by_id)!=len(fixed) or not set(fixed_by_id)<={r.id for r in s.rooms}:
+        raise ValueError('invalid fixed room identifiers')
     start = perf_counter()
     ds = {}
     archive = {}
@@ -56,7 +60,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
 
     def result(status):
         return AdvancedResult("cp_sat", status, perf_counter()-start,
-                              {"seconds": seconds, "seed": seed, "workers": 1},
+                              {"seconds": seconds, "seed": seed, "workers": 1, "scalar":scalar, "fixed_count":len(fixed)},
                               {"solver_calls": solves, "branches": branches,
                                "conflicts": conflicts, "validated_incumbents": incumbents},
                               tuple(sorted(archive.items())),first)
@@ -66,7 +70,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         for item in _domain(s,r):
             if perf_counter()-start>=seconds:
                 return result('TIME_LIMIT')
-            d.append(item)
+            if r.id not in fixed_by_id or item[0]==fixed_by_id[r.id]:
+                d.append(item)
         ds[r.id]=d
         if perf_counter()-start>=seconds:
             return result('TIME_LIMIT')
@@ -80,7 +85,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
     n = len(corridor)
     area_bound = s.width*s.height
     max_access = sum(w for _, _, w in s.relations)*(n-1)
-    if max_access*(area_bound+1)+area_bound >= 2**61:
+    if max_access*(area_bound+1)+(max_access+1)*area_bound >= 2**61:
         raise ValueError("objective exceeds safe CP-SAT integer range")
 
     for rid, d in ds.items():
@@ -152,7 +157,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
     model.add_multiplication_equality(box,[bw,bh])
     model.add(gap==box-sum(areas.values()))
     # Lexicographic objective; the multiplier exceeds the full range of gap.
-    model.minimize((area_bound+1)*access+gap)
+    model.minimize((area_bound+1)*access+((max_access+1) if scalar else 1)*gap)
 
     class Observe(cp_model.CpSolverSolutionCallback):
         def on_solution_callback(self):
@@ -194,7 +199,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0):
         insert(archive,score,layout)
         if status!=cp_model.OPTIMAL:
             return result("TIME_LIMIT")
-        if score[1]==0:
+        if scalar or score[1]==0:
             return result("COMPLETE")
         model.add(gap<score[1])
 
