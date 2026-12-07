@@ -10,3 +10,6 @@ Legacy defaults unchanged. New network-only strategy repair uses local 20%, NSGA
 python -m ship_layout.concept_project examples/concept_project_24_network.json --output results/repair24 --seconds 35 --strategy repair --models results/network-learning --trusted-models
 ```
 Omit model options for same classical repair. DWG adapter remains future professional CAD integration; verified DXF retained. 
+
+## Verified upstream closure
+P0.7 CI 47833020265 completed successfully: 135 tests, 648 audited action labels, nine neural fits and one linear fit, 116 successful online AI calls across 24/32-room examples; AI HV lower by .018266 at 24 rooms and higher by .001258 at 32 rooms vs classic. See NETWORK_AI.md. V3.1 CI 47829523769 completed with 126 tests and all 48 learning-curve runs and four checkpoint hashes verified; see LEARNING_CURVE.md. Neither experiment establishes GNN superiority. P0.8 uses only the P0.7 network artifact, no transfer of V3.1 straight-corridor checkpoints. Repair samples late partial states with 2–3 missing rooms, a distribution potentially different from the training teacher; model effectiveness must be measured by matched end-to-end tests. New comparison CI 47834664371 pending. Legacy default preserved.

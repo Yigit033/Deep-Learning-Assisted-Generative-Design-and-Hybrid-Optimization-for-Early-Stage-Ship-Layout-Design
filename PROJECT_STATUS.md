@@ -114,3 +114,5 @@ P0.6 verified 132 tests and 5 actual 24/32-room CAD alternatives, classic only. 
 
 ## P0.8 advanced optimization
 V3.1 verified 5987 actions, 144 witnesses, 105/159 informative validation groups (66.04%), both quality gates PASS; learning curve running. Network P0.7 training step and full QA passed, CAD comparison pending at inspection. New opt-in Pareto neighborhood repair integrated, 40 matched CAD runs and 140-test full gate pending. No superiority/default promotion or real-vessel claim. See ADVANCED_OPTIMIZATION.md.
+
+P0.7 and V3.1 upstream evidence closed: 135 full tests, 648 network rows and four CAD bundles; V3.1 126 full tests, 48 fits, 4 checkpoints, 4626 development feature audits. Network handcrafted accuracy .770696 > pairwise .768432 > GINE mean .679572; no-edge .679931. V3.1 MLP .735905 > pairwise .729036 > graph .639467, no-edge .726925, heuristic .638740. Neither establishes edge benefit or general superiority. P0.8 CI 47834664371 in progress, basic Python 3.10/3.12 CI passed. No independent real deck admitted.
