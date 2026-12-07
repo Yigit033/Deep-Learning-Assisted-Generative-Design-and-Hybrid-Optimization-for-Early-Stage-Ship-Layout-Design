@@ -1,0 +1,30 @@
+name: Advanced optimization tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install comparators
+        run: python -m pip install -r requirements-optimization.txt
+      - name: Run all tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke comparison
+        run: python -m ship_layout.benchmark examples/civilian_deck.json --nodes 25000 --seconds 10 --population 32 --generations 20 --output comparison.json
+      - name: Verify output
+        run: |
+          python -c "import json; d=json.load(open('comparison.json')); assert len(d['results'])==3; assert all(x['archive'] for x in d['results']); print([(x['method'],x['status'],x['elapsed_s'],x['work'],[a['raw_objectives'] for a in x['archive']]) for x in d['results']])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison-python-${{ matrix.python-version }}
+          path: comparison.json

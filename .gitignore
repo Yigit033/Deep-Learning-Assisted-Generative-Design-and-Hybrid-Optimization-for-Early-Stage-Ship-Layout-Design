@@ -3,6 +3,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 result.json
+comparison.json
 results/
 data/raw/
 data/processed/
