@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.18 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.19 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -53,3 +53,6 @@ All prior CI passed. Synthetic metric-to-grid bridge and actual design preview w
 
 ## Optimization-first decision — 2026-12-07
 v0.18 design CI passed: 74 executed tests, 3 optional skips, 4 feasible demonstrations. User's DWG measurements support documented mm scale (5000 longitudinal and 9600 transverse native units); formal DXF coordinates and reviewed polygons remain outstanding. No further general CAD automation planned. P6.3 engineering constraints on synthetic metric scenarios proceed independently: explicit room program, protected zones, access width/graph and path limits as declared research assumptions, required/forbidden relations, independent validation, and feasible/infeasible controls. Real reference admission remains gated; no regulatory certification or real-vessel training claim. See DECK_REVIEW.md and DESIGN_DEMONSTRATOR.md.
+
+## P6.3 update
+Implemented declared synthetic engineering rules integrated into hybrid candidate domains and independent leaf validation; inspect engineering pilot CI. Corridor straight and grid-aligned only, contact/path proxies not real door/egress. Existing teacher and comparator extensions outstanding. Real geometry gate unchanged. See ENGINEERING_CONSTRAINTS.md.

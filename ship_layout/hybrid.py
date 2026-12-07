@@ -25,7 +25,7 @@ class DeadlineReached(Exception):
 
 
 def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7,
-                 allow_fallback=False,optimized=False):
+                 allow_fallback=False,optimized=False,constraints=None):
     """MRV + forward checking; all policies only reorder existing candidates.
 
     ranker(context, partial, target, candidates, check_deadline) returns one
@@ -43,6 +43,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         raise ValueError("seconds must be finite and positive")
     if type(seed) is not int:
         raise ValueError("seed must be integer")
+    if constraints is not None and constraints.scenario!=s:
+        raise ValueError("engineering constraints/scenario mismatch")
     start=perf_counter()
     deadline=None if seconds is None else start+seconds
     rng=Random(seed)
@@ -130,6 +132,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         if not domains:
             layout=tuple(sorted(v[0] for v in placed))
             score=objectives(s,layout)  # independent validation mandatory
+            if constraints is not None:
+                constraints.validate(layout)
             work["valid_completed"]+=1
             if first is None:
                 first=perf_counter()-start
@@ -164,7 +168,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
                     return
     try:
         check()
-        ctx=(IncrementalFeatureContext if optimized else FeatureContext)(s)
+        ctx=(IncrementalFeatureContext if optimized else FeatureContext)(s, None if constraints is None else constraints.accepts)
         check()
         degree={r.id:sum(r.id in e for e in s.required|s.forbidden) for r in s.rooms}
         work["setup_s"]=perf_counter()-start

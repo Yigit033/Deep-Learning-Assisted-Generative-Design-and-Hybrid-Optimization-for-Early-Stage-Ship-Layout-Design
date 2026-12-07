@@ -1,0 +1,43 @@
+name: Engineering constraint pilot
+on:
+  push:
+    paths:
+      - 'ship_layout/engineering*.py'
+      - 'ship_layout/hybrid.py'
+      - 'ship_layout/tabular_features.py'
+      - 'tests/test_engineering.py'
+      - 'examples/engineering_deck.json'
+      - '.github/workflows/engineering-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-learning.txt -r requirements-real-data.txt
+      - run: python -m unittest discover -s tests -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: ml-baseline-development
+          run-id: 47767872783
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/ml-pilot
+      - run: python -m ship_layout.engineering_pilot
+      - name: Check declared constraint output
+        run: |
+          python -c "import json; d=json.load(open('results/engineering-pilot/report.json')); assert len(d['runs'])==3 and d['runs'][0]['metrics']['has_feasible']; assert all(x['audit']['engineering_pass'] for r in d['runs'] for x in r['designs']); assert d['infeasible_control']['status']=='COMPLETE' and d['infeasible_control']['archive_size']==0; assert not d['real_vessel_geometry_used']; print('Engineering pilot and infeasible control verified')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-design-pilot
+          path: results/engineering-pilot/

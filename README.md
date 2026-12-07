@@ -2,7 +2,7 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.18
+## Current milestone — v0.19
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
@@ -12,7 +12,7 @@ Reference exhaustive/budgeted search, independent constraint validator, CP-SAT d
 - [Existing solutions](EXISTING_SOLUTIONS.md) · [Dataset research](DATASET_RESEARCH.md)
 - [Problem formulation](PROBLEM_FORMULATION.md) · [Research gap](RESEARCH_GAP.md)
 - [Executable prototype](PROTOTYPE_SPEC.md) · [Reference results](BASELINE_RESULTS.md)
-- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md) · [Expert labeling](EXPERT_LABELING.md) · [ML baseline](ML_BASELINE.md) · [Data realism](DATA_REALISM.md) · [GNN pilot](GNN_PILOT.md) · [Project status](PROJECT_STATUS.md) · [Hybrid foundation](HYBRID_FOUNDATION.md) · [Hybrid benchmark](HYBRID_BENCHMARK.md) · [Search optimization](SEARCH_OPTIMIZATION.md) · [Real data acquisition](REAL_DATA_ACQUISITION.md) · [Metric geometry](METRIC_GEOMETRY.md) · [CAD semantic review](CAD_SEMANTIC_REVIEW.md) · [CAD topology](CAD_TOPOLOGY.md) · [Selected deck review](DECK_REVIEW.md) · [Design demonstrator](DESIGN_DEMONSTRATOR.md)
+- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md) · [Expert labeling](EXPERT_LABELING.md) · [ML baseline](ML_BASELINE.md) · [Data realism](DATA_REALISM.md) · [GNN pilot](GNN_PILOT.md) · [Project status](PROJECT_STATUS.md) · [Hybrid foundation](HYBRID_FOUNDATION.md) · [Hybrid benchmark](HYBRID_BENCHMARK.md) · [Search optimization](SEARCH_OPTIMIZATION.md) · [Real data acquisition](REAL_DATA_ACQUISITION.md) · [Metric geometry](METRIC_GEOMETRY.md) · [CAD semantic review](CAD_SEMANTIC_REVIEW.md) · [CAD topology](CAD_TOPOLOGY.md) · [Selected deck review](DECK_REVIEW.md) · [Design demonstrator](DESIGN_DEMONSTRATOR.md) · [Engineering constraints](ENGINEERING_CONSTRAINTS.md)
 
 ## Quick start
 
@@ -86,6 +86,7 @@ P5.3: opt-in incremental features and shared graph state; run `python -m ship_la
 - P6.2.2: real topology CI passed; 14,451 linework primitives and 7,420 unreviewed faces.
 - P6.2.3: selected Gunnerus 1-Deck, documented mm units, local review and trace audit; inspect CI.
 - P6.3a: conservative synthetic metric bridge and solver-generated design previews; real geometry remains blocked on qualified review.
-- Next: engineering constraint contracts and realistic room program in parallel with real deck review.
+- P6.3: engineering hard-domain filters and independent metric audit; inspect Engineering constraint pilot CI.
+- Next: extend expert teacher and classical comparators to the same constraint contract before grouped metric dataset generation.
 
 No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.

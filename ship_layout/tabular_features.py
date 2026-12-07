@@ -17,9 +17,9 @@ FEATURE_NAMES=(
 
 class FeatureContext:
     """Precompute static domains and path distances for one scenario."""
-    def __init__(self,s):
+    def __init__(self,s,domain_filter=None):
         self.s=s
-        self.domains={r.id:list(_domain(s,r)) for r in s.rooms}
+        self.domains={r.id:[v for v in _domain(s,r) if domain_filter is None or domain_filter(v[0])] for r in s.rooms}
         self.by_p={v[0]:v for d in self.domains.values() for v in d}
         self.paths={c:distances(s.corridor,c) for c in s.corridor}
         self.weights={(a,b):w for a,b,w in s.relations}
@@ -84,8 +84,8 @@ class IncrementalFeatureContext(FeatureContext):
     """Reuse the controller's exact current domains; no persistent/global cache."""
     optimized=True
 
-    def __init__(self,s):
-        super().__init__(s)
+    def __init__(self,s,domain_filter=None):
+        super().__init__(s,domain_filter)
         self._active=None
         self._prefix=None
         self._target=None
