@@ -70,3 +70,6 @@ v1 verified 1140 actions and 97.7% replay agreement, ranking blocked by four nea
 Engineering-aware feature contract implemented; 44 tabular, 28 per-node and 4 per-edge fields, shared offline/online encoder, development-only hash-bound audit. New model training remains gated. External source plan updated; no new real vessel admission. See ENGINEERING_FEATURES.md and EXTERNAL_DATA_PLAN.md.
 
 V2 dataset CI succeeded: 72 scenarios, 1645 labels, 34 geometry components, zero near cross-split pairs, both training readiness gates pass. Full engineering feature audit now pinned to its exact dataset hash; pending CI. No new training or real geometry admission.
+
+## Full feature QA and independent reference sourcing
+Previous PyG test passed, 1329 feature rows generated; final CI failed on malformed shell quote. Fixed report check, required full pinned dependencies/no skips, added batched message passing and full vector/graph parity + tensor checks. New CI pending. Eight real-vessel references catalogued; Polarstern licensed raster and Aurora technical PDF inspected via web. No new training admission. See EXTERNAL_DATA_PLAN.md and data/reference_registry.json.

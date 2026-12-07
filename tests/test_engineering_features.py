@@ -43,6 +43,28 @@ class EngineeringFeatureTests(unittest.TestCase):
         self.assertEqual([q for q,_ in x.archive],[q for q,_ in y.archive])
         self.assertEqual(x.work["valid_completed"],y.work["valid_completed"])
     @unittest.skipUnless(TORCH,"optional torch geometric")
+    def test_batched_message_passing_backward(self):
+        import torch
+        from torch import nn
+        from torch_geometric.data import Batch
+        from torch_geometric.nn import GINEConv,global_mean_pool
+        torch.manual_seed(7)
+        c=tiny();e=EngineeringEncoder(c)
+        graphs=[pyg_data(e.graph((),"a",v[0])) for v in e.ctx.domains["a"][:2]]
+        self.assertEqual(len(graphs),2)
+        batch=Batch.from_data_list(graphs)
+        encoder=nn.Linear(28,16)
+        conv=GINEConv(nn.Sequential(nn.Linear(16,16),nn.ReLU(),nn.Linear(16,16)),edge_dim=4)
+        head=nn.Linear(16*2+44,2)
+        h=conv(encoder(batch.x),batch.edge_index,batch.edge_attr)
+        output=head(torch.cat((global_mean_pool(h,batch.batch),h[batch.target_mask],batch.tabular),dim=1))
+        self.assertEqual(tuple(output.shape),(2,2))
+        self.assertTrue(torch.isfinite(output).all())
+        output.square().mean().backward()
+        for p in list(encoder.parameters())+list(conv.parameters())+list(head.parameters()):
+            self.assertIsNotNone(p.grad)
+            self.assertTrue(torch.isfinite(p.grad).all())
+    @unittest.skipUnless(TORCH,"optional torch geometric")
     def test_pyg_contract(self):
         c=tiny();e=EngineeringEncoder(c);p=e.ctx.domains["a"][0][0]
         g=pyg_data(e.graph((),"a",p))
