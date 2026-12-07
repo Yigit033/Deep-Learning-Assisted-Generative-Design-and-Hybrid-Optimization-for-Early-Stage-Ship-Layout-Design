@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.17 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.18 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -47,3 +47,6 @@ Topology reconstruction and controlled nested block expansion implemented; inspe
 
 ## P6.2.3 update
 P6.2.2 real topology CI passed. Selected Gunnerus 1-Deck (12 inventory rows, seven measured areas); source README explicitly documents mm. Local review packet and trace validator implemented. No approved crop, verified physical scale, room polygons or training admission. See DECK_REVIEW.md.
+
+## P6.3a update
+All prior CI passed. Synthetic metric-to-grid bridge and actual design preview workflow implemented; check Metric design demonstrator CI. No real-vessel geometry or certification. P6.2.3 qualified review remains open; no new AI training. See DESIGN_DEMONSTRATOR.md.
