@@ -81,3 +81,6 @@ Report generator bias, class imbalance, failed cases, synthetic-to-real shift, m
 - [ ] Profile candidate generation and learning-label costs.
 
 **Current status:** zero acquired or generated training samples; no model trained. External dataset claims are author-reported, not independently verified.
+
+## P3 implementation update
+See [DATASET_FACTORY.md](DATASET_FACTORY.md) for the executable reduced-grid generator, bounded action teacher and graph representation. The earlier zero-sample status is historical. Actual generated counts and reproducibility hashes are in Dataset pilot CI artifacts; no model has been trained and external data remains unverified.

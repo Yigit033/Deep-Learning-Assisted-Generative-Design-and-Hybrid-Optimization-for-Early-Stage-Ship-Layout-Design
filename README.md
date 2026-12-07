@@ -2,9 +2,9 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.4
+## Current milestone — v0.5
 
-Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. No AI model yet.
+Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. No AI model yet.
 
 ## Research documents
 
@@ -12,7 +12,7 @@ Reference exhaustive/budgeted search, independent constraint validator, CP-SAT d
 - [Existing solutions](EXISTING_SOLUTIONS.md) · [Dataset research](DATASET_RESEARCH.md)
 - [Problem formulation](PROBLEM_FORMULATION.md) · [Research gap](RESEARCH_GAP.md)
 - [Executable prototype](PROTOTYPE_SPEC.md) · [Reference results](BASELINE_RESULTS.md)
-- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md)
+- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md)
 
 ## Quick start
 
@@ -38,13 +38,20 @@ python -m ship_layout.scientific --seconds 0.5 --seeds 1 2 --output results/pilo
 ```
 Results are pilot-only, with cooperative deadlines and actual overruns logged.
 
+Generate the synthetic learning pilot (no optional dependencies required):
+```bash
+python -m ship_layout.dataset --families 24 --variants 2 --output data/processed/pilot-v1
+```
+Inspect manifest and split JSONL; dataset files remain outside source control.
+
 ## Roadmap
 
 - P0: focused literature and problem definition drafted; full systematic review and supervisor approval outstanding.
 - P1/P2.1: finite-grid model, validator and reference search.
 - P2.2: CP-SAT and NSGA-II integration; both Python 3.10/3.12 CI jobs passed.
-- P2.3: paired pilot framework; inspect Scientific pilot workflow for verification.
-- Next: grouped dataset generation and held-out benchmark design.
+- P2.3: paired pilot framework; 30 pilot runs and 20 tests passed; Python 3.12 advanced CI also passed.
+- P3: grouped synthetic dataset and action-level graph features; inspect Dataset pilot CI.
+- Next: data quality audit, simple learned comparator and GNN training.
 - Later: graph learning, matched experiments and optional CAD.
 
 No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.

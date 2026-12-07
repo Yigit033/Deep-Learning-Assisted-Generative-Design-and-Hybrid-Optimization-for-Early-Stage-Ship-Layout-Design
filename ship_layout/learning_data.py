@@ -1,0 +1,144 @@
+"""Action-level bounded expert rollouts; features never depend on outcomes."""
+from dataclasses import asdict
+from random import Random
+from .model import Placement
+from .search import _domain
+from .advanced import compatible
+from .validator import objectives
+from .metrics import reference_point
+from .suite import canonical_hash
+
+
+def _allowed(s,item,chosen):
+    p,mask,border=item
+    return all(compatible(s,p,mask,border,q,qmask) for q,qmask,_ in chosen)
+
+
+def _placement(p):
+    # JSON-native representation; stable hash across serialization.
+    return {"room_id":p.room_id,"x":p.x,"y":p.y,"w":p.w,"h":p.h,"access":list(p.access)}
+
+
+def decode_placement(d):
+    return Placement(d["room_id"],d["x"],d["y"],d["w"],d["h"],tuple(d["access"]))
+
+
+def graph_features(s, chosen, target):
+    """Room graph, partial geometry and static context only; no solved information."""
+    placed={p.room_id:p for p,_,_ in chosen}
+    ids=[r.id for r in s.rooms]; idx={rid:i for i,rid in enumerate(ids)}
+    nodes=[]
+    for r in s.rooms:
+        p=placed.get(r.id)
+        nodes.append([r.min_area_cells/(s.width*s.height),
+                      min(x for x,_ in r.shapes)/s.width,
+                      max(x for x,_ in r.shapes)/s.width,
+                      min(y for _,y in r.shapes)/s.height,
+                      max(y for _,y in r.shapes)/s.height,
+                      float(p is not None),float(r.id==target),
+                      p.x/s.width if p else 0,p.y/s.height if p else 0,
+                      p.w/s.width if p else 0,p.h/s.height if p else 0,
+                      p.access[0]/s.width if p else 0,p.access[1]/s.height if p else 0])
+    weights={(a,b):w for a,b,w in s.relations}
+    max_weight=max(weights.values(),default=1) or 1
+    edges=[]; edge_attr=[]
+    for a,b in sorted(set(weights)|s.required|s.forbidden):
+        feature=[weights.get((a,b),0)/max_weight,float((a,b) in s.required),
+                 float((a,b) in s.forbidden)]
+        edges.extend([[idx[a],idx[b]],[idx[b],idx[a]]])
+        edge_attr.extend([feature,feature.copy()])
+    occupied=sorted({cell for p in placed.values() for cell in p.cells()})
+    return {"node_ids":ids,"node_features":nodes,"edges":edges,"edge_features":edge_attr,
+            "target_index":idx[target],"width":s.width,"height":s.height,
+            "delta_m":s.delta_m,"max_relation_weight":max_weight,
+            "corridor":[list(x) for x in sorted(s.corridor)],
+            "blocked":[list(x) for x in sorted(s.blocked)],
+            "exits":[list(x) for x in sorted(s.exits)],
+            "occupied":[list(x) for x in occupied],
+            "allowed_shapes":[[list(z) for z in r.shapes] for r in s.rooms]}
+
+
+def _rollout(s,ds,order,prefix,budget):
+    chosen=list(prefix); attempts=valid=0; exhausted=False
+    best=None; best_layout=None; ref=reference_point(s)
+    # Scalar preference fixed per scenario: sum of normalized raw objectives.
+    # Exact integer cross multiplication avoids floating-point tie issues.
+    def cost(score):
+        return score[0]*ref[1]+score[1]*ref[0]
+    def dfs(level):
+        nonlocal attempts,valid,exhausted,best,best_layout
+        if level==len(order):
+            layout=tuple(sorted(p for p,_,_ in chosen))
+            score=objectives(s,layout)
+            valid+=1
+            if best is None or (cost(score),score,layout)<(cost(best),best,best_layout):
+                best,best_layout=score,layout
+            return
+        for item in ds[order[level]]:
+            if attempts>=budget:
+                exhausted=True
+                return
+            attempts+=1
+            if _allowed(s,item,chosen):
+                chosen.append(item); dfs(level+1); chosen.pop()
+            if exhausted:
+                return
+    dfs(len(prefix))
+    return {"status":"BUDGET_EXHAUSTED" if exhausted else "COMPLETE",
+            "outcome":"FOUND" if best is not None else ("UNKNOWN_BUDGET" if exhausted else "NO_COMPLETION"),
+            "attempts":attempts,"valid_completions":valid,
+            "best_objectives":list(best) if best is not None else None,
+            "cost_numerator":cost(best) if best is not None else None,
+            "best_layout":[_placement(p) for p in best_layout] if best_layout is not None else None}
+
+
+def action_groups(s, seed, groups=3, actions=6, budget=300):
+    if any(type(x) is not int or x<1 for x in (groups,actions,budget)):
+        raise ValueError("positive integer group/action/rollout budgets required")
+    rng=Random(seed)
+    base={r.id:list(_domain(s,r)) for r in s.rooms}
+    order=sorted(base,key=lambda rid:(len(base[rid]),rid))
+    output=[]; seen=set()
+    for attempt in range(groups*12):
+        if len(output)>=groups:
+            break
+        # Sample a partial state using only legal local actions.
+        depth=rng.randrange(len(order))
+        prefix=[]
+        for rid in order[:depth]:
+            valid=[v for v in base[rid] if _allowed(s,v,prefix)]
+            if not valid:
+                break
+            prefix.append(rng.choice(valid))
+        target=order[len(prefix)]
+        state=[_placement(p) for p,_,_ in prefix]
+        state_hash=canonical_hash({"scenario_id":s.id,"state":state,"target":target})
+        if state_hash in seen:
+            continue
+        seen.add(state_hash)
+        candidates=[v for v in base[target] if _allowed(s,v,prefix)]
+        if not candidates:
+            continue
+        sampled=rng.sample(candidates,min(actions,len(candidates)))
+        # Identical downstream candidate ordering and budget for competing actions.
+        ds={rid:list(domain) for rid,domain in base.items()}
+        for rid in order:
+            rng.shuffle(ds[rid])
+        records=[]
+        for item in sampled:
+            p=item[0]
+            label=_rollout(s,ds,order,prefix+[item],budget)
+            records.append({"action":_placement(p),
+                            "action_features":[p.x/s.width,p.y/s.height,p.w/s.width,p.h/s.height,
+                                               p.access[0]/s.width,p.access[1]/s.height],
+                            "label":label})
+        costs=sorted({r["label"]["cost_numerator"] for r in records if r["label"]["outcome"]=="FOUND"})
+        for r in records:
+            label=r["label"]
+            # Unknown/failed searches have no quality rank; do not pretend globally infeasible.
+            label["observed_rank"]=costs.index(label["cost_numerator"]) if label["outcome"]=="FOUND" else None
+        output.append({"state_id":state_hash,"scenario_id":s.id,"partial":state,
+                       "target":target,"graph":graph_features(s,prefix,target),
+                       "candidate_pool_size":len(candidates),"rollout_budget":budget,
+                       "actions":records})
+    return output
