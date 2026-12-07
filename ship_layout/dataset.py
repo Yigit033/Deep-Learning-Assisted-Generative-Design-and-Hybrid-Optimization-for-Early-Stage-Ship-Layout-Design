@@ -7,7 +7,7 @@ from pathlib import Path
 import platform
 import subprocess
 from .dataset_cases import make_cases,audit_splits,GENERATOR_VERSION
-from .learning_data import action_groups,decode_placement
+from .learning_data import action_groups,decode_placement,graph_features
 from .model import parse_scenario
 from .search import solve,_domain
 from .validator import objectives,violations
@@ -36,7 +36,8 @@ def audit_labels(cases,groups):
     count=Counter(); seen=set()
     for g in groups:
         r=lookup[g["scenario_id"]]; s=parse_scenario(r["scenario"])
-        if g["split"]!=r["split"] or g["family_id"]!=r["family_id"]:
+        if (g["split"]!=r["split"] or g["family_id"]!=r["family_id"] or
+            g["scenario_sha256"]!=r["scenario_sha256"]):
             raise ValueError("group split mismatch")
         if g["state_id"] in seen:
             raise ValueError("duplicate state")
@@ -67,6 +68,8 @@ def audit_labels(cases,groups):
                         raise ValueError("invalid local constraints")
                 cells[p.room_id]=c
         check_local(partial)
+        if g["graph"]!=graph_features(s,[(p,None,None) for p in partial],g["target"]):
+            raise ValueError("graph feature mismatch")
         found_costs=sorted({a["label"]["cost_numerator"] for a in g["actions"] if a["label"]["outcome"]=="FOUND"})
         action_ids=set()
         for a in g["actions"]:
@@ -74,6 +77,9 @@ def audit_labels(cases,groups):
             if p.room_id!=g["target"] or p in action_ids:
                 raise ValueError("invalid or duplicate action")
             action_ids.add(p); check_local(partial+(p,))
+            if a['action_features']!=[p.x/s.width,p.y/s.height,p.w/s.width,p.h/s.height,
+                                      p.access[0]/s.width,p.access[1]/s.height]:
+                raise ValueError('action feature mismatch')
             if not 0<=label["attempts"]<=g["rollout_budget"]:
                 raise ValueError("invalid budget accounting")
             if label["status"] not in ("COMPLETE","BUDGET_EXHAUSTED"):
@@ -98,6 +104,17 @@ def audit_labels(cases,groups):
 
 def build(families=24,variants=2,seed=2026,groups=3,actions=6,budget=300,baseline_nodes=2000):
     cases=make_cases(families,variants,seed)
+    return build_from_cases(cases,seed,groups,actions,budget,baseline_nodes)
+
+
+def build_from_cases(cases,seed,groups,actions,budget,baseline_nodes,*,profile='uniform'):
+    audit_splits(cases)
+    families=len({r['family_id'] for r in cases})
+    variants=len(cases)//families
+    versions={r['generator_version'] for r in cases}
+    if len(versions)!=1:
+        raise ValueError('mixed generator versions')
+    generator_version=next(iter(versions))
     samples=[]; baselines=[]; coverage=[]
     for i,row in enumerate(cases):
         s=parse_scenario(row["scenario"])
@@ -116,7 +133,7 @@ def build(families=24,variants=2,seed=2026,groups=3,actions=6,budget=300,baselin
                                       "placements":[{"room_id":p.room_id,"x":p.x,"y":p.y,"w":p.w,"h":p.h,
                                                      "access":list(p.access)} for p in layout]}
                                      for score,layout in baseline.archive]})
-        generated=action_groups(s,local_seed,groups,actions,budget)
+        generated=action_groups(s,local_seed,groups,actions,budget,profile=profile)
         coverage.append({"scenario_id":s.id,"requested_groups":groups,"actual_groups":len(generated)})
         for g in generated:
             g.update(family_id=row["family_id"],split=row["split"],scenario_sha256=row["scenario_sha256"],
@@ -130,7 +147,7 @@ def build(families=24,variants=2,seed=2026,groups=3,actions=6,budget=300,baselin
                             "groups":len(g),"actions":sum(len(r["actions"]) for r in g),
                             "labels":dict(Counter(a["label"]["outcome"] for r in g for a in r["actions"]))}
     return {"cases":cases,"groups":samples,"baselines":baselines,
-            "manifest":{"schema_version":SCHEMA_VERSION,"generator_version":GENERATOR_VERSION,
+            "manifest":{"schema_version":SCHEMA_VERSION,"generator_version":generator_version,
                         "parameters":{"families":families,"variants":variants,"seed":seed,"groups":groups,
                                       "actions":actions,"rollout_budget":budget,"baseline_nodes":baseline_nodes},
                         "counts":{"scenarios":len(cases),"families":families,"groups":len(samples),

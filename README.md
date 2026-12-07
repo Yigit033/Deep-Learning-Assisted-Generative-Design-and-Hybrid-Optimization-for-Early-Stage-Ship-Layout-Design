@@ -2,9 +2,9 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.5
+## Current milestone — v0.6
 
-Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. No AI model yet.
+Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. No AI model yet.
 
 ## Research documents
 
@@ -12,7 +12,7 @@ Reference exhaustive/budgeted search, independent constraint validator, CP-SAT d
 - [Existing solutions](EXISTING_SOLUTIONS.md) · [Dataset research](DATASET_RESEARCH.md)
 - [Problem formulation](PROBLEM_FORMULATION.md) · [Research gap](RESEARCH_GAP.md)
 - [Executable prototype](PROTOTYPE_SPEC.md) · [Reference results](BASELINE_RESULTS.md)
-- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md)
+- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md)
 
 ## Quick start
 
@@ -44,14 +44,21 @@ python -m ship_layout.dataset --families 24 --variants 2 --output data/processed
 ```
 Inspect manifest and split JSONL; dataset files remain outside source control.
 
+Generate the crowded data quality pilot:
+```bash
+python -m ship_layout.dataset_quality --output data/processed/pilot-v2
+```
+Inspect quality.json; a false readiness gate is not an implementation failure.
+
 ## Roadmap
 
 - P0: focused literature and problem definition drafted; full systematic review and supervisor approval outstanding.
 - P1/P2.1: finite-grid model, validator and reference search.
 - P2.2: CP-SAT and NSGA-II integration; both Python 3.10/3.12 CI jobs passed.
 - P2.3: paired pilot framework; 30 pilot runs and 20 tests passed; Python 3.12 advanced CI also passed.
-- P3: grouped synthetic dataset and action-level graph features; inspect Dataset pilot CI.
-- Next: data quality audit, simple learned comparator and GNN training.
+- P3.1: grouped synthetic dataset and action-level graph features; CI passed.
+- P3.2: crowded generator, geometry and label audits, readiness gates; inspect Dataset quality CI.
+- Next: resolve any failed quality gates before learned ranking and GNN training.
 - Later: graph learning, matched experiments and optional CAD.
 
 No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.

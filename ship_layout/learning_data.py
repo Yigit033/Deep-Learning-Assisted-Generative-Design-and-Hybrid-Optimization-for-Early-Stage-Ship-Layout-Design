@@ -92,9 +92,11 @@ def _rollout(s,ds,order,prefix,budget):
             "best_layout":[_placement(p) for p in best_layout] if best_layout is not None else None}
 
 
-def action_groups(s, seed, groups=3, actions=6, budget=300):
+def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget)):
         raise ValueError("positive integer group/action/rollout budgets required")
+    if profile not in ('uniform','stratified'):
+        raise ValueError('unknown state sampling profile')
     rng=Random(seed)
     base={r.id:list(_domain(s,r)) for r in s.rooms}
     order=sorted(base,key=lambda rid:(len(base[rid]),rid))
@@ -103,7 +105,14 @@ def action_groups(s, seed, groups=3, actions=6, budget=300):
         if len(output)>=groups:
             break
         # Sample a partial state using only legal local actions.
-        depth=rng.randrange(len(order))
+        if profile=='stratified':
+            # Cycle early/middle/late states; never sample using label outcomes.
+            phase=len(output)%3
+            lo=phase*len(order)//3
+            hi=max(lo+1,(phase+1)*len(order)//3)
+            depth=rng.randrange(lo,hi)
+        else:
+            depth=rng.randrange(len(order))
         prefix=[]
         for rid in order[:depth]:
             valid=[v for v in base[rid] if _allowed(s,v,prefix)]
@@ -122,8 +131,10 @@ def action_groups(s, seed, groups=3, actions=6, budget=300):
         sampled=rng.sample(candidates,min(actions,len(candidates)))
         # Identical downstream candidate ordering and budget for competing actions.
         ds={rid:list(domain) for rid,domain in base.items()}
+        rollout_seed=rng.randrange(2**63) if profile=='stratified' else None
+        ordering_rng=Random(rollout_seed) if rollout_seed is not None else rng
         for rid in order:
-            rng.shuffle(ds[rid])
+            ordering_rng.shuffle(ds[rid])
         records=[]
         for item in sampled:
             p=item[0]
@@ -141,4 +152,7 @@ def action_groups(s, seed, groups=3, actions=6, budget=300):
                        "target":target,"graph":graph_features(s,prefix,target),
                        "candidate_pool_size":len(candidates),"rollout_budget":budget,
                        "actions":records})
+        if profile=="stratified":
+            output[-1].update(rollout_seed=rollout_seed,sampling_profile=profile,
+                              requested_depth=depth,actual_depth=len(prefix))
     return output
