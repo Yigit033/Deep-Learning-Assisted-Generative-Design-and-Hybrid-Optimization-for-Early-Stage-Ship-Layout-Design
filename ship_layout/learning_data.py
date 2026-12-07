@@ -92,10 +92,29 @@ def _rollout(s,ds,order,prefix,budget):
             "best_layout":[_placement(p) for p in best_layout] if best_layout is not None else None}
 
 
+def diverse_actions(candidates,limit,rng):
+    """Label-free, one representative per footprint first; retain access variants."""
+    pools={}
+    for item in candidates:
+        p=item[0]
+        pools.setdefault((p.x,p.y,p.w,p.h),[]).append(item)
+    keys=list(pools);rng.shuffle(keys)
+    for pool in pools.values():rng.shuffle(pool)
+    result=[]
+    while keys and len(result)<limit:
+        nxt=[]
+        for k in keys:
+            if len(result)==limit:break
+            result.append(pools[k].pop())
+            if pools[k]:nxt.append(k)
+        keys=nxt
+    return result
+
+
 def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform', teacher=None, constraints=None):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget)):
         raise ValueError("positive integer group/action/rollout budgets required")
-    if profile not in ('uniform','stratified'):
+    if profile not in ('uniform','stratified','forward_diverse'):
         raise ValueError('unknown state sampling profile')
     if constraints is not None:
         if constraints.scenario!=s or teacher is not None:
@@ -111,7 +130,7 @@ def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'
         if len(output)>=groups:
             break
         # Sample a partial state using only legal local actions.
-        if profile=='stratified':
+        if profile in ('stratified','forward_diverse'):
             # Cycle early/middle/late states; never sample using label outcomes.
             phase=len(output)%3
             lo=phase*len(order)//3
@@ -124,7 +143,15 @@ def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'
             valid=[v for v in base[rid] if _allowed(s,v,prefix)]
             if not valid:
                 break
-            prefix.append(rng.choice(valid))
+            if profile=="forward_diverse" and len(output)%3!=2:
+                rng.shuffle(valid)
+                # Bounded lookahead: support in every remaining room, not proof of completion.
+                remaining=order[len(prefix)+1:]
+                choice=next((v for v in valid[:32] if all(
+                    any(_allowed(s,w,prefix+[v]) for w in base[k]) for k in remaining)),valid[0])
+                prefix.append(choice)
+            else:
+                prefix.append(rng.choice(valid))
         target=order[len(prefix)]
         state=[_placement(p) for p,_,_ in prefix]
         state_hash=canonical_hash({"scenario_id":s.id,"state":state,"target":target})
@@ -134,10 +161,13 @@ def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform'
         candidates=[v for v in base[target] if _allowed(s,v,prefix)]
         if not candidates:
             continue
-        sampled=rng.sample(candidates,min(actions,len(candidates)))
+        if profile=="forward_diverse":
+            sampled=diverse_actions(candidates,actions,rng)
+        else:
+            sampled=rng.sample(candidates,min(actions,len(candidates)))
         # Identical downstream candidate ordering and budget for competing actions.
         ds={rid:list(domain) for rid,domain in base.items()}
-        rollout_seed=rng.randrange(2**63) if profile=='stratified' else None
+        rollout_seed=rng.randrange(2**63) if profile in ('stratified','forward_diverse') else None
         ordering_rng=Random(rollout_seed) if rollout_seed is not None else rng
         for rid in order:
             ordering_rng.shuffle(ds[rid])

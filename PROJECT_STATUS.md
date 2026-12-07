@@ -95,3 +95,5 @@ P6.5c verified 105 tests, 12 training and 230 online runs. Real-area challenge p
 Opt-in local-first, bounded AI scoring with no candidate pruning, per-state exact geometry cache, checked domain evidence and cooperative subdeadline. 408 matched development stress runs planned on generic and Gunnerus reported-area surrogates. No new training or real geometry. Full tests and benchmark pending. See ADAPTIVE_ENGINE.md.
 
 V3 scaling verified 144 scenarios, 4839 actions and 70 components. Ranking gate failed validation informative fraction (56.79% vs 60%); classification passed. V3 joint retraining blocked. P6.6 comparison uses frozen V2 to isolate search behavior. Adaptive CI 47823195332 pending. No new performance claim.
+
+V3.1 pre-label sampling repair and gated learning curves implemented. Old V3 failure retained, unchanged thresholds. CI pending. No new training results yet.

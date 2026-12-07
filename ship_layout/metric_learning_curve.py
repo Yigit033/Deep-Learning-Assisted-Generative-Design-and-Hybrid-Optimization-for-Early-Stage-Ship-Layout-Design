@@ -24,11 +24,11 @@ FRACTIONS=(.25,.5,.75,1.)
 MODES=("pairwise","graph","no_edges","tabular")
 EPOCHS=30
 
-def load(root):
+def load(root,*,expected_source=SOURCE,expected_version=VERSION):
     root=Path(root)
     m=json.loads((root/"manifest.json").read_text());r=json.loads((root/"readiness.json").read_text())
     h=m["content_sha256"]
-    if (m["source_commit"]!=SOURCE or m["generator_version"]!=VERSION or m["feature_version"]!=LEGACY_VERSION
+    if (m["source_commit"]!=expected_source or m["generator_version"]!=expected_version or m["feature_version"]!=LEGACY_VERSION
         or canonical_hash({k:v for k,v in m.items() if k not in ("source_commit","python","content_sha256")})!=h
         or r["dataset_sha256"]!=h or r["real_data_ready"] or m["counts"]["scenarios"]!=144):
         raise ValueError("V3 provenance mismatch")
@@ -129,15 +129,15 @@ def train_neural(tr,va,mode,seed):
     c,p=predict(model,va)
     return model,c,p,steps
 
-def run(root,out):
+def run(root,out,*,expected_source=SOURCE,expected_version=VERSION):
     import torch
     from .metric_graph_model import MetricGNN
     torch.set_num_threads(1);torch.use_deterministic_algorithms(True)
-    m,data=load(root);out.mkdir(parents=True,exist_ok=True)
+    m,data=load(root,expected_source=expected_source,expected_version=expected_version);out.mkdir(parents=True,exist_ok=True)
     rr,hashes,counts=records(data,out);tr,va=rr["train"],rr["validation"]
     for split in rr:
         if len(rr[split])!=m["split_counts"][split]["actions"]:raise ValueError("action count mismatch")
-    protocol={"version":CURVE_VERSION,"dataset_hash":m["content_sha256"],"source_commit":SOURCE,"feature_hashes":hashes,
+    protocol={"version":CURVE_VERSION,"dataset_hash":m["content_sha256"],"source_commit":expected_source,"generator_version":expected_version,"feature_hashes":hashes,
               "feature_version":FEATURE_VERSION,"graph_version":GRAPH_VERSION,"feature_names":list(FEATURE_NAMES),
               "seeds":list(SEEDS),"fractions":list(FRACTIONS),"modes":list(MODES),"epochs":EPOCHS,
               "group_batch":16,"checkpoint_seed":7,"training_budget":"fixed epochs; optimizer updates vary with data quantity"}

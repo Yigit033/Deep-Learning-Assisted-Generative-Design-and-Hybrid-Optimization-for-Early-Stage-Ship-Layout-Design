@@ -167,7 +167,7 @@ def assess(cases,groups,contexts,geometry,replay_limit):
             "classification_checks":clf,"ranking_ready":all(rank.values()),"classification_ready":all(clf.values()),
             "real_data_ready":False,"limitations":"Development pilot; thresholds not statistical power; no real-vessel calibration or blind final benchmark."}
 
-def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,replay_limit=6,*,generator=None,quality_hook=None):
+def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,replay_limit=6,*,generator=None,quality_hook=None,sampling_profile='stratified'):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget,baseline_nodes,replay_limit)):
         raise ValueError("positive integer budgets required")
     generated=(generate if generator is None else generator)(seed,variants);cases=[r for r,_ in generated]
@@ -182,7 +182,7 @@ def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,r
                           "status":r.status,"valid_completed":r.work["valid_completed"],"attempts":r.work["attempts"],
                           "archive":[{"objectives":list(q),"placements":[asdict(p) for p in layout],
                                       "audit":c.validate(layout)} for q,layout in r.archive]})
-        g=action_groups(s,local_seed,groups,actions,budget,profile="stratified",constraints=c)
+        g=action_groups(s,local_seed,groups,actions,budget,profile=sampling_profile,constraints=c)
         coverage.append({"scenario_id":s.id,"requested_groups":groups,"actual_groups":len(g)})
         for item in g:
             item.update(family_id=row["family_id"],split=row["split"],scenario_sha256=row["scenario_sha256"],
@@ -215,6 +215,7 @@ def build(seed=2026,variants=2,groups=6,actions=5,budget=80,baseline_nodes=100,r
                         "verified_constructive_witnesses":len(cases)},
               "split_counts":splits,"coverage":coverage,"quality":quality,
               "limitations":"Synthetic straight corridors, rectangular rooms, no real calibration. Held-out files generated and audited, not blind final evidence. Bounded labels are not global optima." if generator is not None else "12 width template groups; synthetic straight corridors, rectangular rooms, no real calibration. Held-out files generated and audited, not blind final evidence. Bounded labels are not global optima."}
+    if sampling_profile!="stratified":manifest["parameters"]["sampling_profile"]=sampling_profile
     return {"cases":cases,"groups":samples,"baselines":baselines,"manifest":manifest}
 
 def main():
