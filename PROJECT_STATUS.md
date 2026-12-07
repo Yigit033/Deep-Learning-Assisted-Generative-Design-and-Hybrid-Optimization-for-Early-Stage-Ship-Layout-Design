@@ -50,3 +50,6 @@ P6.2.2 real topology CI passed. Selected Gunnerus 1-Deck (12 inventory rows, sev
 
 ## P6.3a update
 All prior CI passed. Synthetic metric-to-grid bridge and actual design preview workflow implemented; check Metric design demonstrator CI. No real-vessel geometry or certification. P6.2.3 qualified review remains open; no new AI training. See DESIGN_DEMONSTRATOR.md.
+
+## Optimization-first decision — 2026-12-07
+v0.18 design CI passed: 74 executed tests, 3 optional skips, 4 feasible demonstrations. User's DWG measurements support documented mm scale (5000 longitudinal and 9600 transverse native units); formal DXF coordinates and reviewed polygons remain outstanding. No further general CAD automation planned. P6.3 engineering constraints on synthetic metric scenarios proceed independently: explicit room program, protected zones, access width/graph and path limits as declared research assumptions, required/forbidden relations, independent validation, and feasible/infeasible controls. Real reference admission remains gated; no regulatory certification or real-vessel training claim. See DECK_REVIEW.md and DESIGN_DEMONSTRATOR.md.
