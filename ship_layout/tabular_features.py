@@ -19,7 +19,20 @@ class FeatureContext:
     """Precompute static domains and path distances for one scenario."""
     def __init__(self,s,domain_filter=None,*,setup_check=None):
         self.s=s
-        self.domains={r.id:[v for v in _domain(s,r,setup_check) if domain_filter is None or domain_filter(v[0])] for r in s.rooms}
+        self._domain_evidence=None
+        self._domain_filter=domain_filter
+        if setup_check is None:
+            self.domains={r.id:[v for v in _domain(s,r) if domain_filter is None or domain_filter(v[0])] for r in s.rooms}
+        else:
+            self.domains={};self._domain_evidence={}
+            for r in s.rooms:
+                total=0;admitted=[]
+                for v in _domain(s,r,setup_check):
+                    total+=1
+                    if total%64==0:setup_check()
+                    if domain_filter is None or domain_filter(v[0]):admitted.append(v)
+                self.domains[r.id]=admitted
+                self._domain_evidence[r.id]=(total,tuple(admitted))
         self.by_p={v[0]:v for d in self.domains.values() for v in d}
         self.paths={}
         for c in s.corridor:

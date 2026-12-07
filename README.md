@@ -2,7 +2,7 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.28
+## Current milestone — v0.29
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
@@ -106,3 +106,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [P6.5d real-area challenge and controlled scaling](REAL_CALIBRATION_SCALING.md): Gunnerus reported-area synthetic surrogates and fresh v3 dataset; no real geometry or training admission, CI pending.
 
 - [P6.5d.3 gated learning curve](LEARNING_CURVE.md): nested geometry-component data scaling, 48 training runs planned; real-area short-budget failures documented.
+
+- [P6.6 adaptive engine](ADAPTIVE_ENGINE.md): first-feasible local ordering, bounded AI shortlist, exact geometry cache and 408 matched stress runs planned.

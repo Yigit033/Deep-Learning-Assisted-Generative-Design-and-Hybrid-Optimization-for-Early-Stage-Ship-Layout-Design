@@ -42,4 +42,20 @@ class AdaptiveTests(unittest.TestCase):
             for p,_,_ in ctx.domains[rid]:
                 self.assertEqual(ctx.vector((),rid,p),ref.vector((),rid,p))
         self.assertTrue(ctx._remaining_cache)
+    @unittest.skipUnless(HAS,"optional geometry")
+    def test_setup_evidence_matches_strict_encoder(self):
+        from ship_layout.engineering_features import EngineeringEncoder
+        c=tiny();s=c.scenario
+        ctx=IncrementalFeatureContext(s,c.accepts,setup_check=lambda:None)
+        ctx.cache_geometry=True
+        e=EngineeringEncoder(c,ctx);ref=EngineeringEncoder(c)
+        self.assertEqual(e.domain_fractions,ref.domain_fractions)
+        for rid in ctx.domains:
+            ctx.bind((),rid,ctx.domains,lambda:None)
+            for p,_,_ in ctx.domains[rid]:
+                self.assertEqual(e.vector((),rid,p),ref.vector((),rid,p))
+                self.assertEqual(e.graph((),rid,p),ref.graph((),rid,p))
+        rid=next(iter(ctx.domains));ctx.domains[rid].pop()
+        with self.assertRaises(ValueError):EngineeringEncoder(c,ctx)
 if __name__=="__main__":unittest.main()
+

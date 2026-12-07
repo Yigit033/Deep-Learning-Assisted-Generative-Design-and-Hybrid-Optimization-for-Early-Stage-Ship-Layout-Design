@@ -32,7 +32,15 @@ class EngineeringEncoder:
         s=self.ctx.s
         # Check complete filtered domains once. Reject accidentally unfiltered or pruned context.
         self.domain_fractions={}
+        evidence=getattr(self.ctx,"_domain_evidence",None)
         for r in s.rooms:
+            if evidence is not None and self.ctx._domain_filter==contract.accepts:
+                total,admitted=evidence[r.id]
+                if tuple(self.ctx.domains[r.id])!=admitted:
+                    raise ValueError("feature domain contract mismatch")
+                self.domain_fractions[r.id]=len(admitted)/max(1,total)
+                if check is not None:check()
+                continue
             original=list(_domain(s,r,check))
             expected=set()
             for i,v in enumerate(original):

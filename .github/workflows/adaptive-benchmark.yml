@@ -1,0 +1,67 @@
+name: Adaptive AI optimization stress benchmark
+on:
+  push:
+    paths:
+      - 'ship_layout/adaptive*.py'
+      - 'ship_layout/hybrid.py'
+      - 'tests/test_adaptive_policy.py'
+      - '.github/workflows/adaptive-benchmark.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Mandatory full tests
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<115:raise SystemExit("Full dependency gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v2-development
+          run-id: 47809450304
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-engineering-trained-development
+          run-id: 47813711770
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/metric-training
+      - run: python -m ship_layout.adaptive_benchmark --academic-noncommercial
+      - name: Verify comparison coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from ship_layout.suite import canonical_hash
+          p=Path("results/adaptive-benchmark")
+          d=json.loads((p/"report.json").read_text())
+          assert d["run_count"]==408 and len(d["summary"])==24
+          assert len(d["validation_runs"])==120 and len(list((p/"previews").glob("*.svg")))==30
+          assert d["protocol_sha256"]==canonical_hash(d["protocol"])
+          assert not d["holdout_files_read"] and not d["real_geometry_used"] and not d["real_training_actions"]
+          assert all(r["runs"]==(10 if r["kind"]=="v2_validation" else 24) for r in d["summary"])
+          print("408 matched stress runs verified")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-development-benchmark
+          path: results/adaptive-benchmark/

@@ -90,3 +90,6 @@ Pinned Gunnerus 1-Deck reported area challenge (12 synthetic cases, 120 planned 
 
 ## P6.5d.3
 P6.5c verified 105 tests, 12 training and 230 online runs. Real-area challenge passed 108 tests and 120 runs; local and NSGA feasible 24/24, learned and handcrafted 0/24 at 0.5s. V3 learning curve gated on exact producer artifact and both readiness flags; full feature re-audit and 48 training runs implemented, pending results. No real geometry admission. See LEARNING_CURVE.md.
+
+## P6.6 adaptive engine
+Opt-in local-first, bounded AI scoring with no candidate pruning, per-state exact geometry cache, checked domain evidence and cooperative subdeadline. 408 matched development stress runs planned on generic and Gunnerus reported-area surrogates. No new training or real geometry. Full tests and benchmark pending. See ADAPTIVE_ENGINE.md.
