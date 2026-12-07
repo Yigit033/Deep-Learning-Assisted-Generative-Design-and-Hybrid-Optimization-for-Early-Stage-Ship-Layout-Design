@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.9 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.10 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -8,7 +8,8 @@
 - P4.1: actual ML models trained and validated, ridge/logistic selected; see GNN_PILOT.md for measured metrics. No holdout or real-ship performance evidence.
 
 ## Current
-- P4.2: candidate-conditioned GNN, edge-free and tabular neural ablations, three seeds, frozen data, checkpoint and CI. Implementation committed; inspect the corresponding run for measured verification. No graph superiority claim.
+- P4.2: verified 36 tests and nine runs; GNN mean 69.36% vs Ridge 72.08% on synthetic development validation. No graph superiority claim.
+- P5.1: shared MRV/forward-checking search with five ordering policies and frozen learned model adapters; inspect CI for integration verification. P5.2 matched performance comparison remains outstanding.
 
 ## Required work before thesis-grade evidence
 | Gate | Work | Acceptance evidence |

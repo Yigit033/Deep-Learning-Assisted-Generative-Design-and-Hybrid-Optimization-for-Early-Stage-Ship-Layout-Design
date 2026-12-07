@@ -1,0 +1,172 @@
+"""Shared exact-search controller with interchangeable soft ordering policies."""
+from dataclasses import dataclass
+from math import isfinite
+from random import Random
+from time import perf_counter
+
+from .advanced import compatible
+from .search import _domain,insert
+from .tabular_features import FeatureContext,heuristic
+from .validator import objectives
+
+
+@dataclass(frozen=True)
+class HybridResult:
+    policy: str
+    status: str
+    elapsed_s: float
+    first_feasible_s: float | None
+    work: dict
+    archive: tuple
+
+
+class DeadlineReached(Exception):
+    """Cooperative deadline, not a proof of infeasibility."""
+
+
+def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7,
+                 allow_fallback=False):
+    """MRV + forward checking; all policies only reorder existing candidates.
+
+    ranker(context, partial, target, candidates, check_deadline) returns one
+    finite score per candidate, smaller first. It cannot change constraints.
+    Any scoring error is fatal by default, or recorded and switches to local
+    ordering for the rest of this run when fallback is explicitly enabled.
+    """
+    if policy not in ("random","local","handcrafted","ml","gnn"):
+        raise ValueError("unknown policy")
+    if (policy in ("ml","gnn")) != (ranker is not None):
+        raise ValueError("learned policy requires exactly one ranker")
+    if type(budget) is not int or budget<1:
+        raise ValueError("budget must be a positive integer")
+    if seconds is not None and (not isfinite(seconds) or seconds<=0):
+        raise ValueError("seconds must be finite and positive")
+    if type(seed) is not int:
+        raise ValueError("seed must be integer")
+    start=perf_counter()
+    deadline=None if seconds is None else start+seconds
+    rng=Random(seed)
+    archive={}
+    work={"attempts":0,"valid_completed":0,"compatibility_checks":0,
+          "forward_cuts":0,"ranking_calls":0,"ranked_candidates":0,
+          "ranking_s":0.0,"feature_s":0.0,"inference_s":0.0,
+          "setup_s":0.0,"fallback_count":0,"fallback_reason":None}
+    first=None
+    fallback=False
+    placed=[]
+    status="COMPLETE"
+
+    def check():
+        if deadline is not None and perf_counter()>=deadline:
+            raise DeadlineReached
+
+    def result():
+        return HybridResult(policy,status,perf_counter()-start,first,work,
+                            tuple(sorted(archive.items())))
+
+    def legal(a,b):
+        work["compatibility_checks"]+=1
+        if work["compatibility_checks"]%256==0:
+            check()
+        p,m,f=a; q,n,_=b
+        return compatible(s,p,m,f,q,n)
+
+    def order_candidates(rid,values):
+        nonlocal fallback
+        check()
+        values=list(values)
+        rng.shuffle(values)  # identical seeded tie policy; no candidate removed
+        if policy=="random":
+            return values
+        partial=tuple(v[0] for v in placed)
+        def local(v):
+            p=v[0]
+            return sum(ctx.weights.get(tuple(sorted((rid,q.room_id))),0)*
+                       ctx.paths[p.access][q.access] for q in partial)
+        if policy=="local" or fallback:
+            return sorted(values,key=local)
+        work["ranking_calls"]+=1
+        work["ranked_candidates"]+=len(values)
+        then=perf_counter()
+        try:
+            candidates=tuple(v[0] for v in values)
+            if policy=="handcrafted":
+                t=perf_counter()
+                try:
+                    scores=[]
+                    for p in candidates:
+                        check()
+                        scores.append(heuristic(ctx.vector(partial,rid,p)))
+                finally:
+                    work["feature_s"]+=perf_counter()-t
+            else:
+                scores,feature_s,inference_s=ranker(ctx,partial,rid,candidates,check)
+                if any(not isfinite(t) or t<0 for t in (feature_s,inference_s)):
+                    raise ValueError("invalid ranker timing")
+                work["feature_s"]+=feature_s
+                work["inference_s"]+=inference_s
+            scores=list(scores)
+            if len(scores)!=len(values) or not all(isfinite(float(x)) for x in scores):
+                raise ValueError("ranker returned invalid scores")
+            check()
+            return [v for _,v in sorted(zip(map(float,scores),values),key=lambda x:x[0])]
+        except DeadlineReached:
+            raise
+        except Exception as exc:
+            if not allow_fallback:
+                raise
+            fallback=True
+            work["fallback_count"]+=1
+            work["fallback_reason"]=type(exc).__name__
+            return sorted(values,key=local)
+        finally:
+            work["ranking_s"]+=perf_counter()-then
+
+    def visit(domains):
+        nonlocal first,status
+        check()
+        if not domains:
+            layout=tuple(sorted(v[0] for v in placed))
+            score=objectives(s,layout)  # independent validation mandatory
+            work["valid_completed"]+=1
+            if first is None:
+                first=perf_counter()-start
+            insert(archive,score,layout)
+            return
+        if any(not d for d in domains.values()):
+            work["forward_cuts"]+=1
+            return
+        rid=min(domains,key=lambda k:(len(domains[k]),-degree[k],k))
+        for item in order_candidates(rid,domains[rid]):
+            check()
+            if work["attempts"]>=budget:
+                status="BUDGET_EXHAUSTED"
+                return
+            work["attempts"]+=1
+            rest={}
+            for k,domain in domains.items():
+                if k==rid:
+                    continue
+                filtered=[v for v in domain if legal(v,item)]
+                if not filtered:
+                    work["forward_cuts"]+=1
+                    break
+                rest[k]=filtered
+            else:
+                placed.append(item)
+                try:
+                    visit(rest)
+                finally:
+                    placed.pop()
+                if status!="COMPLETE":
+                    return
+    try:
+        check()
+        ctx=FeatureContext(s)
+        check()
+        degree={r.id:sum(r.id in e for e in s.required|s.forbidden) for r in s.rooms}
+        work["setup_s"]=perf_counter()-start
+        visit(ctx.domains)
+    except DeadlineReached:
+        status="TIME_LIMIT"
+    return result()
