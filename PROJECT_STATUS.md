@@ -1,5 +1,5 @@
 # Project status and completion gates
-> v0.15 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
+> v0.16 · 2026-12-07 · Research prototype; status based on verified preceding CI and implementation in this commit
 
 ## Completed / verified before this commit
 - P0: initial literature and focused evidence documents; systematic full-text review, novelty verification, supervisor sign-off outstanding.
@@ -41,3 +41,6 @@ P6.1 real DXF acquisition verified. Metric polygon validator and explicit CAD se
 
 ## P6.2.1 update
 Actual GA semantic candidate survey and local review packet implemented. No verified scale, room or deck polygons; human review and extraction remain gates. See CAD_SEMANTIC_REVIEW.md.
+
+## P6.2.2 update
+Topology reconstruction and controlled nested block expansion implemented; inspect CAD topology CI. No real view or calibration approved. P6.2 remains open pending reviewed metric deck. See CAD_TOPOLOGY.md.

@@ -1,0 +1,32 @@
+name: CAD topology reconstruction
+on:
+  push:
+    paths:
+      - 'ship_layout/cad_topology.py'
+      - 'tests/test_cad_topology.py'
+      - 'requirements-real-data.txt'
+      - '.github/workflows/cad-topology.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  topology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-real-data.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reconstruct native linework candidates
+        run: python -m ship_layout.cad_topology --academic-noncommercial
+      - name: Verify candidate-only contract
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('data/processed/gunnerus-topology'); d=json.loads((p/'report.json').read_text()); assert d['linework_used']>0 and d['polygonized_face_candidates']>0; assert d['verified_room_polygons']==0 and not d['calibration']['scale_verified'] and d['training_gate']=='BLOCKED'; assert (p/'topology.local.json').stat().st_size>0; print('Topology candidate reconstruction verified')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gunnerus-topology-aggregate
+          path: data/processed/gunnerus-topology/report.json
+          retention-days: 14
