@@ -26,6 +26,8 @@ def compile_project(project):
     if version not in (VERSION,NETWORK_VERSION):raise ValueError("unsupported project schema")
     expanded=version==NETWORK_VERSION
     keys(project,("version","design","requirements","corridor_segments") if expanded else ("version","design","requirements"))
+    if expanded and (not isinstance(project["corridor_segments"],list) or not project["corridor_segments"]):
+        raise ValueError("v2 requires explicit nonempty corridor_segments")
     raw=project["design"];spec=project["requirements"]
     keys(raw,("id","source_kind","units","delta_m","boundary","circulation","exclusions","access_points_m","rooms","relations","required","forbidden"))
     if raw["source_kind"]!="declared_concept_design":raise ValueError("explicit declared concept geometry required; real source admission is separate")

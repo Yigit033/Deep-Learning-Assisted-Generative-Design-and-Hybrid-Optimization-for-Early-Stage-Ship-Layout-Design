@@ -30,7 +30,7 @@ jobs:
           python - <<'PY'
           import unittest
           r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
-          if not r.wasSuccessful() or r.skipped or r.testsRun<131:raise SystemExit("full dependency gate failed")
+          if not r.wasSuccessful() or r.skipped or r.testsRun<132:raise SystemExit("full dependency gate failed")
           PY
       - name: Generate larger actual CAD alternatives
         run: |

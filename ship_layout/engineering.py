@@ -94,7 +94,7 @@ class EngineeringConstraints:
             rows.append({"room_id":p.room_id,"zone":zone,"min_side_actual_m":min(p.w*d,p.h*d),
                          "available_wall_contact_m":contact,"corridor_center_path_m":path})
         return {**result,"engineering_pass":True,"rules":rows,
-                "scope":"synthetic declared constraints; corridor-center path and shared wall contact only, not actual doors or escape compliance"}
+                "scope":"declared concept constraints; corridor-center path and shared wall contact only, not actual doors or escape compliance"}
 
 def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False):
     """Compile a frozen declared program. Only synthetic metric inputs accepted."""

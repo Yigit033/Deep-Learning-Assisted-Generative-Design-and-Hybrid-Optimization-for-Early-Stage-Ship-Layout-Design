@@ -35,6 +35,10 @@ class NetworkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"not admitted"):generate(p,1,7,object())
             from ship_layout.engineering_features import EngineeringEncoder
             with self.assertRaisesRegex(ValueError,"not validated"):EngineeringEncoder(c)
+    def test_null_segments_rejected(self):
+        p=json.loads(Path("examples/concept_project_24_network.json").read_text())
+        p["corridor_segments"]=None
+        with self.assertRaisesRegex(ValueError,"corridor_segments"):compile_project(p)
     @unittest.skipUnless(HAS,"optional geometry")
     def test_narrow_joint_and_mismatched_union_rejected(self):
         raw={"delta_m":.5,"circulation":rect(0,0,4,2)}
@@ -45,7 +49,7 @@ class NetworkTests(unittest.TestCase):
     def test_contiguous_contact_at_network_corner(self):
         from shapely.geometry import box,Point
         from shapely.ops import unary_union
-        from .circulation_network import continuous_contact
+        from ship_layout.circulation_network import continuous_contact
         g=box(0,0,2,2);hall=unary_union([box(0,2,1,3),box(1,2,2,4),box(2,0,3,4)])
         self.assertAlmostEqual(continuous_contact(g,hall,Point(1,2)),2)
         self.assertAlmostEqual(continuous_contact(g,hall,Point(2,1)),2)
