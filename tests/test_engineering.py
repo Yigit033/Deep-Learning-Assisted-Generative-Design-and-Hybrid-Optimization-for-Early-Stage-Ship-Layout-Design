@@ -32,7 +32,7 @@ class EngineeringTests(unittest.TestCase):
         with self.assertRaises(ValueError):compile_engineering(a["design"],a["requirements"])
     def test_independent_audit_rejects_unconstrained_layout(self):
         a=self.load();c=compile_engineering(a["design"],a["requirements"])
-        r=solve_hybrid(c.scenario,"local",budget=1000)
+        r=solve_hybrid(c.scenario,"local",budget=1000,optimized=True,constraints=c)
         self.assertTrue(r.archive)
         # Force an impossible path/contact in a separate program; validate
         # an otherwise identical grid scenario and previously valid layout.

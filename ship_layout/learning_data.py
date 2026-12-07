@@ -92,14 +92,19 @@ def _rollout(s,ds,order,prefix,budget):
             "best_layout":[_placement(p) for p in best_layout] if best_layout is not None else None}
 
 
-def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform', teacher=None):
+def action_groups(s, seed, groups=3, actions=6, budget=300, *, profile='uniform', teacher=None, constraints=None):
     if any(type(x) is not int or x<1 for x in (groups,actions,budget)):
         raise ValueError("positive integer group/action/rollout budgets required")
     if profile not in ('uniform','stratified'):
         raise ValueError('unknown state sampling profile')
+    if constraints is not None:
+        if constraints.scenario!=s or teacher is not None:
+            raise ValueError('engineering sampling requires matching contract and built-in expert')
+        from .expert import rollout
+        teacher=lambda s,ds,order,prefix,budget:rollout(s,ds,order,prefix,budget,constraints=constraints)
     teacher=_rollout if teacher is None else teacher
     rng=Random(seed)
-    base={r.id:list(_domain(s,r)) for r in s.rooms}
+    base={r.id:[v for v in _domain(s,r) if constraints is None or constraints.accepts(v[0])] for r in s.rooms}
     order=sorted(base,key=lambda rid:(len(base[rid]),rid))
     output=[]; seen=set()
     for attempt in range(groups*12):

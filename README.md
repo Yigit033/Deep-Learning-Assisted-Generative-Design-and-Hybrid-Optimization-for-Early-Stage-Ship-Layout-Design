@@ -2,7 +2,7 @@
 
 Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
 
-## Current milestone — v0.19
+## Current milestone — v0.20
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
@@ -87,6 +87,7 @@ P5.3: opt-in incremental features and shared graph state; run `python -m ship_la
 - P6.2.3: selected Gunnerus 1-Deck, documented mm units, local review and trace audit; inspect CI.
 - P6.3a: conservative synthetic metric bridge and solver-generated design previews; real geometry remains blocked on qualified review.
 - P6.3: engineering hard-domain filters and independent metric audit; inspect Engineering constraint pilot CI.
-- Next: extend expert teacher and classical comparators to the same constraint contract before grouped metric dataset generation.
+- P6.3b: common engineering constraints for CP-SAT, NSGA-II and expert action labels; exact controls and development integration pilot in CI.
+- Next: P6.4 grouped metric synthetic dataset and quality gates; real geometry review remains parallel.
 
 No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.

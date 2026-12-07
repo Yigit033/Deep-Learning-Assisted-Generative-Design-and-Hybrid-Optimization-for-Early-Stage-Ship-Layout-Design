@@ -36,7 +36,7 @@ def compatible(s, p, mask, border, q, qmask):
                 (edge in s.forbidden and touches))
 
 
-def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
+def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False, constraints=None):
     """Enumerate the discrete Pareto front via lexicographic epsilon cuts.
 
     COMPLETE certifies the front only for this finite model. Timeout/unknown
@@ -48,6 +48,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
         raise ValueError("seconds must be finite and positive")
     if type(seed) is not int or not 0 <= seed <= 2**31-1:
         raise ValueError("seed must be a nonnegative signed 32-bit integer")
+    if constraints is not None and constraints.scenario!=s:
+        raise ValueError('engineering constraints/scenario mismatch')
     fixed=tuple(fixed)
     fixed_by_id={p.room_id:p for p in fixed}
     if len(fixed_by_id)!=len(fixed) or not set(fixed_by_id)<={r.id for r in s.rooms}:
@@ -70,7 +72,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
         for item in _domain(s,r):
             if perf_counter()-start>=seconds:
                 return result('TIME_LIMIT')
-            if r.id not in fixed_by_id or item[0]==fixed_by_id[r.id]:
+            if (r.id not in fixed_by_id or item[0]==fixed_by_id[r.id]) and (constraints is None or constraints.accepts(item[0])):
                 d.append(item)
         ds[r.id]=d
         if perf_counter()-start>=seconds:
@@ -164,6 +166,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
             nonlocal first,incumbents
             layout=tuple(sorted(ds[rid][self.value(var)][0] for rid,var in idx.items()))
             score=objectives(s,layout)
+            if constraints is not None:
+                constraints.validate(layout)
             if score!=(self.value(access),self.value(gap)):
                 raise RuntimeError('CP-SAT callback and evaluator disagree')
             incumbents+=1
@@ -191,6 +195,8 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
             return result("TIME_LIMIT")
         layout=tuple(sorted(ds[rid][solver.value(var)][0] for rid,var in idx.items()))
         score=objectives(s,layout)
+        if constraints is not None:
+            constraints.validate(layout)
         if score!=(solver.value(access),solver.value(gap)):
             raise RuntimeError("CP-SAT and independent evaluator disagree")
         if first is None:
@@ -204,7 +210,7 @@ def solve_cp_sat(s, seconds=10.0, seed=0, *, fixed=(), scalar=False):
         model.add(gap<score[1])
 
 
-def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None):
+def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None, constraints=None):
     """NSGA-II with continuous random-key encoding and greedy decoder.
 
     No optimality certificate. A failed decoder is not proof of infeasibility.
@@ -223,6 +229,8 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None):
         raise ValueError("seed must be a nonnegative unsigned 32-bit integer")
     if seconds is not None and (not isfinite(seconds) or seconds<=0):
         raise ValueError('seconds must be finite and positive')
+    if constraints is not None and constraints.scenario!=s:
+        raise ValueError('engineering constraints/scenario mismatch')
     start=perf_counter()
     deadline=None if seconds is None else start+seconds
     def timed_out():
@@ -242,7 +250,8 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None):
         for item in _domain(s,r):
             if timed_out():
                 return result("TIME_LIMIT")
-            d.append(item)
+            if constraints is None or constraints.accepts(item[0]):
+                d.append(item)
         ds[r.id]=d
         if timed_out():
             return result("TIME_LIMIT")
@@ -281,6 +290,8 @@ def solve_nsga2(s, population=32, generations=20, seed=1, *, seconds=None):
                     return
             layout=tuple(sorted(p for p,_,_ in chosen))
             score=objectives(s,layout)
+            if constraints is not None:
+                constraints.validate(layout)
             valid+=1
             if first is None:
                 first=perf_counter()-start

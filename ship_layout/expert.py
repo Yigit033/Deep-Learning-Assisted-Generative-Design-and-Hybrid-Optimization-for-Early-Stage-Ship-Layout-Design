@@ -7,7 +7,7 @@ from .validator import objectives
 TEACHER_VERSION="mrv-forward-v1"
 
 
-def rollout(s,ds,order,prefix,budget):
+def rollout(s,ds,order,prefix,budget,*,constraints=None):
     """Budget counts attempted branches, not propagation checks.
 
     A COMPLETE result exhausts the remaining search. No feasible branch is
@@ -15,6 +15,10 @@ def rollout(s,ds,order,prefix,budget):
     """
     if type(budget) is not int or budget<1:
         raise ValueError("budget must be a positive integer")
+    if constraints is not None:
+        if constraints.scenario!=s:
+            raise ValueError('engineering constraints/scenario mismatch')
+        ds={rid:[v for v in domain if constraints.accepts(v[0])] for rid,domain in ds.items()}
     attempts=valid=checks=cuts=0
     exhausted=False
     best=best_layout=None
@@ -50,6 +54,8 @@ def rollout(s,ds,order,prefix,budget):
         if not domains:
             layout=tuple(sorted(item[0] for item in placed.values()))
             score=objectives(s,layout)
+            if constraints is not None:
+                constraints.validate(layout)
             valid+=1
             if best is None or (cost(score),score,layout)<(cost(best),best,best_layout):
                 best,best_layout=score,layout
@@ -90,7 +96,7 @@ def rollout(s,ds,order,prefix,budget):
     return {"status":"BUDGET_EXHAUSTED" if exhausted else "COMPLETE",
             "outcome":"FOUND" if best is not None else ("UNKNOWN_BUDGET" if exhausted else "NO_COMPLETION"),
             "attempts":attempts,"valid_completions":valid,"compatibility_checks":checks,
-            "forward_cuts":cuts,"teacher":TEACHER_VERSION,
+            "forward_cuts":cuts,"teacher":TEACHER_VERSION if constraints is None else "mrv-forward-engineering-v1",
             "best_objectives":list(best) if best is not None else None,
             "cost_numerator":cost(best) if best is not None else None,
             "best_layout":[encode(p) for p in best_layout] if best_layout is not None else None}

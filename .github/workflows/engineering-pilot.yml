@@ -5,6 +5,10 @@ on:
       - 'ship_layout/engineering*.py'
       - 'ship_layout/hybrid.py'
       - 'ship_layout/tabular_features.py'
+      - 'ship_layout/advanced.py'
+      - 'ship_layout/expert.py'
+      - 'ship_layout/learning_data.py'
+      - 'tests/test_engineering_comparison.py'
       - 'tests/test_engineering.py'
       - 'examples/engineering_deck.json'
       - '.github/workflows/engineering-pilot.yml'
@@ -37,7 +41,13 @@ jobs:
       - name: Check declared constraint output
         run: |
           python -c "import json; d=json.load(open('results/engineering-pilot/report.json')); assert len(d['runs'])==3 and d['runs'][0]['metrics']['has_feasible']; assert all(x['audit']['engineering_pass'] for r in d['runs'] for x in r['designs']); assert d['infeasible_control']['status']=='COMPLETE' and d['infeasible_control']['archive_size']==0; assert not d['real_vessel_geometry_used']; print('Engineering pilot and infeasible control verified')"
+      - run: python -m ship_layout.engineering_comparison
+      - name: Verify integration report
+        run: |
+          python -c "import json; d=json.load(open('results/engineering-comparison/report.json')); assert len(d['runs'])==5 and len(d['controls'])==2; assert d['controls'][0]['valid_layouts']>0 and d['controls'][1]['valid_layouts']==0; assert d['label_quality']['actions']>0 and all(x['audit']['engineering_pass'] for r in d['runs'] for x in r['designs']); print('Constrained comparator and label integration verified')"
       - uses: actions/upload-artifact@v4
         with:
           name: engineering-design-pilot
-          path: results/engineering-pilot/
+          path: |
+            results/engineering-pilot/
+            results/engineering-comparison/

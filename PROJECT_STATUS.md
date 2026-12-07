@@ -56,3 +56,6 @@ v0.18 design CI passed: 74 executed tests, 3 optional skips, 4 feasible demonstr
 
 ## P6.3 update
 Implemented declared synthetic engineering rules integrated into hybrid candidate domains and independent leaf validation; inspect engineering pilot CI. Corridor straight and grid-aligned only, contact/path proxies not real door/egress. Existing teacher and comparator extensions outstanding. Real geometry gate unchanged. See ENGINEERING_CONSTRAINTS.md.
+
+## P6.3b update
+Common engineering domains integrated in classical comparators and expert sampling. Fixed P6.3 test fixture; exact controls, five-method pilot and label certificate checks in CI. No new training or real geometry admission.
