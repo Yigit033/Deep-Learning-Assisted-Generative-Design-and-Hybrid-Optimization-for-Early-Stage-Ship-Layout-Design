@@ -1,6 +1,7 @@
 """Shared exact-search controller with interchangeable soft ordering policies."""
 from dataclasses import dataclass
 from math import isfinite
+from .adaptive_policy import AdaptiveConfig, RankAllowanceExpired
 from random import Random
 from time import perf_counter
 
@@ -25,7 +26,7 @@ class DeadlineReached(Exception):
 
 
 def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7,
-                 allow_fallback=False,optimized=False,constraints=None,on_incumbent=None):
+                 allow_fallback=False,optimized=False,constraints=None,on_incumbent=None,adaptive=None):
     """MRV + forward checking; all policies only reorder existing candidates.
 
     ranker(context, partial, target, candidates, check_deadline) returns one
@@ -45,6 +46,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
         raise ValueError("seed must be integer")
     if constraints is not None and constraints.scenario!=s:
         raise ValueError("engineering constraints/scenario mismatch")
+    if adaptive is not None and (not isinstance(adaptive,AdaptiveConfig) or policy not in ('ml','gnn') or not optimized or seconds is None):
+        raise ValueError('adaptive requires a timed optimized learned search')
     start=perf_counter()
     deadline=None if seconds is None else start+seconds
     rng=Random(seed)
@@ -53,6 +56,11 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
           "forward_cuts":0,"ranking_calls":0,"ranked_candidates":0,
           "ranking_s":0.0,"feature_s":0.0,"inference_s":0.0,
           "setup_s":0.0,"fallback_count":0,"fallback_reason":None}
+    if adaptive is not None:
+        work.update(adaptive_local_before_first=0,adaptive_skipped_cost=0,adaptive_skipped_time=0,
+                    adaptive_rank_expired=0,adaptive_rank_success=0,adaptive_rank_errors=0,
+                    adaptive_shortlisted=0,adaptive_preserved_tail=0,adaptive_first_attempts=None,
+                    adaptive_domain_candidates=0,adaptive_rank_limit_s=seconds*adaptive.total_fraction)
     first=None
     fallback=False
     placed=[]
@@ -87,12 +95,37 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
                        ctx.paths[p.access][q.access] for q in partial)
         if policy=="local" or fallback:
             return sorted(values,key=local)
+        tail=[]
+        rank_check=check
+        if adaptive is not None:
+            values=sorted(values,key=local)
+            if first is None:
+                work["adaptive_local_before_first"]+=1
+                return values
+            remaining=deadline-perf_counter()
+            allowance=min(adaptive.call_limit_s,seconds*adaptive.total_fraction-work["ranking_s"],
+                          remaining-adaptive.reserve_s)
+            if allowance<=0:
+                work["adaptive_skipped_time"]+=1
+                return values
+            others=sum(len(d) for k,d in domains.items() if k!=rid)
+            count=min(len(values),adaptive.shortlist,adaptive.max_pair_checks//max(1,others))
+            if count<2:
+                work["adaptive_skipped_cost"]+=1
+                return values
+            tail=values[count:];values=values[:count]
+            work["adaptive_shortlisted"]+=len(values)
+            work["adaptive_preserved_tail"]+=len(tail)
+            rank_deadline=perf_counter()+allowance
+            def rank_check():
+                check()
+                if perf_counter()>=rank_deadline:raise RankAllowanceExpired
         work["ranking_calls"]+=1
         work["ranked_candidates"]+=len(values)
         then=perf_counter()
         try:
             if optimized:
-                ctx.bind(partial,rid,domains,check)
+                ctx.bind(partial,rid,domains,rank_check)
             candidates=tuple(v[0] for v in values)
             if policy=="handcrafted":
                 t=perf_counter()
@@ -104,7 +137,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
                 finally:
                     work["feature_s"]+=perf_counter()-t
             else:
-                scores,feature_s,inference_s=ranker(ctx,partial,rid,candidates,check)
+                scores,feature_s,inference_s=ranker(ctx,partial,rid,candidates,rank_check)
                 if any(not isfinite(t) or t<0 for t in (feature_s,inference_s)):
                     raise ValueError("invalid ranker timing")
                 work["feature_s"]+=feature_s
@@ -112,8 +145,13 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             scores=list(scores)
             if len(scores)!=len(values) or not all(isfinite(float(x)) for x in scores):
                 raise ValueError("ranker returned invalid scores")
-            check()
-            return [v for _,v in sorted(zip(map(float,scores),values),key=lambda x:x[0])]
+            rank_check()
+            if adaptive is not None:work['adaptive_rank_success']+=1
+            return [v for _,v in sorted(zip(map(float,scores),values),key=lambda x:x[0])]+tail
+        except RankAllowanceExpired:
+            if adaptive is None:raise
+            work['adaptive_rank_expired']+=1
+            return values+tail
         except DeadlineReached:
             raise
         except Exception as exc:
@@ -122,7 +160,8 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             fallback=True
             work["fallback_count"]+=1
             work["fallback_reason"]=type(exc).__name__
-            return sorted(values,key=local)
+            if adaptive is not None:work['adaptive_rank_errors']+=1
+            return sorted(values+tail,key=local)
         finally:
             work["ranking_s"]+=perf_counter()-then
 
@@ -137,6 +176,7 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
             work["valid_completed"]+=1
             if first is None:
                 first=perf_counter()-start
+                if adaptive is not None:work['adaptive_first_attempts']=work['attempts']
             insert(archive,score,layout)
             if on_incumbent is not None and archive.get(score) is layout:
                 on_incumbent(perf_counter()-start,score,layout)
@@ -170,7 +210,13 @@ def solve_hybrid(s,policy="local",*,ranker=None,budget=25000,seconds=None,seed=7
                     return
     try:
         check()
-        ctx=(IncrementalFeatureContext if optimized else FeatureContext)(s, None if constraints is None else constraints.accepts)
+        context_type=IncrementalFeatureContext if optimized else FeatureContext
+        if adaptive is not None:
+            ctx=context_type(s,None if constraints is None else constraints.accepts,setup_check=check)
+            ctx.cache_geometry=True
+            work['adaptive_domain_candidates']=sum(map(len,ctx.domains.values()))
+        else:
+            ctx=context_type(s,None if constraints is None else constraints.accepts)
         check()
         degree={r.id:sum(r.id in e for e in s.required|s.forbidden) for r in s.rooms}
         work["setup_s"]=perf_counter()-start

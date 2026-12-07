@@ -62,7 +62,7 @@ class MetricRanker:
     def __call__(self,ctx,partial,target,candidates,check):
         start=perf_counter();check()
         if self.encoder is None or self.encoder.ctx is not ctx:
-            self.encoder=EngineeringEncoder(self.contract,ctx)
+            self.encoder=EngineeringEncoder(self.contract,ctx,check=check if getattr(ctx,'cache_geometry',False) else None)
         check();values=[];graphs=[]
         for p in candidates:
             check();v=self.encoder.vector(partial,target,p)

@@ -17,11 +17,14 @@ FEATURE_NAMES=(
 
 class FeatureContext:
     """Precompute static domains and path distances for one scenario."""
-    def __init__(self,s,domain_filter=None):
+    def __init__(self,s,domain_filter=None,*,setup_check=None):
         self.s=s
-        self.domains={r.id:[v for v in _domain(s,r) if domain_filter is None or domain_filter(v[0])] for r in s.rooms}
+        self.domains={r.id:[v for v in _domain(s,r,setup_check) if domain_filter is None or domain_filter(v[0])] for r in s.rooms}
         self.by_p={v[0]:v for d in self.domains.values() for v in d}
-        self.paths={c:distances(s.corridor,c) for c in s.corridor}
+        self.paths={}
+        for c in s.corridor:
+            if setup_check is not None:setup_check()
+            self.paths[c]=distances(s.corridor,c)
         self.weights={(a,b):w for a,b,w in s.relations}
         self.rooms={r.id:r for r in s.rooms}
         self.total_weight=max(1,sum(self.weights.values()))
@@ -32,7 +35,7 @@ class FeatureContext:
     def vector(self,partial,target,candidate):
         return self._vector(partial,target,candidate)
 
-    def _vector(self,partial,target,candidate,active=None,check=None):
+    def _vector(self,partial,target,candidate,active=None,check=None,remaining_cache=None):
         s=self.s; n=len(s.rooms); area=s.width*s.height
         p=candidate
         if p.room_id!=target or target in {q.room_id for q in partial}:
@@ -47,8 +50,12 @@ class FeatureContext:
         placements=tuple(partial)+(p,)
         chosen={q.room_id for q in placements}
         remaining=[]
+        cache_key=(item[1],item[2])
+        cached=remaining_cache.get(cache_key) if remaining_cache is not None else None
         for rid,domain in self.domains.items():
             if rid not in chosen:
+                if cached is not None:
+                    remaining.append(cached[rid]);continue
                 if active is None:
                     count=sum(self.legal(v,with_p) for v in domain)
                 else:
@@ -60,6 +67,8 @@ class FeatureContext:
                             check()
                         count+=self.legal(v,[item])
                 remaining.append(count/max(1,len(domain)))
+        if remaining_cache is not None and cached is None:
+            remaining_cache[cache_key]=dict(zip((rid for rid in self.domains if rid not in chosen),remaining))
         path_norm=max(1,len(s.corridor)-1)*self.total_weight
         incremental=sum(self.weights.get(tuple(sorted((target,q.room_id))),0)*
                         self.paths[p.access][q.access] for q in partial)/path_norm
@@ -84,8 +93,10 @@ class IncrementalFeatureContext(FeatureContext):
     """Reuse the controller's exact current domains; no persistent/global cache."""
     optimized=True
 
-    def __init__(self,s,domain_filter=None):
-        super().__init__(s,domain_filter)
+    def __init__(self,s,domain_filter=None,*,setup_check=None):
+        super().__init__(s,domain_filter,setup_check=setup_check)
+        self.cache_geometry=False
+        self._remaining_cache={}
         self._active=None
         self._prefix=None
         self._target=None
@@ -93,6 +104,7 @@ class IncrementalFeatureContext(FeatureContext):
 
     def bind(self,partial,target,domains,check):
         # Controller owns these lists and never mutates them in place.
+        self._remaining_cache={}
         self._prefix=tuple(partial)
         self._target=target
         self._active=domains
@@ -101,7 +113,7 @@ class IncrementalFeatureContext(FeatureContext):
     def vector(self,partial,target,candidate):
         if tuple(partial)!=self._prefix or target!=self._target or self._active is None:
             raise ValueError("feature context not bound to current search state")
-        return self._vector(partial,target,candidate,self._active,self._check)
+        return self._vector(partial,target,candidate,self._active,self._check,self._remaining_cache if self.cache_geometry else None)
 
 
 def heuristic(values):

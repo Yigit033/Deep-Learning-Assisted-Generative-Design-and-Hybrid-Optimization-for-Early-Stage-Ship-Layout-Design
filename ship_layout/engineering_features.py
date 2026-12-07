@@ -24,7 +24,7 @@ NODE_DIM=20+len(NODE_EXTRA_NAMES)
 EDGE_DIM=4
 
 class EngineeringEncoder:
-    def __init__(self,contract,context=None):
+    def __init__(self,contract,context=None,*,check=None):
         self.c=contract
         self.ctx=context if context is not None else FeatureContext(contract.scenario,contract.accepts)
         if self.ctx.s!=contract.scenario:
@@ -33,8 +33,11 @@ class EngineeringEncoder:
         # Check complete filtered domains once. Reject accidentally unfiltered or pruned context.
         self.domain_fractions={}
         for r in s.rooms:
-            original=list(_domain(s,r))
-            expected={v[0] for v in original if contract.accepts(v[0])}
+            original=list(_domain(s,r,check))
+            expected=set()
+            for i,v in enumerate(original):
+                if check is not None and i%64==0:check()
+                if contract.accepts(v[0]):expected.add(v[0])
             if {v[0] for v in self.ctx.domains[r.id]}!=expected:
                 raise ValueError("feature domain contract mismatch")
             self.domain_fractions[r.id]=len(expected)/max(1,len(original))

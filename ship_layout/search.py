@@ -31,11 +31,12 @@ def insert(archive,score,layout):
     archive[score]=layout
 
 
-def _domain(s,r):
+def _domain(s,r,check=None):
     reserved=s.corridor|s.blocked
     for w,h in r.shapes:
         for y in range(s.height-h+1):
             for x in range(s.width-w+1):
+                if check is not None and x%16==0:check()
                 cells=frozenset((a,b) for a in range(x,x+w) for b in range(y,y+h))
                 if cells & reserved:
                     continue
