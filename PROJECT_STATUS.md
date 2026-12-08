@@ -149,3 +149,5 @@ v0.42 P2.7 CAD import and optional external DWG conversion adapter implemented; 
 AI browser verified run 47998541912: 527 learned calls, 24 rooms, 1 design, HV .809731. P2.6 comparison math and results explorer passed; 47998541744 two upstream form failures (3 passed/2 failed), layout-effect reset and assertions corrected. CAD stale apply guard added. Full v0.42 reruns pending.
 
 v0.43 P2.8 release candidate: v0.42 157/157 full Python and AI browser verified 340 calls/2 designs; classical 5/6 fixture indentation failure repaired. Health/recovery, bounded CAD inspection, model integrity install/recheck, navigation, idle polling, error boundary, portable Windows package and real CAD source probe added. New CI gates pending; no native installer or real-vessel validation.
+
+Real source product probe 48000802702 success: 55.6 MB, 5695 entities, 217 supported candidates, INSUNITS=0; zero real admitted decks. Windows checkout long-path failure corrected, new QA pending. Actual model installer wired into AI CI; corrupt history restart handling improved.

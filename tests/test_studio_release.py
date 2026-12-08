@@ -9,6 +9,7 @@ class ReleaseTests(unittest.TestCase):
         with TemporaryDirectory() as d:
             s=Studio(d);p=Path(d)/("b"*32);p.mkdir();(p/"status.json").write_text("{broken")
             self.assertEqual(s.list_jobs(),[])
+            s.close();s=Studio(d);self.assertEqual(s.list_jobs(),[])
             server=StudioHTTP(s,0);t=threading.Thread(target=server.serve_forever);t.start()
             base="http://"+server.authority
             def get(path):return json.loads(urlopen(base+path,timeout=5).read())

@@ -112,7 +112,10 @@ class Studio:
                 if not d.is_dir() or d.is_symlink() or not JOB_ID.fullmatch(d.name):continue
                 p=d/"status.json"
                 if not p.is_file():continue
-                state=strict_json(p.read_bytes())
+                try:
+                    state=strict_json(p.read_bytes())
+                    if state.get("id")!=d.name or state.get("state") not in TERMINAL|{"QUEUED","RUNNING","CANCELLING"}:continue
+                except (OSError,ValueError,TypeError,AttributeError):continue
                 if state["state"] not in TERMINAL:
                     state.update(state="INTERRUPTED",finished_at=time.time(),error="Previous studio process stopped before publication.")
                     atomic_json(p,state)

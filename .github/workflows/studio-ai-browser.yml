@@ -33,7 +33,17 @@ jobs:
           name: network-learning-development
           run-id: 47833020265
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: results/network-learning
+          path: results/model-staging
+      - name: Install actual frozen model bundle through product installer
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("results/network-learning-development.zip","w") as z:
+              for p in Path("results/model-staging").iterdir():
+                  if p.is_file():z.write(p,p.name)
+          PY
+          python -m ship_layout.studio_models results/network-learning-development.zip
       - run: npm install --no-audit --no-fund
         working-directory: frontend
       - run: npm run build
