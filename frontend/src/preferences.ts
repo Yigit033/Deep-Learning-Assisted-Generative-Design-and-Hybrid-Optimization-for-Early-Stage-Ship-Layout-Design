@@ -1,0 +1,5 @@
+export const criteria=[["relationship_access","Functional access"],["worst_path_ratio","Access limit margin"],["compactness","Bounding-box compactness"],["contiguous_reserve","Contiguous reserve"],["room_occupancy","Room occupancy"]] as const;
+export type Criterion=typeof criteria[number][0];
+export type Preferences={version:"engineering-intelligence-v1";weights:Record<Criterion,number>;shortlist_size:number;min_footprint_distance:number};
+export const DEFAULT:Preferences={version:"engineering-intelligence-v1",weights:{relationship_access:.5,worst_path_ratio:.25,compactness:0,contiguous_reserve:.25,room_occupancy:0},shortlist_size:4,min_footprint_distance:.15};
+export function validPreferences(p:Preferences){return criteria.every(([k])=>Number.isFinite(p.weights[k])&&p.weights[k]>=0&&p.weights[k]<=1)&&Object.values(p.weights).some(v=>v>0)&&Number.isInteger(p.shortlist_size)&&p.shortlist_size>=1&&p.shortlist_size<=8&&Number.isFinite(p.min_footprint_distance)&&p.min_footprint_distance>=0&&p.min_footprint_distance<=1}

@@ -139,3 +139,5 @@ P2.2 initial build verified (47988926579): five Studio API/geometry tests and TS
 
 ## P2.3 program designer
 P2.2 browser CI 47989279339 PASS, real edit/validate/CAD download; full regression 47988926640 155/155 no skips. v0.39 shared draft room and relationship editor, strict room fields, atomic rename/delete, symmetric soft/hard matrix, undo/redo and snapshot browser tests implemented. New frontend CI pending. No scientific engine changes. See STUDIO_PROGRAM.md.
+
+P2.3 and viewport correction verified: CI 47993772839 3 browser tests passed. v0.40 P2.4/P2.5 implemented: generation preferences, actual execution details, immutable job results, metric SVG and schematic Three.js result viewer; new browser verification pending. No solver or model changes. Real vessel validation open.
