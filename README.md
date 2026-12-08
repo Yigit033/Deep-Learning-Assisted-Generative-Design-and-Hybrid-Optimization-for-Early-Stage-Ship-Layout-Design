@@ -133,3 +133,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Generation workspace and computed 2D/3D viewer](STUDIO_RESULTS.md): v0.40, real job snapshot, selectable exported alternatives, Three.js illustrative extrusion (CI pending).
 
 - [Engineering intelligence explorer](STUDIO_INTELLIGENCE.md): v0.41, Pareto plot, same-scale comparison, preference re-ranking and evidence tables.
+
+- [CAD integration](STUDIO_CAD.md): v0.42 DXF import and optional local ODA DWG conversion with concept-entity roundtrip gate.

@@ -274,6 +274,28 @@ class Handler(BaseHTTPRequestHandler):
         try:return strict_json(self.rfile.read(n))
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
+    def inspect_cad(self):
+        from tempfile import TemporaryDirectory
+        from .cad_import import MAX_BYTES
+        if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/octet-stream":_fail(415,"CAD_REQUIRED","Send raw DXF bytes.")
+        try:n=int(self.headers.get("Content-Length","0"))
+        except ValueError:_fail(400,"INVALID_LENGTH","Invalid Content-Length.")
+        if not 0<n<=MAX_BYTES:_fail(413,"CAD_LIMIT","DXF limit is 64 MiB.")
+        with TemporaryDirectory() as tmp:
+            src=Path(tmp)/"source.dxf";out=Path(tmp)/"inspection.json"
+            with src.open("wb") as f:
+                left=n
+                while left:
+                    data=self.rfile.read(min(left,1024*1024))
+                    if not data:_fail(400,"TRUNCATED_CAD","Incomplete upload.")
+                    f.write(data);left-=len(data)
+            try:r=subprocess.run([sys.executable,"-m","ship_layout.cad_import",str(src),str(out)],timeout=40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            except subprocess.TimeoutExpired:_fail(422,"CAD_TIMEOUT","CAD inspection exceeded 40 seconds; isolate one deck.")
+            if not out.is_file() or out.stat().st_size>8*1024*1024:_fail(422,"CAD_INVALID","CAD inspection failed.")
+            v=strict_json(out.read_bytes())
+            if r.returncode!=0:_fail(422,"CAD_INVALID",v.get("error","DXF inspection failed."))
+            return self.json(200,v)
+
     def dispatch(self,post):
         try:
             self.check(post);path=urlsplit(self.path).path;parts=path.strip("/").split("/");s=self.server.studio
@@ -285,6 +307,7 @@ class Handler(BaseHTTPRequestHandler):
                 asset=STUDIO_DIST/"assets"/parts[2]
                 if not asset.is_file() or asset.is_symlink():_fail(404,"NOT_FOUND","Asset not found.")
                 return self.send_bytes(200,asset.read_bytes(),"text/javascript; charset=utf-8" if asset.suffix==".js" else "text/css; charset=utf-8")
+            if post and path=="/api/v1/cad/inspect":return self.inspect_cad()
             if post and path=="/api/v1/geometry/corridor-union":return self.json(200,corridor_union(self.body()))
             if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
                                                                          "scope":"Local single-user, declared civilian concept projects only"})

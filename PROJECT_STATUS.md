@@ -143,3 +143,5 @@ P2.2 browser CI 47989279339 PASS, real edit/validate/CAD download; full regressi
 P2.3 and viewport correction verified: CI 47993772839 3 browser tests passed. v0.40 P2.4/P2.5 implemented: generation preferences, actual execution details, immutable job results, metric SVG and schematic Three.js result viewer; new browser verification pending. No solver or model changes. Real vessel validation open.
 
 v0.41 P2.6 comparison explorer implemented. v0.40 classical CI 47995014748 4/4 pass; AI CI 47995014936 locator failure before submission, explicit strategy aria label added. New comparison math/browser and AI rerun pending. No engine or checkpoint changes.
+
+v0.42 P2.7 CAD import and optional external DWG conversion adapter implemented; actual DXF browser test and mocked DWG rejection pending. No native DWG or real ODA verification, no real-deck admission. P2.6/AI CI pending at inspection.

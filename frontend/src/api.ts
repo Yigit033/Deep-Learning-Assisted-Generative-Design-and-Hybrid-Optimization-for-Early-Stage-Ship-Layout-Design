@@ -17,3 +17,5 @@ export const validate=(r:ReturnType<typeof request>)=>call<Summary>("validate",r
 export const submit=(r:ReturnType<typeof request>)=>call<Job>("jobs",r);
 export const jobs=()=>call<{jobs:Job[]}>("jobs");
 export const cancel=(id:string)=>call<Job>("jobs/"+id+"/cancel",{});
+
+export async function inspectCad<T>(file:File):Promise<T>{const r=await fetch("/api/v1/cad/inspect",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Studio-Token":token},body:file});const v=await r.json();if(!r.ok)throw Error(v.error?.message||"CAD inspection failed");return v as T}
