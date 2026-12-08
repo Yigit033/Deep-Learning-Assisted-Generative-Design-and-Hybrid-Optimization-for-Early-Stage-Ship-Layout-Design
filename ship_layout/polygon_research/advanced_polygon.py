@@ -180,7 +180,7 @@ def ranks(pop,ev):
 
 def nsga2(c,seconds=5,seed=7,popsize=48,max_generations=500):
     end=budget(seconds);rng=random.Random(seed);front={};ev={};gen=0
-    if any(not d for d in c.domains):return front,{'generations':0,'evaluated_unique':0,'backend':'reference_nsga2'}
+    if any(not d for d in c.domains):return front,{'generations':0,'evaluated_unique':0,'backend':'reference_nsga2','complete_finite_quantized_front':False}
     if not 4<=popsize<=256 or max_generations<1:raise ValueError('invalid population budget')
     def evaluate(g):
         if g not in ev:ev[g]=c.evaluate(g)

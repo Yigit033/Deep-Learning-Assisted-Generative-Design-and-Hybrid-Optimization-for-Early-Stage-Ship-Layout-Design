@@ -42,3 +42,9 @@ jobs:
           if not r.wasSuccessful() or r.skipped or r.testsRun==0:
               raise SystemExit(1)
           PY
+      - name: Continuous geometry development demonstration
+        run: PYTHONPATH=.:qa_polygon python qa_polygon/continuous_demo.py > continuous-demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuous-demo-python-${{ matrix.python-version }}
+          path: continuous-demo.json
