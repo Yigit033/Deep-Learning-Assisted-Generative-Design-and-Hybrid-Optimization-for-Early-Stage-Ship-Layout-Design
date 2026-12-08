@@ -12,7 +12,7 @@ def fixture(gap=.05):
                  {"id":"b","shape":mapping(box(0,0,1,1)),"door":line((.1,0),(.9,0)),
                   "min_area_m2":1,"poses":[[3,2]]}],
         "relations":[["a","b",1]],"access":{"clearance_radius_m":.2,"min_door_width_m":.7,"max_door_to_access_m":10,
-            "access_points":{"left":[.5,1.5]},"waypoints":[]},
+            "access_points":{"left":[.5,1.5]},"waypoints":[[.5,1.5],[3.5,1.5]]},
         "max_passage_depth_m":.3,"fixed_passages":[{"id":"P1","room_id":"a","room_face":line((.1,y),(.9,y)),
             "corridor_face":line((.1,2),(.9,2)),"polygon":mapping(box(.1,2,.9,y))}]}
 
@@ -24,6 +24,11 @@ class PortalQA(unittest.TestCase):
             d=r["designs"][0];self.assertTrue(verify(p,d)["pass"]);self.assertAlmostEqual(d["certificates"]["access"]["a"]["length_m"],.5+gap)
             self.assertAlmostEqual(r["passages"][0]["depth_m"],gap);self.assertFalse(r["verified_real_vessel"])
             self.assertEqual(len(adapt(p)[0]["rooms"][0]["poses"]),1)
+    def test_finite_roadmap_missing_waypoints(self):
+        p=fixture();p["access"]["waypoints"]=[]
+        r=run(p,backend="cp_sat");self.assertFalse(r["designs"])
+        self.assertTrue(r["finite_search"]["complete_finite_quantized_front"])
+        # No route in this finite roadmap does not prove physical impossibility.
     def test_wrong_face(self):
         p=fixture();p["fixed_passages"][0]["corridor_face"]=line((.1,1.9),(.9,1.9))
         with self.assertRaises(ValueError):adapt(p)
