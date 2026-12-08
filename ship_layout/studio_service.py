@@ -1,0 +1,293 @@
+"""Local single-user application boundary for the unchanged concept engine.
+
+Run with python -m ship_layout.studio_service. Not an internet-facing server.
+"""
+import argparse,copy,hashlib,json,math,os,re,secrets,subprocess,sys,threading,time,uuid
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+from .concept_project import compile_project,VERSION,NETWORK_VERSION
+from .design_intelligence import DEFAULT,preferences
+from .suite import canonical_hash
+
+API="studio-api-v1"
+MAX_BODY=512*1024
+MAX_DOWNLOAD=32*1024*1024
+TERMINAL={"SUCCEEDED","FAILED","CANCELLED","INTERRUPTED"}
+JOB_ID=re.compile(r"[a-f0-9]{32}")
+FILE_NAME=re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}")
+EXAMPLES=Path(__file__).resolve().parent.parent/"examples"
+TEMPLATE_IDS={"concept10":"concept_project_10.json","network24":"concept_project_24_network.json",
+              "network32":"concept_project_32_network.json"}
+UI=Path(__file__).resolve().parent/"studio_index.html"
+
+class APIError(Exception):
+    def __init__(self,status,code,message):
+        super().__init__(message);self.status=status;self.code=code
+
+def _fail(status,code,message):
+    raise APIError(status,code,message)
+
+def strict_json(data):
+    def pairs(values):
+        out={}
+        for k,v in values:
+            if k in out:raise ValueError("duplicate JSON key")
+            out[k]=v
+        return out
+    def nonfinite(v):raise ValueError("nonfinite JSON number")
+    return json.loads(data,object_pairs_hook=pairs,parse_constant=nonfinite)
+
+def atomic_json(path,value):
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value,allow_nan=False,indent=2)+"\n",encoding="utf-8")
+    os.replace(tmp,path)
+
+def validate_request(raw,model_ready):
+    if not isinstance(raw,dict) or set(raw)!={"project","seconds","seed","strategy","use_ai","preferences"}:
+        _fail(400,"INVALID_REQUEST","Expected project, seconds, seed, strategy, use_ai and preferences.")
+    p=raw["project"];seconds=raw["seconds"];seed=raw["seed"];strategy=raw["strategy"];ai=raw["use_ai"]
+    if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 1<=seconds<=120:
+        _fail(422,"INVALID_BUDGET","Search budget must be 1–120 seconds.")
+    if type(seed) is not int or not 0<=seed<=2**32-4:
+        _fail(422,"INVALID_SEED","Invalid integer seed.")
+    if strategy not in ("legacy","repair","nsga2") or type(ai) is not bool:
+        _fail(422,"INVALID_STRATEGY","Unknown strategy or AI switch.")
+    if not isinstance(p,dict) or p.get("version") not in (VERSION,NETWORK_VERSION):
+        _fail(422,"INVALID_PROJECT","Unsupported project schema.")
+    if strategy=="repair" and p["version"]!=NETWORK_VERSION:
+        _fail(422,"INVALID_STRATEGY","Repair requires a network project.")
+    if ai and (not model_ready or p["version"]!=NETWORK_VERSION or strategy=="nsga2"):
+        _fail(422,"AI_UNAVAILABLE","AI requires configured network checkpoints and a compatible strategy.")
+    try:
+        c=compile_project(p)
+        if raw["preferences"] is not None:preferences(raw["preferences"])
+    except (ValueError,TypeError,KeyError,OverflowError,AttributeError) as exc:
+        _fail(422,"INVALID_PROJECT",str(exc)[:350])
+    return {"project_sha256":canonical_hash(p),"room_count":len(c.scenario.rooms),
+            "grid_cells":c.scenario.width*c.scenario.height,"usable_area_m2":c.mapping["available_continuous_area_m2"],
+            "circulation_network":c.circulation_network,"verified_real_vessel":False}
+
+class Studio:
+    """One worker at a time; immutable requests; atomic job records and published bundles."""
+    def __init__(self,root,models=None):
+        self.root=Path(root).resolve();self.root.mkdir(parents=True,exist_ok=True)
+        self.lockpath=self.root/".studio.lock"
+        try:
+            fd=os.open(self.lockpath,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        except FileExistsError:raise RuntimeError("workspace locked; use another workspace or recover stale lock after checking the old process")
+        with os.fdopen(fd,"w") as f:f.write(str(os.getpid()))
+        self.guard=threading.RLock();self.active=None;self.cancel_event=None;self.thread=None;self.closed=False
+        self.models=Path(models).resolve() if models is not None else None
+        try:
+            if self.models is not None:
+                from .final_validation import verify_hashes,NETWORK_DIGESTS
+                from .network_rankers import NetworkModels
+                verify_hashes(self.models,NETWORK_DIGESTS)
+                NetworkModels(self.models,trusted=True)
+            for d in self.root.iterdir():
+                if not d.is_dir() or d.is_symlink() or not JOB_ID.fullmatch(d.name):continue
+                p=d/"status.json"
+                if not p.is_file():continue
+                state=strict_json(p.read_bytes())
+                if state["state"] not in TERMINAL:
+                    state.update(state="INTERRUPTED",finished_at=time.time(),error="Previous studio process stopped before publication.")
+                    atomic_json(p,state)
+        except BaseException:
+            self.lockpath.unlink(missing_ok=True);raise
+
+    def _job(self,jid):
+        if not JOB_ID.fullmatch(jid):_fail(404,"NOT_FOUND","Job not found.")
+        d=self.root/jid
+        if d.is_symlink() or not (d/"status.json").is_file():_fail(404,"NOT_FOUND","Job not found.")
+        return d
+
+    def status(self,jid):
+        with self.guard:return strict_json((self._job(jid)/"status.json").read_bytes())
+
+    def list_jobs(self):
+        with self.guard:
+            rows=[self.status(d.name) for d in self.root.iterdir() if d.is_dir() and not d.is_symlink()
+                  and JOB_ID.fullmatch(d.name) and (d/"status.json").is_file()]
+            return sorted(rows,key=lambda r:r["created_at"],reverse=True)[:100]
+
+    def submit(self,raw):
+        with self.guard:
+            if self.closed:_fail(503,"CLOSED","Studio is shutting down.")
+            if self.active is not None:_fail(409,"BUSY","One calculation is already active.")
+            summary=validate_request(raw,self.models is not None)
+            jid=uuid.uuid4().hex;d=self.root/jid;d.mkdir(mode=0o700)
+            state={"id":jid,"state":"QUEUED","created_at":time.time(),"started_at":None,"finished_at":None,
+                   "request_sha256":canonical_hash(raw),"project":summary,"strategy":raw["strategy"],"use_ai":raw["use_ai"],
+                   "search_budget_s":raw["seconds"],"result":None,"error":None}
+            atomic_json(d/"request.json",raw);atomic_json(d/"project.json",raw["project"])
+            if raw["preferences"] is not None:atomic_json(d/"preferences.json",raw["preferences"])
+            atomic_json(d/"status.json",state)
+            event=threading.Event();self.active=jid;self.cancel_event=event
+            self.thread=threading.Thread(target=self._execute,args=(d,state,raw,event),name="studio-worker",daemon=False)
+            self.thread.start();return copy.deepcopy(state)
+
+    def cancel(self,jid):
+        with self.guard:
+            state=self.status(jid)
+            if state["state"] in TERMINAL:return state
+            if self.active!=jid:_fail(409,"NOT_ACTIVE","Job is not active.")
+            self.cancel_event.set()
+            state["state"]="CANCELLING";atomic_json(self._job(jid)/"status.json",state)
+            return state
+
+    @staticmethod
+    def _stop(proc):
+        proc.terminate()
+        try:proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:proc.kill();proc.wait()
+
+    def _execute(self,d,state,raw,event):
+        proc=None;outcome="FAILED";error="Calculation failed; see local worker.log.";result=None
+        try:
+            with self.guard:
+                if event.is_set():outcome="CANCELLED";error=None;return
+                state.update(state="RUNNING",started_at=time.time());atomic_json(d/"status.json",state)
+            args=[sys.executable,"-m","ship_layout.concept_project",str(d/"project.json"),"--output",str(d/"bundle"),
+                  "--seconds",str(raw["seconds"]),"--seed",str(raw["seed"]),"--strategy",raw["strategy"]]
+            if raw["preferences"] is not None:args+=["--preferences",str(d/"preferences.json")]
+            if raw["use_ai"]:args+=["--models",str(self.models),"--trusted-models"]
+            env={**os.environ,"OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1"}
+            with (d/"worker.log").open("wb") as log:
+                proc=subprocess.Popen(args,stdout=log,stderr=subprocess.STDOUT,env=env)
+                # Search budget excludes compile/load/export. Independent total wall watchdog.
+                deadline=time.monotonic()+raw["seconds"]+180
+                while proc.poll() is None:
+                    if event.wait(.1):
+                        self._stop(proc);outcome="CANCELLED";error=None;return
+                    if time.monotonic()>=deadline:
+                        self._stop(proc);error="Worker exceeded total wall-time watchdog.";return
+                if proc.returncode!=0:return
+            bundle=d/"bundle";manifest=strict_json((bundle/"manifest.json").read_bytes())
+            for name,digest in manifest["file_sha256"].items():
+                self._verified_file(bundle,name,digest)
+            report=strict_json((bundle/"report.json").read_bytes())
+            if report["project_sha256"]!=state["project"]["project_sha256"] or report["optimization_strategy"]!=raw["strategy"] or report["learned_policy_admitted"]!=raw["use_ai"]:
+                raise RuntimeError("result provenance mismatch")
+            if not all(r["audit"]["engineering_pass"] and r["exports"]["dxf_roundtrip_pass"] for r in report["designs"]):
+                raise RuntimeError("result audit failed")
+            result={"status":report["status"],"design_count":len(report["designs"]),
+                    "hypervolume":report["metrics"]["normalized_hypervolume"],"first_feasible_s":report["first_feasible_s"],
+                    "search_elapsed_s":report["search_elapsed_s"],"successful_ai_calls":sum(p["successful_ai_calls"] for p in report["phases"]),
+                    "files":sorted(manifest["file_sha256"])}
+            outcome="SUCCEEDED";error=None
+        except Exception as exc:
+            with (d/"worker.log").open("a",encoding="utf-8") as f:f.write("\nStudio validation: "+repr(exc)+"\n")
+        finally:
+            if proc is not None and proc.poll() is None:self._stop(proc)
+            with self.guard:
+                if event.is_set():outcome="CANCELLED";error=None;result=None
+                state.update(state=outcome,finished_at=time.time(),result=result if outcome=="SUCCEEDED" else None,error=error)
+                try:atomic_json(d/"status.json",state)
+                finally:self.active=None;self.cancel_event=None
+
+    @staticmethod
+    def _verified_file(bundle,name,digest):
+        if not isinstance(name,str) or not FILE_NAME.fullmatch(name):raise ValueError("invalid manifest filename")
+        p=bundle/name
+        if p.is_symlink() or not p.is_file() or p.stat().st_size>MAX_DOWNLOAD:raise ValueError("invalid artifact")
+        data=p.read_bytes()
+        if hashlib.sha256(data).hexdigest()!=digest:raise ValueError("artifact digest mismatch")
+        return data
+
+    def artifact(self,jid,name):
+        with self.guard:
+            d=self._job(jid);state=self.status(jid)
+            if state["state"]!="SUCCEEDED" or name not in state["result"]["files"]:
+                _fail(404,"NOT_FOUND","Published artifact not found.")
+            try:
+                manifest=strict_json((d/"bundle"/"manifest.json").read_bytes())
+                return self._verified_file(d/"bundle",name,manifest["file_sha256"][name])
+            except (OSError,ValueError,KeyError):_fail(409,"ARTIFACT_INVALID","Artifact failed integrity verification.")
+
+    def close(self):
+        with self.guard:
+            if self.closed:return
+            self.closed=True
+            if self.cancel_event is not None:self.cancel_event.set()
+            t=self.thread
+        if t is not None:t.join()
+        self.lockpath.unlink(missing_ok=True)
+
+class StudioHTTP(ThreadingHTTPServer):
+    daemon_threads=True
+    def __init__(self,studio,port=8765):
+        self.studio=studio;self.token=secrets.token_urlsafe(32)
+        super().__init__(("127.0.0.1",port),Handler)
+        self.authority=f"127.0.0.1:{self.server_port}"
+
+class Handler(BaseHTTPRequestHandler):
+    server_version="ShipStudio/1"
+    def log_message(self,fmt,*args):pass
+
+    def send_bytes(self,status,data,mime,filename=None):
+        self.send_response(status);self.send_header("Content-Type",mime)
+        self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+        self.send_header("Referrer-Policy","no-referrer")
+        if filename:self.send_header("Content-Disposition",f'attachment; filename="{filename}"')
+        self.end_headers();self.wfile.write(data)
+
+    def json(self,status,value):self.send_bytes(status,json.dumps(value,allow_nan=False).encode(),"application/json; charset=utf-8")
+
+    def check(self,mutation=False):
+        if self.headers.get("Host")!=self.server.authority:_fail(403,"HOST_REJECTED","Use the printed loopback URL.")
+        origin=self.headers.get("Origin")
+        if origin is not None and origin!="http://"+self.server.authority:_fail(403,"ORIGIN_REJECTED","Cross-origin access disabled.")
+        if mutation and not secrets.compare_digest(self.headers.get("X-Studio-Token",""),self.server.token):
+            _fail(403,"TOKEN_REQUIRED","Local session token required.")
+
+    def body(self):
+        if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/json":
+            _fail(415,"JSON_REQUIRED","Send JSON with Content-Length.")
+        try:n=int(self.headers.get("Content-Length","0"))
+        except ValueError:_fail(400,"INVALID_LENGTH","Invalid Content-Length.")
+        if not 0<n<=MAX_BODY:_fail(413,"BODY_LIMIT","Request too large or empty.")
+        try:return strict_json(self.rfile.read(n))
+        except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
+
+    def dispatch(self,post):
+        try:
+            self.check(post);path=urlsplit(self.path).path;parts=path.strip("/").split("/");s=self.server.studio
+            if not post and path=="/":return self.send_bytes(200,UI.read_bytes(),"text/html; charset=utf-8")
+            if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
+                                                                         "scope":"Local single-user, declared civilian concept projects only"})
+            if not post and path=="/api/v1/templates":return self.json(200,{"templates":list(TEMPLATE_IDS)})
+            if not post and len(parts)==4 and parts[:3]==["api","v1","templates"] and parts[3] in TEMPLATE_IDS:
+                return self.json(200,strict_json((EXAMPLES/TEMPLATE_IDS[parts[3]]).read_bytes()))
+            if post and path=="/api/v1/validate":return self.json(200,validate_request(self.body(),s.models is not None))
+            if path=="/api/v1/jobs":
+                return self.json(202,s.submit(self.body())) if post else self.json(200,{"jobs":s.list_jobs()})
+            if len(parts)>=4 and parts[:3]==["api","v1","jobs"]:
+                jid=parts[3]
+                if not post and len(parts)==4:return self.json(200,s.status(jid))
+                if post and len(parts)==5 and parts[4]=="cancel":return self.json(200,s.cancel(jid))
+                if not post and len(parts)==6 and parts[4]=="files":
+                    name=parts[5];data=s.artifact(jid,name)
+                    # Never serve worker-generated HTML/SVG inline; download only.
+                    return self.send_bytes(200,data,"application/octet-stream",name)
+            _fail(404,"NOT_FOUND","Unknown endpoint.")
+        except APIError as e:self.json(e.status,{"error":{"code":e.code,"message":e.args[0]}})
+        except (BrokenPipeError,ConnectionResetError):pass
+        except Exception:self.json(500,{"error":{"code":"INTERNAL_ERROR","message":"Local service error."}})
+
+    def do_GET(self):self.dispatch(False)
+    def do_POST(self):self.dispatch(True)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--workspace",type=Path,default=Path("results/studio"))
+    p.add_argument("--port",type=int,default=8765);p.add_argument("--network-models",type=Path)
+    a=p.parse_args();studio=Studio(a.workspace,a.network_models)
+    try:
+        with StudioHTTP(studio,a.port) as server:
+            print("Studio: http://"+server.authority,flush=True)
+            try:server.serve_forever()
+            except KeyboardInterrupt:pass
+    finally:studio.close()
+if __name__=="__main__":main()

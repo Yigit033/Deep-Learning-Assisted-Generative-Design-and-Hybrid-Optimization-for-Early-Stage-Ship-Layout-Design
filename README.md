@@ -123,3 +123,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Engineering design intelligence](DESIGN_INTELLIGENCE.md): physical assessment, user preferences, diverse shortlist and offline CAD comparison report (v0.35, CI pending).
 
 - [Frozen scientific evaluation](FINAL_SCIENTIFIC_VALIDATION.md): P1 heldout inference and dense network matched evaluation, real validation explicitly blocked (v0.36).
+
+- [Studio application architecture](STUDIO_ARCHITECTURE.md): local API and functional browser integration preview, v0.37; run `python -m ship_layout.studio_service`. Full GUI not yet implemented.

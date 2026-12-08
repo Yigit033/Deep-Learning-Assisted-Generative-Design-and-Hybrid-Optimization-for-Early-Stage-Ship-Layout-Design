@@ -9,3 +9,6 @@ GitHub workflow Frozen scientific evaluation uses pinned run artifacts 478295237
 
 ## Source evidence follow-up
 A separate pinned Gunnerus DXF reconciliation searches spatially nearby source linework for boundary support omitted from the original candidate references. It reports the original and expanded unsupported fractions, not automatic wall or room interpretation. Zero real deck admission is maintained even if candidate coverage improves. Separate regression and actual source CI pending.
+
+## Verified P1.1 and CAD source follow-up
+CI 47986617961 heldout job 147208519400 success: test665 actions/98 groups/8 families, OOD696/108/8; 1361 total, no fitting. Family macro ranking test/OOD: pairwise .729706/.779939, graph .701291/.723226, no_edges .721084/.711585, MLP .696442/.714794, heuristic .693891/.751432. Graph observed FOUND selection 1/.978261 vs pairwise .894737/.826087; graph AP .997228/.988104. Conditional ranking and selection separate; no online superiority implied. Dense job still in progress at inspection. Source reconciliation CI 47986761609 success: 14,451 lines, two candidates unsupported fractions .479448/.488709 -> 0/0 after nearby source search, each +21 references; both geometry candidates remain unreviewed and not admitted. No external benchmark.
