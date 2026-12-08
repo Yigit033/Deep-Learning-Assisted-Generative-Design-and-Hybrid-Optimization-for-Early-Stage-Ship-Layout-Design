@@ -101,6 +101,7 @@ class Studio:
         with os.fdopen(fd,"w") as f:f.write(str(os.getpid()))
         self.guard=threading.RLock();self.active=None;self.cancel_event=None;self.thread=None;self.closed=False
         self.models=Path(models).resolve() if models is not None else None
+        self.cad_gate=threading.BoundedSemaphore(1)
         try:
             if self.models is not None:
                 from .final_validation import verify_hashes,NETWORK_DIGESTS
@@ -129,8 +130,14 @@ class Studio:
 
     def list_jobs(self):
         with self.guard:
-            rows=[self.status(d.name) for d in self.root.iterdir() if d.is_dir() and not d.is_symlink()
-                  and JOB_ID.fullmatch(d.name) and (d/"status.json").is_file()]
+            rows=[]
+            for d in self.root.iterdir():
+                if not JOB_ID.fullmatch(d.name) or not d.is_dir() or d.is_symlink() or not (d/"status.json").is_file():continue
+                try:
+                    r=self.status(d.name)
+                    if r.get("id")!=d.name or not isinstance(r.get("created_at"),(int,float)) or r.get("state") not in TERMINAL|{"QUEUED","RUNNING","CANCELLING"}:continue
+                    rows.append(r)
+                except (OSError,ValueError,TypeError,AttributeError):continue
             return sorted(rows,key=lambda r:r["created_at"],reverse=True)[:100]
 
     def submit(self,raw):
@@ -138,6 +145,10 @@ class Studio:
             if self.closed:_fail(503,"CLOSED","Studio is shutting down.")
             if self.active is not None:_fail(409,"BUSY","One calculation is already active.")
             summary=validate_request(raw,self.models is not None)
+            if raw["use_ai"]:
+                from .final_validation import verify_hashes,NETWORK_DIGESTS
+                try:verify_hashes(self.models,NETWORK_DIGESTS)
+                except (OSError,ValueError):_fail(409,"MODEL_INTEGRITY","Frozen model files changed or are missing. Restore the verified model bundle and restart.")
             jid=uuid.uuid4().hex;d=self.root/jid;d.mkdir(mode=0o700)
             state={"id":jid,"state":"QUEUED","created_at":time.time(),"started_at":None,"finished_at":None,
                    "request_sha256":canonical_hash(raw),"project":summary,"strategy":raw["strategy"],"use_ai":raw["use_ai"],
@@ -245,6 +256,7 @@ class StudioHTTP(ThreadingHTTPServer):
 
 class Handler(BaseHTTPRequestHandler):
     server_version="ShipStudio/1"
+    timeout=30
     def log_message(self,fmt,*args):pass
 
     def send_bytes(self,status,data,mime,filename=None):
@@ -275,6 +287,12 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
     def inspect_cad(self):
+        gate=self.server.studio.cad_gate
+        if not gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD inspection is active.")
+        try:return self._inspect_cad()
+        finally:gate.release()
+
+    def _inspect_cad(self):
         from tempfile import TemporaryDirectory
         from .cad_import import MAX_BYTES
         if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/octet-stream":_fail(415,"CAD_REQUIRED","Send raw DXF bytes.")
@@ -311,6 +329,9 @@ class Handler(BaseHTTPRequestHandler):
             if post and path=="/api/v1/geometry/corridor-union":return self.json(200,corridor_union(self.body()))
             if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
                                                                          "scope":"Local single-user, declared civilian concept projects only"})
+            if not post and path=="/api/v1/health":
+                from . import __version__
+                return self.json(200,{"version":__version__,"api":API,"frontend_built":(STUDIO_DIST/"index.html").is_file(),"network_ai_available":s.models is not None,"busy":s.active is not None})
             if not post and path=="/api/v1/templates":return self.json(200,{"templates":list(TEMPLATE_IDS)})
             if not post and len(parts)==4 and parts[:3]==["api","v1","templates"] and parts[3] in TEMPLATE_IDS:
                 return self.json(200,strict_json((EXAMPLES/TEMPLATE_IDS[parts[3]]).read_bytes()))
@@ -327,7 +348,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_bytes(200,data,"application/octet-stream",name)
             _fail(404,"NOT_FOUND","Unknown endpoint.")
         except APIError as e:self.json(e.status,{"error":{"code":e.code,"message":e.args[0]}})
-        except (BrokenPipeError,ConnectionResetError):pass
+        except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
         except Exception:self.json(500,{"error":{"code":"INTERNAL_ERROR","message":"Local service error."}})
 
     def do_GET(self):self.dispatch(False)

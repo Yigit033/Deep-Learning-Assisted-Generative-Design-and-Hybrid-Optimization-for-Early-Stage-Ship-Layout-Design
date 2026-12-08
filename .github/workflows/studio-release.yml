@@ -1,0 +1,78 @@
+name: Studio release candidate Windows and real CAD QA
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'Start-Studio.cmd'
+      - 'ship_layout/studio_models.py'
+      - 'tests/test_studio_release.py'
+      - '.github/workflows/studio-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m pip install -r requirements-optimization.txt -r requirements-real-data.txt
+      - run: python -m unittest discover -s tests -p 'test_studio*.py' -v
+      - run: npm.cmd install --no-audit --no-fund
+        working-directory: frontend
+      - run: npm.cmd run build
+        working-directory: frontend
+      - run: python scripts/package_studio.py --output results/Ship-Design-Studio-v0.43-Windows.zip
+      - name: Smoke packaged Windows launcher
+        shell: pwsh
+        run: |
+          Expand-Archive -Path results/Ship-Design-Studio-v0.43-Windows.zip -DestinationPath "$env:RUNNER_TEMP/studio-package"
+          $root = "$env:RUNNER_TEMP/studio-package"
+          $py = (Get-Command python).Source
+          $argsForProcess = @('-NoProfile','-File',"`"$root/scripts/Start-Studio.ps1`"",'-Python',"`"$py`"",'-Port','8766','-NoBrowser')
+          $proc = Start-Process powershell.exe -ArgumentList $argsForProcess -PassThru
+          try {
+            $ready = $false
+            for ($i=0;$i -lt 40;$i++) {
+              if ($proc.HasExited) { throw "Launcher exited" }
+              try {
+                $h=Invoke-RestMethod http://127.0.0.1:8766/api/v1/health -TimeoutSec 2
+                if ($h.frontend_built -and $h.version -eq '0.43.0') { $ready=$true;break }
+              } catch {}
+              Start-Sleep -Seconds 1
+            }
+            if (-not $ready) { throw "Packaged service not ready" }
+            $page=Invoke-WebRequest http://127.0.0.1:8766/studio/
+            if ($page.StatusCode -ne 200 -or $page.Content -notmatch '/studio/assets/') { throw "Packaged frontend missing" }
+            Write-Host "WINDOWS_PACKAGE_SMOKE_PASS"
+          } finally {
+            if (-not $proc.HasExited) { taskkill /PID $proc.Id /T /F }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ship-Design-Studio-Windows-release-candidate
+          path: results/Ship-Design-Studio-v0.43-Windows.zip
+  real-cad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-real-data.txt
+      - run: python -m scripts.real_cad_product_probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-cad-product-aggregate
+          path: results/product-real-cad/aggregate.json

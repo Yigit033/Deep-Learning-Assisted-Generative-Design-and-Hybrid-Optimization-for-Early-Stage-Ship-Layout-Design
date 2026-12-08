@@ -29,5 +29,5 @@ jobs:
           python - <<'PY'
           import unittest
           r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
-          if not r.wasSuccessful() or r.skipped or r.testsRun<153:raise SystemExit("full dependency gate failed")
+          if not r.wasSuccessful() or r.skipped or r.testsRun<159:raise SystemExit("full dependency gate failed")
           PY

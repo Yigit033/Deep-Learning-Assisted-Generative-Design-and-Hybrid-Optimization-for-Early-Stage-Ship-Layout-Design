@@ -10,6 +10,7 @@ import {ProgramEditor} from "./ProgramEditor";
 import {CadImport} from "./CadImport";
 import {GenerationSettings} from "./GenerationSettings";
 import {ResultWorkspace} from "./ResultWorkspace";
+import {StudioBoundary} from "./StudioBoundary";
 import {DEFAULT,validPreferences} from "./preferences";
 import type {Preferences} from "./preferences";
 
@@ -35,6 +36,7 @@ function App(){
   const [jobs,setJobs]=useState<Job[]>([]),[jobId,setJobId]=useState<string|null>(null);
   const [prefs,setPrefs]=useState<Preferences>(()=>structuredClone(DEFAULT));
   const [pollError,setPollError]=useState(false);
+  const actionGate=useRef(false);
   const [coordinates,setCoordinates]=useState(""),[rectangle,setRectangle]=useState(["0","0","2","2"]),[newZone,setNewZone]=useState("zone-new");
   const svg=useRef<SVGSVGElement>(null),pan=useRef<{x:number;y:number;v:View}|null>(null);
   const job=jobs.find(j=>j.id===jobId),active=jobs.some(j=>!terminal.has(j.state));
@@ -45,9 +47,24 @@ function App(){
   function undo(){if(!project||!history.length)return;setFuture(f=>[project,...f]);setProject(history[history.length-1]);setHistory(h=>h.slice(0,-1));select(initialRef);invalidate()}
   function redo(){if(!project||!future.length)return;setHistory(h=>[...h,project]);setProject(future[0]);setFuture(f=>f.slice(1));select(initialRef);invalidate()}
   useEffect(()=>{let live=true;api.session().then(async s=>{if(!live)return;setAiAvailable(s.network_ai_available);setConnected(true);const p=await api.template("network24");if(live){load(p);notify("Draft loaded. Validate before generating.")}}).catch(e=>live&&notify(e.message,true));return()=>{live=false}},[]);
-  useEffect(()=>{if(!connected)return;let live=true,loading=false;async function poll(){if(loading)return;loading=true;try{const r=await api.jobs();if(live){setJobs(r.jobs);setPollError(false);setJobId(id=>id&&r.jobs.some(j=>j.id===id)?id:r.jobs[0]?.id??null)}}catch{if(live)setPollError(true)}finally{loading=false}}void poll();const id=setInterval(poll,1000);return()=>{live=false;clearInterval(id)}},[connected]);
+  useEffect(()=>{
+    if(!connected)return;
+    let live=true,timer:ReturnType<typeof setTimeout>|undefined,failed=false;
+    async function poll(){
+      let interval=5000;
+      try{
+        if(failed){const s=await api.session();if(!live)return;setAiAvailable(s.network_ai_available);if(!s.network_ai_available)setAi(false)}
+        const r=await api.jobs();if(!live)return;
+        setJobs(r.jobs);setPollError(false);failed=false;
+        setJobId(id=>id&&r.jobs.some(j=>j.id===id)?id:r.jobs[0]?.id??null);
+        if(r.jobs.some(j=>!terminal.has(j.state)))interval=1000;
+      }catch{failed=true;interval=3000;if(live)setPollError(true)}
+      finally{if(live)timer=setTimeout(poll,interval)}
+    }
+    void poll();return()=>{live=false;if(timer)clearTimeout(timer)}
+  },[connected,jobId]);
   useLayoutEffect(()=>{if(!project)return;const g=polygonAt(project,selection);if(g){setCoordinates(g.shell.slice(0,-1).map(p=>p.join(", ")).join("\n"));const [x,y,X,Y]=bounds(g.shell);setRectangle([x,y,X-x,Y-y].map(String))}else if(selection.kind==="endpoint"){setCoordinates(project.design.access_points_m[selection.index!]?.join(", ")||"")}},[project,selection]);
-  async function action(fn:()=>Promise<void>){if(pending)return;setPending(true);try{await fn()}catch(e){notify(e instanceof Error?e.message:String(e),true)}finally{setPending(false)}}
+  async function action(fn:()=>Promise<void>){if(actionGate.current)return;actionGate.current=true;setPending(true);try{await fn()}catch(e){notify(e instanceof Error?e.message:String(e),true)}finally{actionGate.current=false;setPending(false)}}
   const req=()=>{if(!project)throw Error("No project");return api.request(project,seconds,seed,strategy,ai,prefs)};
   function parsePoint(line:string):Point{const s=line.split(",").map(v=>v.trim());if(s.length!==2||s.some(v=>!v||!Number.isFinite(Number(v))))throw Error("Enter x, y in metres.");return [Number(s[0]),Number(s[1])]}
   async function updatePolygon(g:Polygon,r=selection){if(!project)return;const p=structuredClone(project);setPolygon(p,r,g);if(r.kind==="segment")p.design.circulation=await api.union(p.corridor_segments!);commit(p,r);notify("Geometry updated; engineering validation required.")}
@@ -87,8 +104,9 @@ function App(){
   const editableRect=selection.kind==="segment"||selection.kind==="corridor"&&project?.version==="concept-project-v1";
   const scale=view[2]/650,origin=project?bounds(project.design.boundary.shell):[0,0,0,0],d=project?.design.delta_m||.5;
   return <div className="shell">
-    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / Geometry</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></div></header>
-    <div className="workspace">
+    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / Geometry</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected&&!pollError?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected&&!pollError?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pollError||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></div></header>
+    <nav className="studio-nav" aria-label="Engineering workflow"><a href="#geometry-workspace">01 Geometry</a><a href="#cad-import">02 CAD import</a><a href="#room-program">03 Room program</a><a href="#generation">04 Generate</a>{job?.state==="SUCCEEDED"&&<a href="#computed-results">05 Results</a>}</nav>
+    <div id="geometry-workspace" className="workspace">
       <aside className="sidebar"><div className="eyebrow">PROJECT</div><h2>{project?.design.id||"No project"}</h2><div className="flex gap-2"><select aria-label="Template" value={template} onChange={e=>setTemplate(e.target.value)}><option value="concept10">10-room deck</option><option value="network24">24-room network</option><option value="network32">32-room network</option></select><button disabled={pending||!connected} onClick={()=>action(async()=>{load(await api.template(template));notify("Template loaded.")})}>Load</button></div>
       <label className="import">Import project JSON<input type="file" accept=".json,application/json" disabled={pending} onChange={e=>{const f=e.target.files?.[0];if(f)void action(async()=>{if(f.size>512*1024)throw Error("File exceeds 512 KiB.");load(checkProject(JSON.parse(await f.text())));notify("Project imported; validate before use.")});e.target.value=""}}/></label>
       <div className="divider"/><div className="eyebrow">GEOMETRY LAYERS</div>
@@ -120,4 +138,4 @@ function App(){
     <footer>Single-deck concept design · metres · fixed circulation · experimental AI · local workspace</footer>
   </div>
 }
-createRoot(document.getElementById("root")!).render(<App/>);
+createRoot(document.getElementById("root")!).render(<StudioBoundary><App/></StudioBoundary>);

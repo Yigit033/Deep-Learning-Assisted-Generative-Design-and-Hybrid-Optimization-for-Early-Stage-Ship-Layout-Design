@@ -17,7 +17,7 @@ test("DXF source upload, explicit unit/role mapping and real engine validation",
  add(p["design"]["circulation"],"CIRCULATION")
  for g in p["design"]["exclusions"]:add(g,"FIXED")
  for x,y in p["design"]["access_points_m"]:m.add_point((x*1000,y*1000),dxfattribs={"layer":"ENDPOINT"})
- d.saveas(sys.argv[1])`,file],{cwd:".."});
+ d.saveas(sys.argv[1])`.replace(/^ /gm,""),file],{cwd:".."});
  const region=page.getByRole("region",{name:"CAD import workspace"}),response=page.waitForResponse(r=>r.url().endsWith("/api/v1/cad/inspect")&&r.status()===200);
  await region.getByLabel("DXF drawing",{exact:true}).setInputFiles({name:"fixture.dxf",mimeType:"application/octet-stream",buffer:readFileSync(file)});
  const scan=await (await response).json();

@@ -135,3 +135,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Engineering intelligence explorer](STUDIO_INTELLIGENCE.md): v0.41, Pareto plot, same-scale comparison, preference re-ranking and evidence tables.
 
 - [CAD integration](STUDIO_CAD.md): v0.42 DXF import and optional local ODA DWG conversion with concept-entity roundtrip gate.
+
+- [Product QA and Windows launcher](STUDIO_PRODUCT_QA.md): v0.43 release candidate; portable packaging and verified optional model installer, test gates pending.
