@@ -134,3 +134,5 @@ P1.1 heldout 1361 rows verified, pairwise highest conditional ranking on test/OO
 React/TS/Tailwind + SVG editor implemented with exact metric polygon representation, coordinate/rect editing, Shapely corridor union endpoint, snap, pan/zoom/fit, undo/redo, project JSON and existing job APIs. Browser build and live CAD integration CI pending. P2.1 full integration and P1 dense runs pending at inspection. No CAD import, 3D or DWG yet. See STUDIO_GEOMETRY.md.
 
 Verified upstream closure: P2.1 153/153 zero skips incl actual HTTP CAD job, cancellation and file integrity. P1 dense 149/149, 80/80 feasible runs, 139 audited layouts. Mean HV .714255 classical repair vs .711271 AI repair (2/2/4 root wins/ties/losses; descriptive interval includes zero). P1.1/P1.2 verified, P1.3 real vessel validation open. P2.2 same-origin watch-build only, pending frontend/browser gate. No public deployment.
+
+P2.2 initial build verified (47988926579): five Studio API/geometry tests and TS/Vite build passed. Browser install blocked by Ubuntu 26.04 runner support; frontend workflow pinned to ubuntu-24.04, rerun pending.
