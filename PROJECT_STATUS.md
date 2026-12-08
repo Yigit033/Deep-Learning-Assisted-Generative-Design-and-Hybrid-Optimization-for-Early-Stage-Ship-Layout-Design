@@ -124,3 +124,5 @@ P0.8 verified CI 47834664371: 140/140 zero skips, 40 runs, 100 audited CAD repre
 
 ## P1 frozen scientific validation
 P0.9 complete in declared pilot scope: 146/146 tests, 50 assessed layouts, 8 shortlisted, 671 AI calls. New immutable V3.1 test/OOD inference and eight dense-root 80-run matched protocol implemented; 149-test full gate and results pending. No retraining or promotion. Real geometry remains blocked (0 reviewed decks); P1 not fully closed. See FINAL_SCIENTIFIC_VALIDATION.md.
+
+Real source reconciliation diagnostic added, source CI pending. Frozen synthetic validation CI 47986617961 at commit d075bcb: 149-test gate (prior to separate real diagnostic test), heldout inference and 80 dense runs. No real benchmark approval. Current total defined tests 150.
