@@ -1,0 +1,93 @@
+name: Frozen scientific evaluation
+on:
+  push:
+    paths:
+      - 'ship_layout/final_validation.py'
+      - 'tests/test_final_validation.py'
+      - '.github/workflows/frozen-scientific-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+jobs:
+  heldout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v31-development
+          run-id: 47829523769
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v31
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v31-heldout
+          run-id: 47829523769
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/processed/metric-v31
+      - uses: actions/download-artifact@v4
+        with:
+          name: metric-v31-learning-curve
+          run-id: 47829523769
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/metric-v31-learning-curve
+      - run: python -m ship_layout.final_validation offline --dataset data/processed/metric-v31 --models results/metric-v31-learning-curve --output results/final-heldout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-heldout-evaluation
+          path: results/final-heldout/
+  dense:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+      - run: python -m pip check
+      - name: Full tests without skips
+        run: |
+          python - <<'PY'
+          import unittest
+          r=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not r.wasSuccessful() or r.skipped or r.testsRun<149:raise SystemExit("full test gate failed")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: network-learning-development
+          run-id: 47833020265
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: results/network-learning
+      - run: python -m ship_layout.final_validation online --models results/network-learning --output results/final-dense
+      - name: Verify frozen coverage
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from ship_layout.suite import canonical_hash
+          p=Path("results/final-dense");r=json.loads((p/"online.json").read_text())
+          assert len(r["runs"])==80 and len({(v["case"],v["seed"],v["method"]) for v in r["runs"]})==80
+          assert all(v["runs"]==16 for v in r["summary"])
+          assert r["protocol_sha256"]==canonical_hash(json.loads((p/"protocol.json").read_text()))
+          assert len(list((p/"runs").glob("*.json")))==80
+          assert not r["fitting_performed"] and not r["real_vessel_validation"] and not r["default_promotion"]
+          print("FINAL_DENSE_VERIFIED",len(r["runs"]),sum(v["designs"] for v in r["runs"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-dense-optimization
+          path: results/final-dense/
