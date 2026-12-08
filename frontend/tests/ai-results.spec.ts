@@ -1,0 +1,24 @@
+import {test,expect} from "@playwright/test";
+test("actual network checkpoints drive a browser-submitted AI repair job",async({page})=>{
+ await page.goto("/studio/");
+ await expect(page.getByText("AI AVAILABLE",{exact:true})).toBeVisible({timeout:20000});
+ await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
+ await page.getByLabel("Strategy",{exact:true}).selectOption("repair");
+ await page.getByRole("checkbox",{name:"Experimental AI"}).check();
+ await page.getByLabel("Search seconds").fill("35");
+ const submitted=page.waitForResponse(r=>r.url().endsWith("/api/v1/jobs")&&r.request().method()==="POST"&&r.status()===202);
+ await page.getByRole("button",{name:"Generate alternatives"}).click();
+ const {id}=await (await submitted).json();
+ await expect.poll(async()=>{const r=await page.request.get("/api/v1/jobs/"+id);return (await r.json()).state},{timeout:90000}).toBe("SUCCEEDED");
+ const state=await (await page.request.get("/api/v1/jobs/"+id)).json();
+ expect(state.use_ai).toBe(true);expect(state.result.successful_ai_calls).toBeGreaterThan(0);expect(state.result.design_count).toBeGreaterThan(0);
+ const report=await (await page.request.get("/api/v1/jobs/"+id+"/files/report.json")).json();
+ expect(report.learned_policy_admitted).toBe(true);expect(report.optimization_strategy).toBe("repair");expect(report.model_digests["graph.pt"]).toBe("164eb042331ed8871016cce1aa9765a1f643dc5fcb825e0f97d4e3108947ba10");
+ expect(report.phases.reduce((s:number,p:{successful_ai_calls:number})=>s+p.successful_ai_calls,0)).toBe(state.result.successful_ai_calls);
+ const area=page.getByRole("region",{name:"Computed design workspace"});
+ await expect(area.getByRole("heading",{name:"Design results · network-concept-24"})).toBeVisible({timeout:15000});
+ await expect(area.locator("rect[data-room]")).toHaveCount(24);
+ await expect(area.getByRole("link",{name:"Selected DXF",exact:true})).toBeVisible();
+ await page.screenshot({path:"test-results/actual-ai-network-results.png",fullPage:true});
+ console.log("AI_STUDIO_VERIFIED "+JSON.stringify({job:id,rooms:report.room_count,aiCalls:state.result.successful_ai_calls,designs:state.result.design_count,hypervolume:state.result.hypervolume}));
+});
