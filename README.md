@@ -131,3 +131,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Compartment and relationship designer](STUDIO_PROGRAM.md): editable room requirements and symmetric matrix in the shared metric project (v0.39). Windows localhost instructions included.
 
 - [Generation workspace and computed 2D/3D viewer](STUDIO_RESULTS.md): v0.40, real job snapshot, selectable exported alternatives, Three.js illustrative extrusion (CI pending).
+
+- [Engineering intelligence explorer](STUDIO_INTELLIGENCE.md): v0.41, Pareto plot, same-scale comparison, preference re-ranking and evidence tables.

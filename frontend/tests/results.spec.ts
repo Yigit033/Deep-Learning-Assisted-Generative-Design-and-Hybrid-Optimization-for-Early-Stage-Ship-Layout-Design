@@ -40,6 +40,23 @@ test("preference settings and real metric 2D/3D results from the submitted job",
  await area.getByRole("button",{name:"2D Plan",exact:true}).click();await expect(plan).toBeVisible();
  const dxf=await area.getByRole("link",{name:"Selected DXF",exact:true}).getAttribute("href");
  expect(dxf).toContain(id);expect((await page.request.get(dxf!)).ok()).toBeTruthy();
+ // Independent analysis uses the published subset, not unexported observations.
+ const explorer=area.getByRole("region",{name:"Engineering intelligence explorer"});
+ await expect(explorer).toBeVisible();
+ const published=report.design_intelligence.alternatives.filter((v:{exports?:unknown})=>v.exports);
+ await explorer.getByRole("button",{name:"Comparison access only",exact:true}).click();
+ const sorted=[...published].sort((a:any,b:any)=>a.assessment.losses.relationship_access-b.assessment.losses.relationship_access||a.id.localeCompare(b.id));
+ await expect(explorer.getByTestId("comparison-preferred")).toHaveText(sorted[0].id);
+ for(const a of sorted)await expect(explorer.getByTestId("comparison-loss-"+a.id)).toHaveText(a.assessment.losses.relationship_access.toFixed(6));
+ await explorer.getByLabel("Comparison A",{exact:true}).selectOption(sorted[0].id);
+ await explorer.getByLabel("Comparison B",{exact:true}).selectOption(sorted[0].id);
+ await expect(explorer.getByTestId("comparison-diversity")).toContainText("Footprint difference 0.0%");
+ await expect(explorer.locator("svg.compare-plan").first().locator("rect[data-compare-room]")).toHaveCount(10);
+ await explorer.getByRole("button",{name:"Relationship costs",exact:true}).click();
+ await expect(explorer.getByRole("columnheader",{name:"Weighted m",exact:true})).toBeVisible();
+ await explorer.getByRole("button",{name:"Zone utilization",exact:true}).click();
+ await expect(explorer.getByRole("columnheader",{name:"Usable m²",exact:true})).toBeVisible();
+ await page.screenshot({path:"test-results/engineering-intelligence.png",fullPage:true});
  // Switch draft; result snapshot remains the original project.
  await page.getByLabel("Template",{exact:true}).selectOption("network24");await page.getByRole("button",{name:"Load",exact:true}).click();
  await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();

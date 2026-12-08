@@ -1,9 +1,10 @@
 import type {Project,Point} from "./types";
 import {checkProject} from "./geometry";
+import type {Criterion} from "./preferences";
 export type Placement={room_id:string;x:number;y:number;w:number;h:number;access:Point};
 export type Room={id:string;x:number;y:number;w:number;h:number;access:Point;zone:string|null};
 export type ExportFiles={dxf:string;svg:string;dxf_roundtrip_pass:boolean;units:string};
-export type Assessment={area:{usable_m2:number;room_m2:number;unallocated_m2:number;largest_free_component_m2:number;occupancy:number};access:{weighted_mean_relationship_path_m:number|null;max_room_endpoint_path_m:number;worst_path_ratio:number};rooms:{room_id:string;path_margin_m:number;area_margin_m2:number;wall_contact_margin_m:number}[]};
+export type Assessment={losses:Record<Criterion,number>;zones:{zone:string;usable_m2:number;occupied_m2:number;unallocated_m2:number;occupancy:number|null}[];area:{usable_m2:number;room_m2:number;unallocated_m2:number;largest_free_component_m2:number;occupancy:number};access:{weighted_mean_relationship_path_m:number|null;max_room_endpoint_path_m:number;worst_path_ratio:number;relationships:{a:string;b:string;weight:number;corridor_path_m:number;weighted_path_m:number;adjacent:boolean}[]};rooms:{room_id:string;path_margin_m:number;area_margin_m2:number;wall_contact_margin_m:number;min_side_margin_m:number;path_to_endpoint_m:number;path_limit_m:number}[]};
 export type Alternative={id:string;rooms:Room[];pareto:boolean;shortlisted:boolean;preferred:boolean;method:string;objectives:number[];loss:number|null;assessment?:Assessment;exports:ExportFiles;access:number|null;gap:number;occupancy:number};
 type Pareto={id:string;placements:Placement[];audit:{engineering_pass:boolean;rooms:{room_id:string;x_m:number;y_m:number;w_m:number;h_m:number}[]};origin_method:string;objectives:number[];weighted_mean_access_m:number|null;bounding_box_gap_m2:number;available_area_occupancy:number;exports:ExportFiles};
 type IntelRow={id:string;placements:Placement[];pareto_representative:boolean;origin_method:string;preference_loss:number;assessment:Assessment&{engineering_pass:boolean;objectives:number[]};exports?:ExportFiles};
