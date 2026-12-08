@@ -24,8 +24,14 @@ test("actual metric editor, undo, validation and CAD job",async({page})=>{
   await page.getByRole("button",{name:"Load",exact:true}).click();
   await expect(page.getByRole("heading",{name:"concept-project-10"})).toBeVisible();
   await page.getByLabel("Search seconds").fill("8");
+  const submitted=page.waitForResponse(r=>r.url().endsWith("/api/v1/jobs")&&r.request().method()==="POST"&&r.status()===202);
   await page.getByRole("button",{name:"Generate alternatives"}).click();
-  await expect(page.getByText("SUCCEEDED",{exact:true}).first()).toBeVisible({timeout:60000});
+  const {id}=await (await submitted).json();
+  await expect.poll(async()=>{
+    const r=await page.request.get("/api/v1/jobs/"+id);
+    return (await r.json()).state;
+  },{timeout:60000}).toBe("SUCCEEDED");
+  await expect(page.locator('a[href="/api/v1/jobs/'+id+'/files/project.json"]')).toBeVisible({timeout:10000});
   const file=page.getByRole("link",{name:/\.dxf$/}).first();
   await expect(file).toBeVisible();
   const response=await page.request.get((await file.getAttribute("href"))!);
