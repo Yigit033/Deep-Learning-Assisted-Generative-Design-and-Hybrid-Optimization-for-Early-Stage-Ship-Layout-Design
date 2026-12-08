@@ -36,6 +36,8 @@ test("program editing, symmetric relationships and actual CAD request snapshot",
   await pair.getByRole("button",{name:"Apply relationship"}).click();
   await page.getByRole("button",{name:"Compartment program",exact:true}).click();
   await page.getByRole("button",{name:"+ Add compartment",exact:true}).click();
+  await expect(form.getByRole("heading",{name:"Define new room"})).toBeVisible();
+  await expect(form.getByLabel("Room ID")).toHaveValue(/^Room-\d+$/);
   await form.getByLabel("Room ID").fill("Temporary-room");
   await form.getByRole("button",{name:"Create compartment"}).click();
   await expect(page.getByRole("button",{name:"Temporary-room",exact:true})).toBeVisible();

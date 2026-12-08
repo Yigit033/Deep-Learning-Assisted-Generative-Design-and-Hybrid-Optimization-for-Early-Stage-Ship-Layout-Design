@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import type {PointerEvent as RPointer} from "react";
 import {createRoot} from "react-dom/client";
 import type {Point,Polygon,Project,Ref,Summary,Job} from "./types";
@@ -46,7 +46,7 @@ function App(){
   function redo(){if(!project||!future.length)return;setHistory(h=>[...h,project]);setProject(future[0]);setFuture(f=>f.slice(1));select(initialRef);invalidate()}
   useEffect(()=>{let live=true;api.session().then(async s=>{if(!live)return;setAiAvailable(s.network_ai_available);setConnected(true);const p=await api.template("network24");if(live){load(p);notify("Draft loaded. Validate before generating.")}}).catch(e=>live&&notify(e.message,true));return()=>{live=false}},[]);
   useEffect(()=>{if(!connected)return;let live=true,loading=false;async function poll(){if(loading)return;loading=true;try{const r=await api.jobs();if(live){setJobs(r.jobs);setPollError(false);setJobId(id=>id&&r.jobs.some(j=>j.id===id)?id:r.jobs[0]?.id??null)}}catch{if(live)setPollError(true)}finally{loading=false}}void poll();const id=setInterval(poll,1000);return()=>{live=false;clearInterval(id)}},[connected]);
-  useEffect(()=>{if(!project)return;const g=polygonAt(project,selection);if(g){setCoordinates(g.shell.slice(0,-1).map(p=>p.join(", ")).join("\n"));const [x,y,X,Y]=bounds(g.shell);setRectangle([x,y,X-x,Y-y].map(String))}else if(selection.kind==="endpoint"){setCoordinates(project.design.access_points_m[selection.index!]?.join(", ")||"")}},[project,selection]);
+  useLayoutEffect(()=>{if(!project)return;const g=polygonAt(project,selection);if(g){setCoordinates(g.shell.slice(0,-1).map(p=>p.join(", ")).join("\n"));const [x,y,X,Y]=bounds(g.shell);setRectangle([x,y,X-x,Y-y].map(String))}else if(selection.kind==="endpoint"){setCoordinates(project.design.access_points_m[selection.index!]?.join(", ")||"")}},[project,selection]);
   async function action(fn:()=>Promise<void>){if(pending)return;setPending(true);try{await fn()}catch(e){notify(e instanceof Error?e.message:String(e),true)}finally{setPending(false)}}
   const req=()=>{if(!project)throw Error("No project");return api.request(project,seconds,seed,strategy,ai,prefs)};
   function parsePoint(line:string):Point{const s=line.split(",").map(v=>v.trim());if(s.length!==2||s.some(v=>!v||!Number.isFinite(Number(v))))throw Error("Enter x, y in metres.");return [Number(s[0]),Number(s[1])]}

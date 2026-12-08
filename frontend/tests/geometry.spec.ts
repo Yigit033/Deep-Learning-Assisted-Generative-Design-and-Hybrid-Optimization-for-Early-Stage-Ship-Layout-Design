@@ -7,6 +7,7 @@ test("actual metric editor, undo, validation and CAD job",async({page})=>{
   await expect(page.getByText("Engineering input validated.")).toBeVisible();
   await page.getByRole("button",{name:"Fixed obstacle 1",exact:true}).click();
   const field=page.getByLabel("Outer vertices x, y (m)");
+  await expect(field).toHaveValue("0, 0\n2, 0\n2, 2\n0, 2");
   const old=await field.inputValue();
   await field.fill("0, 0\n1, 0\n1, 1\n0, 1");
   await page.getByRole("button",{name:"Apply coordinates"}).click();

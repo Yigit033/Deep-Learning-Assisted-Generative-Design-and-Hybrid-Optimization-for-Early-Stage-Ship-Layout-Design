@@ -40,7 +40,10 @@ def signature(path):
     for e in doc.modelspace():
         t=e.dxftype();layer=e.dxf.layer
         if t=="LWPOLYLINE":value=ring(e)
-        elif t=="TEXT":value=(e.dxf.text,xy(tuple(e.get_placement()[1])),str(e.get_placement()[0]),round(e.dxf.height,8),round(e.dxf.rotation,8))
+        elif t=="TEXT":
+            alignment,position,second=e.get_placement()
+            if abs(position.z)>1e-8 or (second is not None and abs(second.z)>1e-8) or not e.dxf.extrusion.isclose((0,0,1)):raise ValueError("Unexpected text plane")
+            value=(e.dxf.text,xy(tuple(position)),str(alignment),round(e.dxf.height,8),round(e.dxf.rotation,8))
         elif t=="CIRCLE":
             if abs(e.dxf.center.z)>1e-8 or not e.dxf.extrusion.isclose((0,0,1)):raise ValueError("Unexpected access plane")
             value=(xy(tuple(e.dxf.center)),round(e.dxf.radius,8))

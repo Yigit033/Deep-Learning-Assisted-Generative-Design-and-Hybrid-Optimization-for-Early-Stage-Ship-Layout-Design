@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useLayoutEffect,useRef,useState} from "react";
 import type {Project,Point,Polygon} from "./types";
 import {bounds,path} from "./geometry";
 import * as api from "./api";
@@ -7,6 +7,7 @@ type Inspection={sha256:string;dxf_version:string;insunits:number;meters_per_uni
 const fmt=(n:number)=>n.toFixed(3);
 export function CadImport({project,disabled,onApply}:{project:Project;disabled:boolean;onApply:(p:Project)=>void}){
  const [scan,setScan]=useState<Inspection|null>(null),[scale,setScale]=useState(""),[roles,setRoles]=useState<Record<string,string>>({}),[busy,setBusy]=useState(false),[error,setError]=useState(""),[filter,setFilter]=useState(""),[clearZones,setClearZones]=useState(false),[keepEndpoints,setKeepEndpoints]=useState(false),[ack,setAck]=useState(false);
+ const current=useRef(project);useLayoutEffect(()=>{current.current=project},[project]);
  const n=Number(scale),ready=!!scale.trim()&&Number.isFinite(n)&&n>0&&n<=1000;
  const rings=scan?.candidates.filter((c):c is Extract<Candidate,{kind:"ring"}>=>c.kind==="ring")??[];
  const points=rings.flatMap(c=>c.polygon.shell),b=points.length?bounds(points):[0,0,1,1],pad=Math.max(.001,(b[2]-b[0])*.04,(b[3]-b[1])*.04);
@@ -24,6 +25,7 @@ export function CadImport({project,disabled,onApply}:{project:Project;disabled:b
   if(endpoints.length)p.design.access_points_m=endpoints.map(c=>metric(c.point));else if(!keepEndpoints)p.design.access_points_m=[];
   if(clearZones){p.requirements.zones={};for(const rule of Object.values(p.requirements.rooms))rule.zone=null}
   else for(const zone of Object.keys(p.requirements.zones)){const found=chosen("zone:"+zone);if(found.length>1)throw Error("Select at most one polygon per existing zone.");if(found.length)p.requirements.zones[zone]=poly(found[0].polygon)}
+  if(current.current!==project)throw Error("Project changed during CAD mapping. Review the current draft and apply again.");
   onApply(p);setAck(false);
  }catch(e){setError(e instanceof Error?e.message:String(e))}finally{setBusy(false)}}
  function exportMap(){if(!scan)return;const o={version:"cad-selection-v1",source_sha256:scan.sha256,dxf_version:scan.dxf_version,declared_meters_per_unit:n,roles,clearZones,keepEndpoints,reviewed_real_vessel:false};const u=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="cad-selection.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

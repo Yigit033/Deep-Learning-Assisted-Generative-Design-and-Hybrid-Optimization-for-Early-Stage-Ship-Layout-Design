@@ -145,3 +145,5 @@ P2.3 and viewport correction verified: CI 47993772839 3 browser tests passed. v0
 v0.41 P2.6 comparison explorer implemented. v0.40 classical CI 47995014748 4/4 pass; AI CI 47995014936 locator failure before submission, explicit strategy aria label added. New comparison math/browser and AI rerun pending. No engine or checkpoint changes.
 
 v0.42 P2.7 CAD import and optional external DWG conversion adapter implemented; actual DXF browser test and mocked DWG rejection pending. No native DWG or real ODA verification, no real-deck admission. P2.6/AI CI pending at inspection.
+
+AI browser verified run 47998541912: 527 learned calls, 24 rooms, 1 design, HV .809731. P2.6 comparison math and results explorer passed; 47998541744 two upstream form failures (3 passed/2 failed), layout-effect reset and assertions corrected. CAD stale apply guard added. Full v0.42 reruns pending.

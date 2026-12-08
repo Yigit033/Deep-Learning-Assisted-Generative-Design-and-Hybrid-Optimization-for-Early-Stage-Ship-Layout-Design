@@ -1,4 +1,4 @@
-import {useEffect,useState} from "react";
+import {useLayoutEffect,useState} from "react";
 import type {Project} from "./types";
 import {capacity,roomDraft,saveRoom,incident,deleteRoom,pairValue,savePair,programStats} from "./program";
 import type {RoomDraft,Pair,Adjacency} from "./program";
@@ -6,7 +6,7 @@ type Props={project:Project;disabled:boolean;commit:(p:Project)=>void;undo:()=>v
 const err=(e:unknown)=>e instanceof Error?e.message:String(e);
 function RoomForm({project,id,disabled,onSave,onDelete}:{project:Project;id:string|null;disabled:boolean;onSave:(p:Project,id:string)=>void;onDelete:(p:Project)=>void}){
   const [draft,setDraft]=useState<RoomDraft>(()=>roomDraft(project,id)),[error,setError]=useState("");
-  useEffect(()=>{setDraft(roomDraft(project,id));setError("")},[project,id]);
+  useLayoutEffect(()=>{setDraft(roomDraft(project,id));setError("")},[project,id]);
   const field=(k:keyof RoomDraft,v:string)=>setDraft(d=>({...d,[k]:v}));
   const submit=()=>{try{const q=saveRoom(project,id,draft);onSave(q,draft.id.trim());setError("")}catch(e){setError(err(e))}};
   const counts=id?incident(project,id):null;
@@ -29,7 +29,7 @@ function RoomForm({project,id,disabled,onSave,onDelete}:{project:Project;id:stri
 }
 function PairForm({project,pair,disabled,commit}:{project:Project;pair:Pair;disabled:boolean;commit:(p:Project)=>void}){
   const v=pairValue(project,pair),[weight,setWeight]=useState(String(v.weight)),[adj,setAdj]=useState<Adjacency>(v.adjacency),[error,setError]=useState("");
-  useEffect(()=>{setWeight(String(v.weight));setAdj(v.adjacency);setError("")},[project,pair[0],pair[1]]);
+  useLayoutEffect(()=>{setWeight(String(v.weight));setAdj(v.adjacency);setError("")},[project,pair[0],pair[1]]);
   return <section className="programform" aria-label="Relationship requirements"><div className="eyebrow">PAIR INSPECTOR</div><h2>{pair.join(" ↔ ")}</h2>
     <fieldset disabled={disabled}><label>Relationship weight<input type="number" min="0" step="1" value={weight} onChange={e=>setWeight(e.target.value)}/></label>
     <p className="muted">0 = no weighted distance preference. Higher integers give a larger contribution to the weighted corridor-path objective.</p>
