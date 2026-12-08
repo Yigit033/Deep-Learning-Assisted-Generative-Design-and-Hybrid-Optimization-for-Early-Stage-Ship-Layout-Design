@@ -129,3 +129,6 @@ Real source reconciliation diagnostic added, source CI pending. Frozen synthetic
 
 ## P2.1 application boundary
 P1.1 heldout 1361 rows verified, pairwise highest conditional ranking on test/OOD; graph strong observed FOUND decision selection, no online superiority. Real reconciliation 2/2 geometric line coverage, zero admitted decks. P1.2 dense evaluation open at inspection. v0.37 local Studio API and functional integration client implemented, one isolated worker and audited file publication. 153 full test target, new CI pending. No public hosting or finished geometry UI. See STUDIO_ARCHITECTURE.md.
+
+## P2.2 geometry workspace
+React/TS/Tailwind + SVG editor implemented with exact metric polygon representation, coordinate/rect editing, Shapely corridor union endpoint, snap, pan/zoom/fit, undo/redo, project JSON and existing job APIs. Browser build and live CAD integration CI pending. P2.1 full integration and P1 dense runs pending at inspection. No CAD import, 3D or DWG yet. See STUDIO_GEOMETRY.md.

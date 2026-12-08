@@ -20,6 +20,8 @@ EXAMPLES=Path(__file__).resolve().parent.parent/"examples"
 TEMPLATE_IDS={"concept10":"concept_project_10.json","network24":"concept_project_24_network.json",
               "network32":"concept_project_32_network.json"}
 UI=Path(__file__).resolve().parent/"studio_index.html"
+STUDIO_DIST=Path(__file__).resolve().parent.parent/"frontend"/"dist"
+ASSET_NAME=re.compile(r"[a-zA-Z0-9_-]+\.(?:js|css)")
 
 class APIError(Exception):
     def __init__(self,status,code,message):
@@ -67,6 +69,26 @@ def validate_request(raw,model_ready):
     return {"project_sha256":canonical_hash(p),"room_count":len(c.scenario.rooms),
             "grid_cells":c.scenario.width*c.scenario.height,"usable_area_m2":c.mapping["available_continuous_area_m2"],
             "circulation_network":c.circulation_network,"verified_real_vessel":False}
+
+def corridor_union(raw):
+    """Construct exact union for the editor; full engineering admission stays in validate_request."""
+    if not isinstance(raw,dict) or set(raw)!={"segments"} or not isinstance(raw["segments"],list) or not 1<=len(raw["segments"])<=64:
+        _fail(422,"INVALID_SEGMENTS","Expected 1–64 rectangular corridor segments.")
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    from .metric_geometry import polygon
+    from shapely.errors import GEOSException
+    try:
+        shapes=[]
+        for spec in raw["segments"]:
+            g=polygon(spec)
+            if not g.equals(box(*g.bounds)):raise ValueError("Corridor segments must be rectangles.")
+            shapes.append(g)
+        g=unary_union(shapes)
+        if g.geom_type!="Polygon" or not g.is_valid:raise ValueError("Corridor union must be one valid polygon; connect segments first.")
+        return {"shell":[list(p) for p in g.exterior.coords],"holes":[[list(p) for p in ring.coords] for ring in g.interiors]}
+    except (ValueError,TypeError,KeyError,OverflowError,AttributeError,GEOSException) as e:
+        _fail(422,"INVALID_SEGMENTS",str(e)[:350])
 
 class Studio:
     """One worker at a time; immutable requests; atomic job records and published bundles."""
@@ -256,6 +278,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self.check(post);path=urlsplit(self.path).path;parts=path.strip("/").split("/");s=self.server.studio
             if not post and path=="/":return self.send_bytes(200,UI.read_bytes(),"text/html; charset=utf-8")
+            if not post and path in ("/studio","/studio/"):
+                if not (STUDIO_DIST/"index.html").is_file():_fail(503,"FRONTEND_NOT_BUILT","Build the frontend in the frontend directory first.")
+                return self.send_bytes(200,(STUDIO_DIST/"index.html").read_bytes(),"text/html; charset=utf-8")
+            if not post and len(parts)==3 and parts[:2]==["studio","assets"] and ASSET_NAME.fullmatch(parts[2]):
+                asset=STUDIO_DIST/"assets"/parts[2]
+                if not asset.is_file() or asset.is_symlink():_fail(404,"NOT_FOUND","Asset not found.")
+                return self.send_bytes(200,asset.read_bytes(),"text/javascript; charset=utf-8" if asset.suffix==".js" else "text/css; charset=utf-8")
+            if post and path=="/api/v1/geometry/corridor-union":return self.json(200,corridor_union(self.body()))
             if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
                                                                          "scope":"Local single-user, declared civilian concept projects only"})
             if not post and path=="/api/v1/templates":return self.json(200,{"templates":list(TEMPLATE_IDS)})
@@ -286,7 +316,7 @@ def main():
     a=p.parse_args();studio=Studio(a.workspace,a.network_models)
     try:
         with StudioHTTP(studio,a.port) as server:
-            print("Studio: http://"+server.authority,flush=True)
+            print("Studio: http://"+server.authority+"/studio/ (built frontend); legacy client at /",flush=True)
             try:server.serve_forever()
             except KeyboardInterrupt:pass
     finally:studio.close()
