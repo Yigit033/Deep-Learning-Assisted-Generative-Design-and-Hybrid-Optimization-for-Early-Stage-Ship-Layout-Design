@@ -6,3 +6,6 @@ Run: Node 22 (modern patch), from frontend npm install then npm run build; start
 P2.1 verified: run 47988039419, 153/153 full dependency tests and actual HTTP-to-CAD bundle, cancel and integrity regression all passed. P2.2 frontend and full regression CI still pending; no browser screenshot claimed. Settings frozen during pending validation request to avoid displaying stale request validation.
 
 Initial CI 47988926579: all five Studio API/geometry tests passed; npm installation and TypeScript/Vite build passed. Browser install failed before testing because pinned Playwright did not support ubuntu26.04-x64 on ubuntu-latest. Runner pinned to ubuntu-24.04; rerun pending. No browser QA pass claimed.
+
+## Viewport UX correction
+Canvas owns wheel gestures with a native non-passive listener and cleanup, prevents default document scrolling only inside SVG, normalizes delta units and bounds zoom. Outside the canvas normal page scroll remains. Added Chromium regression for both directions and outside scrolling. Top bar explicitly distinguishes available AI checkpoints from classical-only service. CI verification pending at commit.

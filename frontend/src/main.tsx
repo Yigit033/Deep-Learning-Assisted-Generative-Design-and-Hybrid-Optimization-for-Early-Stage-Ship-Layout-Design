@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import type {PointerEvent as RPointer,WheelEvent as RWheel} from "react";
+import type {PointerEvent as RPointer} from "react";
 import {createRoot} from "react-dom/client";
 import type {Point,Polygon,Project,Ref,Summary,Job} from "./types";
 import {terminal} from "./types";
@@ -57,12 +57,30 @@ function App(){
   function down(e:RPointer<SVGSVGElement>){if(pending)return;if(tool==="pan"||e.button===1){e.preventDefault();pan.current={x:e.clientX,y:e.clientY,v:view};e.currentTarget.setPointerCapture(e.pointerId);return}
     if(tool==="point"&&project){const [x,y]=world(e);const [ox,oy]=bounds(project.design.boundary.shell);const d=project.design.delta_m;const q:Point=snap?[ox+(Math.floor((x-ox)/d)+.5)*d,oy+(Math.floor((y-oy)/d)+.5)*d]:[Number(x.toFixed(4)),Number(y.toFixed(4))];const p=structuredClone(project);p.design.access_points_m.push(q);commit(p,{kind:"endpoint",index:p.design.access_points_m.length-1});notify("Access point added; validate corridor membership.")}}
   function zoom(f:number,point?:Point){setView(v=>{if(v[2]*f<.25||v[2]*f>10000)return v;const [x,y]=point?[point[0],-point[1]]:[v[0]+v[2]/2,v[1]+v[3]/2];return [x+(v[0]-x)*f,y+(v[1]-y)*f,v[2]*f,v[3]*f]})}
-  function wheel(e:RWheel<SVGSVGElement>){zoom(e.deltaY>0?1.15:.87,world(e))}
+  // React's delegated wheel listener can be passive. Own wheel input only
+  // while the pointer is over the drawing; leave the rest of the page scrollable.
+  useEffect(()=>{
+    const node=svg.current;if(!node)return;
+    function wheel(e:WheelEvent){
+      e.preventDefault();
+      if(!e.deltaY||!Number.isFinite(e.deltaY))return;
+      const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?node!.clientHeight:1);
+      const factor=Math.exp(Math.max(-.35,Math.min(.35,pixels*.0015)));
+      const matrix=node!.getScreenCTM();if(!matrix)return;
+      const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+      setView(v=>{
+        const f=Math.max(.25/v[2],Math.min(10000/v[2],factor));
+        return [point.x+(v[0]-point.x)*f,point.y+(v[1]-point.y)*f,v[2]*f,v[3]*f];
+      });
+    }
+    node.addEventListener("wheel",wheel,{passive:false});
+    return ()=>node.removeEventListener("wheel",wheel);
+  },[]);
   const layerList=project?layers(project):[],selectedPoly=project?polygonAt(project,selection):undefined;
   const editableRect=selection.kind==="segment"||selection.kind==="corridor"&&project?.version==="concept-project-v1";
   const scale=view[2]/650,origin=project?bounds(project.design.boundary.shell):[0,0,0,0],d=project?.design.delta_m||.5;
   return <div className="shell">
-    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / Geometry</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected?"LOCAL ENGINE":"OFFLINE"}</span><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></div></header>
+    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / Geometry</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></div></header>
     <div className="workspace">
       <aside className="sidebar"><div className="eyebrow">PROJECT</div><h2>{project?.design.id||"No project"}</h2><div className="flex gap-2"><select aria-label="Template" value={template} onChange={e=>setTemplate(e.target.value)}><option value="concept10">10-room deck</option><option value="network24">24-room network</option><option value="network32">32-room network</option></select><button disabled={pending||!connected} onClick={()=>action(async()=>{load(await api.template(template));notify("Template loaded.")})}>Load</button></div>
       <label className="import">Import project JSON<input type="file" accept=".json,application/json" disabled={pending} onChange={e=>{const f=e.target.files?.[0];if(f)void action(async()=>{if(f.size>512*1024)throw Error("File exceeds 512 KiB.");load(checkProject(JSON.parse(await f.text())));notify("Project imported; validate before use.")});e.target.value=""}}/></label>
@@ -71,7 +89,7 @@ function App(){
       {project?.design.access_points_m.map((_,index)=><button key={"e"+index} className={"layer "+(selection.kind==="endpoint"&&selection.index===index?"selected":"")} disabled={pending} onClick={()=>select({kind:"endpoint",index})}><span className="swatch green"/>Access point {index+1}</button>)}
       <div className="divider"/><div className="eyebrow">ROOM PROGRAM</div><p>{project?.design.rooms.length??0} compartments</p><a className="programlink" href="#room-program">Edit program &amp; relationships ↓</a></aside>
       <main className="drawing"><div className="canvasbar"><div><b>DECK / PLAN</b><small>Metric coordinates · declared concept geometry</small></div><div className="flex flex-wrap gap-1"><button disabled={pending} className={tool==="select"?"pressed":""} onClick={()=>setTool("select")}>Select</button><button disabled={pending} className={tool==="pan"?"pressed":""} onClick={()=>setTool("pan")}>Pan</button><button disabled={pending} className={tool==="point"?"pressed":""} onClick={()=>setTool("point")}>+ Access</button><button onClick={()=>zoom(.8)} aria-label="Zoom in">+</button><button onClick={()=>zoom(1.25)} aria-label="Zoom out">−</button><button onClick={()=>project&&setView(fit(project))}>Fit</button></div></div>
-      <svg aria-label="Metric deck editor" className={"deck "+tool} ref={svg} viewBox={view.join(" ")} onPointerDown={down} onPointerMove={move} onPointerUp={()=>pan.current=null} onPointerCancel={()=>pan.current=null} onWheel={wheel}>
+      <svg aria-label="Metric deck editor" className={"deck "+tool} ref={svg} viewBox={view.join(" ")} onPointerDown={down} onPointerMove={move} onPointerUp={()=>pan.current=null} onPointerCancel={()=>pan.current=null}>
         <defs><pattern id="minor" x={origin[0]} y={-origin[1]} width={d} height={d} patternUnits="userSpaceOnUse"><path d={"M "+d+" 0 L 0 0 0 "+d} fill="none" stroke="#344556" strokeWidth={scale*.45}/></pattern></defs>
         {grid&&<rect x={view[0]} y={view[1]} width={view[2]} height={view[3]} fill="url(#minor)" pointerEvents="none"/>}
         {layerList.map(({ref,g,color})=><path key={refKey(ref)} data-layer={refKey(ref)} d={path(g)} fillRule="evenodd" fill={ref.kind==="segment"?"none":color} fillOpacity={ref.kind==="boundary"?.09:ref.kind==="zone"?.13:.33} stroke={color} strokeWidth={scale*(refKey(ref)===refKey(selection)?2:1)} strokeDasharray={ref.kind==="zone"?scale*5+" "+scale*3:undefined} onClick={e=>{if(tool==="select"&&!pending){e.stopPropagation();select(ref)}}}/>)}
