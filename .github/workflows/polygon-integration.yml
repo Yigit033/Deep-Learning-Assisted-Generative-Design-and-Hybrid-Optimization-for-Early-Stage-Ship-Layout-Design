@@ -1,0 +1,44 @@
+name: Polygon integration QA
+on:
+  push:
+    paths:
+      - 'ship_layout/polygon_research/**'
+      - 'qa_polygon/**'
+      - 'requirements-polygon-research.txt'
+      - '.github/workflows/polygon-integration.yml'
+  pull_request:
+    paths:
+      - 'ship_layout/polygon_research/**'
+      - 'qa_polygon/**'
+      - 'requirements-polygon-research.txt'
+      - '.github/workflows/polygon-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements-polygon-research.txt
+      - name: Mandatory polygon integration and CP-SAT parity
+        run: python -m unittest discover -s qa_polygon -v
+      - name: Existing rectangular engine regression (no skips)
+        run: |
+          python - <<'PY'
+          import sys, unittest
+          sys.path.insert(0, 'tests')
+          suite=unittest.TestSuite()
+          for name in ('test_advanced','test_reference'):
+              suite.addTests(unittest.defaultTestLoader.loadTestsFromName(name))
+          r=unittest.TextTestRunner(verbosity=2).run(suite)
+          if not r.wasSuccessful() or r.skipped or r.testsRun==0:
+              raise SystemExit(1)
+          PY

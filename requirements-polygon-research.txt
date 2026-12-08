@@ -1,0 +1,3 @@
+-r requirements-optimization.txt
+scipy==1.15.3
+shapely==2.1.2
