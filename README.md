@@ -127,3 +127,5 @@ No AI performance, engineering compliance or industrial readiness claim. Do not 
 - [Studio application architecture](STUDIO_ARCHITECTURE.md): local API and functional browser integration preview, v0.37; run `python -m ship_layout.studio_service`. Full GUI not yet implemented.
 
 - [Interactive geometry editor](STUDIO_GEOMETRY.md): React/TypeScript/Tailwind local-first workspace, SVG metric editing, validation and actual CAD jobs (v0.38, browser CI pending).
+
+- [Compartment and relationship designer](STUDIO_PROGRAM.md): editable room requirements and symmetric matrix in the shared metric project (v0.39). Windows localhost instructions included.

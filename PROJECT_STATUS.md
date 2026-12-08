@@ -136,3 +136,6 @@ React/TS/Tailwind + SVG editor implemented with exact metric polygon representat
 Verified upstream closure: P2.1 153/153 zero skips incl actual HTTP CAD job, cancellation and file integrity. P1 dense 149/149, 80/80 feasible runs, 139 audited layouts. Mean HV .714255 classical repair vs .711271 AI repair (2/2/4 root wins/ties/losses; descriptive interval includes zero). P1.1/P1.2 verified, P1.3 real vessel validation open. P2.2 same-origin watch-build only, pending frontend/browser gate. No public deployment.
 
 P2.2 initial build verified (47988926579): five Studio API/geometry tests and TS/Vite build passed. Browser install blocked by Ubuntu 26.04 runner support; frontend workflow pinned to ubuntu-24.04, rerun pending.
+
+## P2.3 program designer
+P2.2 browser CI 47989279339 PASS, real edit/validate/CAD download; full regression 47988926640 155/155 no skips. v0.39 shared draft room and relationship editor, strict room fields, atomic rename/delete, symmetric soft/hard matrix, undo/redo and snapshot browser tests implemented. New frontend CI pending. No scientific engine changes. See STUDIO_PROGRAM.md.

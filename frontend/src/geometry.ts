@@ -23,6 +23,16 @@ export function checkProject(v:unknown):Project{
   if(!v||typeof v!=="object")throw Error("Expected project JSON object.");
   const p=v as Project,d=p.design,r=p.requirements;
   if(!["concept-project-v1","concept-project-v2"].includes(p.version)||!d||!r||d.units!=="m"||d.source_kind!=="declared_concept_design"||!Number.isFinite(d.delta_m)||d.delta_m<=0||!Array.isArray(d.rooms)||!r.zones||!r.rooms||!Array.isArray(d.exclusions)||!Array.isArray(d.access_points_m))throw Error("Unsupported metric concept project.");
+  if(d.rooms.length<1||d.rooms.length>(p.version==="concept-project-v2"?32:20)||!Array.isArray(d.relations)||!Array.isArray(d.required)||!Array.isArray(d.forbidden))throw Error("Invalid room program.");
+  const ids=new Set<string>();
+  for(const room of d.rooms){
+    if(typeof room.id!=="string"||!room.id.trim()||ids.has(room.id)||!Object.hasOwn(r.rooms,room.id)||!Number.isFinite(room.min_area_m2)||!Array.isArray(room.shapes_m)||!room.shapes_m.length||room.shapes_m.some(v=>!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite)))throw Error("Invalid compartment data.");
+    const rule=r.rooms[room.id];if(!rule||!(rule.zone===null||typeof rule.zone==="string")||![rule.min_side_m,rule.min_contact_m,rule.max_corridor_path_m].every(Number.isFinite))throw Error("Invalid compartment requirements.");
+    ids.add(room.id);
+  }
+  if(Object.keys(r.rooms).length!==ids.size)throw Error("Room requirements do not match the program.");
+  for(const edges of [d.relations,d.required,d.forbidden])for(const edge of edges)if(!Array.isArray(edge)||!ids.has(edge[0] as string)||!ids.has(edge[1] as string)||edge[0]===edge[1])throw Error("Invalid relationship endpoints.");
+  for(const e of d.relations)if(e.length!==3||!Number.isSafeInteger(e[2])||e[2]<0)throw Error("Invalid relationship weight.");
   const polygons=[d.boundary,d.circulation,...d.exclusions,...Object.values(r.zones),...(p.corridor_segments||[])];
   for(const g of polygons){if(!g||!Array.isArray(g.shell)||!Array.isArray(g.holes)||g.shell.length<4)throw Error("Invalid polygon.");for(const ring of [g.shell,...g.holes])bounds(ring)}
   if(p.version==="concept-project-v2"&&(!Array.isArray(p.corridor_segments)||!p.corridor_segments.length))throw Error("Network segments required.");
