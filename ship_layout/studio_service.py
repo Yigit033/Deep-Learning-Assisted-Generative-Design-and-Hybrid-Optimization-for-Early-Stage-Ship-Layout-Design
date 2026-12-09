@@ -289,7 +289,8 @@ class Handler(BaseHTTPRequestHandler):
         try:n=int(self.headers.get("Content-Length","0"))
         except ValueError:_fail(400,"INVALID_LENGTH","Invalid Content-Length.")
         if not 0<n<=MAX_BODY:_fail(413,"BODY_LIMIT","Request too large or empty.")
-        try:return strict_json(self.rfile.read(n))
+        raw=self.rfile.read(n);self._body_consumed=len(raw)
+        try:return strict_json(raw)
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
     def inspect_cad(self,review=False):
@@ -322,6 +323,7 @@ class Handler(BaseHTTPRequestHandler):
                 while left:
                     data=self.rfile.read(min(left,1024*1024))
                     if not data:_fail(400,"TRUNCATED_CAD","Incomplete upload.")
+                    self._body_consumed+=len(data)
                     f.write(data);left-=len(data)
             original_digest=hashlib.sha256(src.read_bytes()).hexdigest()
             dxf=src
@@ -346,6 +348,7 @@ class Handler(BaseHTTPRequestHandler):
             return v
 
     def dispatch(self,post):
+        self._body_consumed=0
         try:
             self.check(post);path=urlsplit(self.path).path;parts=path.strip("/").split("/");s=self.server.studio
             if not post and path=="/":return self.send_bytes(200,UI.read_bytes(),"text/html; charset=utf-8")
@@ -405,9 +408,38 @@ class Handler(BaseHTTPRequestHandler):
                     # Never serve worker-generated HTML/SVG inline; download only.
                     return self.send_bytes(200,data,"application/octet-stream",name)
             _fail(404,"NOT_FOUND","Unknown endpoint.")
-        except APIError as e:self.json(e.status,{"error":{"code":e.code,"message":e.args[0]}})
-        except (BrokenPipeError,ConnectionResetError,TimeoutError):pass
-        except Exception:self.json(500,{"error":{"code":"INTERNAL_ERROR","message":"Local service error."}})
+        except APIError as e:
+            self._discard_unread_body()
+            self.json(e.status,{"error":{"code":e.code,"message":e.args[0]}})
+        except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError,TimeoutError):pass
+        except Exception:
+            self._discard_unread_body()
+            self.json(500,{"error":{"code":"INTERNAL_ERROR","message":"Local service error."}})
+
+    def _discard_unread_body(self):
+        """Read and drop request bytes the handler rejected without consuming.
+
+        Closing a socket that still holds unread request data makes Windows
+        reset the connection, so the client sees a network failure instead of
+        the JSON error. Draining is bounded by the largest accepted upload;
+        anything larger or malformed is left alone.
+        """
+        from .cad_import import MAX_BYTES
+        try:
+            declared=int(self.headers.get("Content-Length","0"))
+        except (TypeError,ValueError):
+            return
+        remaining=declared-self._body_consumed
+        if not 0<remaining<=MAX_BYTES:
+            return
+        try:
+            while remaining>0:
+                chunk=self.rfile.read(min(remaining,1024*1024))
+                if not chunk:
+                    break
+                remaining-=len(chunk)
+        except (OSError,ValueError):
+            pass
 
     def do_GET(self):self.dispatch(False)
     def do_POST(self):self.dispatch(True)
