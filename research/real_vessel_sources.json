@@ -242,5 +242,12 @@
     "format": "dwg",
     "kind": "auxiliary_geometry_candidate",
     "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "revelle_main",
+    "url": "https://scripps.ucsd.edu/system/files/2021-12/maindeck.pdf",
+    "format": "pdf",
+    "kind": "vessel_drawing_candidate",
+    "license": "unverified; no redistribution or training admission"
   }
 ]

@@ -89,5 +89,12 @@
     "pattern": "\\.pdf$",
     "kind": "fleet_specification_candidate",
     "max": 10
+  },
+  {
+    "id": "revelle",
+    "url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+    "pattern": "\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 18
   }
 ]
