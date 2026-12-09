@@ -3,7 +3,8 @@ on:
   push:
     paths:
       - 'frontend/**'
-      - 'ship_layout/studio_service.py'
+      - 'ship_layout/**'
+      - 'examples/**'
       - '.github/workflows/studio-ai-browser.yml'
   workflow_dispatch:
 permissions:

@@ -3,22 +3,8 @@ on:
   push:
     paths:
       - 'frontend/**'
-      - 'ship_layout/studio_service.py'
-      - 'ship_layout/gap_review.py'
-      - 'ship_layout/gap_revision.py'
-      - 'ship_layout/gap_partial.py'
-      - 'ship_layout/gap_multi.py'
-      - 'ship_layout/gap_locks.py'
-      - 'tests/test_studio_gap_multi.py'
-      - 'tests/test_studio_gap_revision.py'
-      - 'ship_layout/gap_evidence.py'
-      - 'ship_layout/cad_linework.py'
-      - 'ship_layout/cad_text.py'
-      - 'ship_layout/frozen_models.py'
-      - 'ship_layout/gap_rules.py'
-      - 'ship_layout/cad_convert.py'
-      - 'tests/test_studio_gap_review.py'
-      - 'tests/test_studio_geometry.py'
+      - 'ship_layout/**'
+      - 'examples/**'
       - '.github/workflows/studio-frontend.yml'
   workflow_dispatch:
 permissions:

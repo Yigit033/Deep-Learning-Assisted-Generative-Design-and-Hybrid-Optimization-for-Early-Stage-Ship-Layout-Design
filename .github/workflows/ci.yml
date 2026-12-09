@@ -1,0 +1,53 @@
+name: CI
+
+# Runs the full Python test suite with every optional dependency installed, on
+# every push and pull request. Skipped tests fail the gate: a skip in CI means
+# a dependency is missing, not that the code was tested.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-gnn.txt -r requirements-real-data.txt
+          python -m pip check
+      - name: Test suite (no failures, no skips)
+        run: |
+          python - <<'PY'
+          import sys, unittest
+          result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
+          if not result.wasSuccessful():
+              sys.exit("test failures")
+          if result.skipped:
+              sys.exit(f"{len(result.skipped)} tests skipped: every optional dependency must be installed in CI")
+          print(f"{result.testsRun} tests passed, none skipped")
+          PY

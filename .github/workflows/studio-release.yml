@@ -2,25 +2,12 @@ name: Studio release candidate Windows and real CAD QA
 on:
   push:
     paths:
+      - 'frontend/**'
+      - 'ship_layout/**'
+      - 'examples/**'
       - 'scripts/**'
       - 'Start-Studio.cmd'
-      - 'ship_layout/studio_models.py'
-      - 'ship_layout/studio_service.py'
-      - 'ship_layout/gap_review.py'
-      - 'ship_layout/gap_revision.py'
-      - 'ship_layout/gap_partial.py'
-      - 'ship_layout/gap_multi.py'
-      - 'ship_layout/gap_locks.py'
-      - 'tests/test_studio_gap_multi.py'
-      - 'tests/test_studio_gap_revision.py'
-      - 'ship_layout/gap_evidence.py'
-      - 'ship_layout/cad_linework.py'
-      - 'ship_layout/cad_text.py'
-      - 'ship_layout/frozen_models.py'
-      - 'ship_layout/gap_rules.py'
-      - 'frontend/**'
-      - 'tests/test_studio_gap_review.py'
-      - 'tests/test_studio_release.py'
+      - 'requirements-*.txt'
       - '.github/workflows/studio-release.yml'
   workflow_dispatch:
 permissions:
