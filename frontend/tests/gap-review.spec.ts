@@ -95,3 +95,57 @@ d.saveas(sys.argv[1])`,file]);
  await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+
+test("partition draft works from two CAD candidates, without changing source or concept",async({page})=>{
+ await page.goto("/studio/");
+ await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
+ const dir=mkdtempSync(join(tmpdir(),"gap-partition-")),file=join(dir,"pair.dxf");
+ try{
+ execFileSync("python",["-c",`import ezdxf,sys
+d=ezdxf.new("R2010");d.units=6;m=d.modelspace()
+for name,x0,x1 in [("GALLEY",0,2),("MESS",2.125,5.125)]:
+ p=[(x0,0),(x1,0),(x1,3),(x0,3),(x0,0)]
+ for a,b in zip(p,p[1:]):m.add_line(a,b,dxfattribs={"layer":"WALL"})
+ m.add_text(name,dxfattribs={"insert":((x0+x1)/2,1)})
+d.saveas(sys.argv[1])`,file]);
+ await page.getByRole("button",{name:"Existing GAP",exact:true}).click();
+ const region=page.getByRole("region",{name:"Existing GAP review"});
+ await region.getByLabel("GAP drawing").setInputFiles(file);
+ await expect(region.getByText(/2 face candidates/)).toBeVisible({timeout:90000});
+ const list=region.getByRole("group",{name:"Review candidates"});
+ for(const name of ["GALLEY","MESS"]){
+   await list.getByRole("button",{name:new RegExp(name)}).click();
+   await region.getByLabel("Candidate role").selectOption("room candidate");
+   await region.getByLabel("Candidate name").fill(name);
+ }
+ await region.getByRole("button",{name:"Fit all",exact:true}).click();
+ await region.getByRole("button",{name:"Region",exact:true}).click();
+ const canvas=region.getByLabel("GAP source preview");
+ await canvas.scrollIntoViewIfNeeded();
+ const vp=region.locator(".cad-viewport");
+ const points=await vp.evaluate(el=>{
+   const c=el.querySelector("canvas")!.getBoundingClientRect();
+   const x=Number(el.getAttribute("data-camera-x")),y=Number(el.getAttribute("data-camera-y")),s=Number(el.getAttribute("data-camera-scale"));
+   return [[-.08,3.08],[5.205,-.08]].map(([a,b])=>({x:c.x+c.width/2+(a-x)*s,y:c.y+c.height/2+(y-b)*s}));
+ });
+ await page.mouse.move(points[0].x,points[0].y);await page.mouse.down();await page.mouse.move(points[1].x,points[1].y,{steps:8});await page.mouse.up();
+ await region.getByLabel("Deck / review scope").fill("QA plan");
+ await region.getByLabel("Actual revision request (if available)").fill("QA fixture only");
+ const rev=region.getByRole("region",{name:"Parametric partition revision"});
+ await rev.getByLabel("Target room").selectOption({label:await rev.getByLabel("Target room").locator("option").filter({hasText:"GALLEY"}).innerText()});
+ await rev.getByLabel("Donor room").selectOption({label:await rev.getByLabel("Donor room").locator("option").filter({hasText:"MESS"}).innerText()});
+ for(const [label,value] of [["Scale evidence (two anchors / source)","QA only"],["Movable partition evidence / permission","QA only"],["Declared wall gap (m)","0.125"],["Maximum shift (m)","1"],["Target minimum area (m²)","7"],["Donor minimum area (m²)","7"],["Search increment (m)","0.25"]])await rev.getByLabel(label,{exact:true}).fill(value);
+ await rev.getByRole("button",{name:"Search minimum shift"}).click();
+ await expect(rev.getByText("CONDITIONAL_DRAFT",{exact:true})).toBeVisible();
+ await expect(rev.getByText(/Shift: 0.500 m/)).toBeVisible();
+ const downloaded=page.waitForEvent("download");await rev.getByRole("button",{name:"Download revision evidence"}).click();
+ const ev=JSON.parse(readFileSync((await (await downloaded).path())!,"utf8"));
+ expect(ev.engineering_approved).toBe(false);expect(ev.after[0].metrics.area_m2).toBe(7.5);
+ expect(ev.overlay_roundtrip_passed).toBe(true);
+ await rev.getByRole("button",{name:"Show draft on CAD"}).click();
+ await rev.getByLabel("Target minimum area (m²)").fill("8");
+ await expect(rev.getByText("CONDITIONAL_DRAFT",{exact:true})).toHaveCount(0);
+ await page.getByRole("button",{name:"Concept design",exact:true}).click();
+ await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});

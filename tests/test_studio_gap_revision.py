@@ -31,3 +31,40 @@ class RevisionTests(unittest.TestCase):
     def test_unknown_rule_blocks_search(self):
         rule={"id":"r","face_id":"a","kind":"class","metric":"min_area_m2","limit":4,"source":"","edition":"","clause":"","owner":"","applicability":"unknown","basis":"","mandatory":True}
         with self.assertRaises(ValueError):revise(self.scan,{**self.p,"rules":[rule]})
+
+    def test_http_source_bound_end_to_end(self):
+        import ezdxf,json,threading
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from urllib.request import Request,urlopen
+        from urllib.error import HTTPError
+        from ship_layout.studio_service import Studio,StudioHTTP
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/"qa.dxf"
+            doc=ezdxf.new("R2010");doc.units=6;m=doc.modelspace()
+            for id,x0,x1 in (("GALLEY",0,2),("MESS",2.125,5.125)):
+                pts=face(id,x0,x1)["polygon"]["shell"]
+                for a,b in zip(pts,pts[1:]):m.add_line(a,b,dxfattribs={"layer":"WALL"})
+                m.add_text(id,dxfattribs={"insert":((x0+x1)/2,1)})
+            doc.saveas(path)
+            original=path.read_bytes()
+            studio=Studio(root/"jobs");server=StudioHTTP(studio,0);thread=threading.Thread(target=server.serve_forever);thread.start()
+            base="http://"+server.authority+"/api/v1/cad/"
+            def call(route,data,content_type):
+                h={"Content-Type":content_type,"X-Studio-Token":server.token}
+                with urlopen(Request(base+route,data=data,headers=h),timeout=90) as response:return json.load(response)
+            try:
+                scan=call("gap-review",original,"application/octet-stream")
+                by_label={l["handle"]:l["text"] for l in scan["labels"]}
+                ids={by_label[f["label_candidates"][0]]:f["id"] for f in scan["faces"] if len(f["label_candidates"])==1}
+                p={**self.p,"review_id":scan["review_id"],"target_id":ids["GALLEY"],"donor_id":ids["MESS"]}
+                r=call("partition-draft",json.dumps(p).encode(),"application/json")
+                self.assertEqual(r["shift_m"],.5)
+                self.assertEqual(r["source_sha256"],scan["original_sha256"])
+                self.assertFalse(r["engineering_approved"])
+                self.assertEqual(path.read_bytes(),original)
+                self.assertEqual(studio.list_jobs(),[])
+                call("gap-review",original,"application/octet-stream")
+                with self.assertRaises(HTTPError) as e:call("partition-draft",json.dumps(p).encode(),"application/json")
+                self.assertEqual(e.exception.code,422)
+            finally:server.shutdown();server.server_close();thread.join();studio.close()
