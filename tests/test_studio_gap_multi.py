@@ -13,9 +13,18 @@ class MultiTests(unittest.TestCase):
         self.assertEqual(r["alternatives"][0]["shifts_m"],[.5,.5])
         self.assertEqual(r["alternatives"][0]["after"][0]["metrics"]["area_m2"],15)
         self.assertFalse(r["optimization_eligible"])
+        self.assertTrue(r["alternatives"][0]["overlay_roundtrip_passed"])
     def test_bounds_and_locks(self):
         self.scan["faces"].append(face("lock",4.2,4.3,1,2))
         r=search(self.scan,{**self.p,"protected_ids":["lock"],"target_area_m2":16})
         self.assertEqual(r["status"],"NO_CANDIDATE_ON_TESTED_GRID")
         with self.assertRaises(ValueError):search(self.scan,{**self.p,"review_id":"stale"})
         with self.assertRaises(ValueError):search(self.scan,{**self.p,"donors":[{**d,"step_m":.001} for d in self.p["donors"]]})
+
+    def test_line_lock_and_pareto(self):
+        self.scan["lines"]=[{"id":"door","z":0,"xy":[[4.4,1],[4.4,2]]}]
+        lock={"line_id":"door","clearance_m":.05,"role":"access_route","basis":"QA only"}
+        r=search(self.scan,{**self.p,"line_locks":[lock]})
+        self.assertEqual(r["status"],"CONDITIONAL_DRAFTS")
+        self.assertEqual(r["alternatives"][0]["shifts_m"],[1,0])
+        self.assertTrue(r["alternatives"][0]["overlay_roundtrip_passed"])

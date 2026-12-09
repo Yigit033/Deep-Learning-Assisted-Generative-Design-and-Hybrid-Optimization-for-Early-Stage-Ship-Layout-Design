@@ -81,3 +81,5 @@ R07/R08/R09/R10 have a narrowly scoped conditional two-rectangle draft path, not
 Partial straight partition support extends the conditional R07 draft only: a unique facing overlap is required, with exact polygon geometry and explicit gap. No physical portal validation, full locked-object inventory, or multi-room acceptance implied.
 
 Multi-room conditional search is restricted to independent, noninteracting straight interfaces, up to three donors. It does not establish full ship GA optimization or R07/R12 acceptance. No new synthetic training data.
+
+Source-line locks strengthen explicit R04/R06 geometry protection; they do not certify physical portals, clear widths or escape connectivity. Multi-room overlays are separate local metric polylines, not R10 complete GA revision acceptance.

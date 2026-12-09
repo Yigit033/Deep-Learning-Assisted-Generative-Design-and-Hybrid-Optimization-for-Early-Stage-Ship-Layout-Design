@@ -2,16 +2,17 @@ import {useState} from "react";
 import type {Polygon} from "./types";
 import type {Bounds} from "./CadViewport";
 import type {Rule} from "./GapRules";
+import type {LineLock} from "./GapLocks";
 import {partitionDraft} from "./api";
 type Face={id:string;name:string};
 type Row={id:string;metrics:{area_m2:number;x_span_m:number;y_span_m:number};polygon:Polygon};
 export type Draft={status:string;geometry_mode?:string;partition_segment_metric?:{axis:string;target_edge:number;donor_edge:number;interval:number[]}|null;rule_results?:{id:string;metric:string;status:string;observed:number|null;limit:number;reason:string}[];before:Row[];after:Row[];shift_m?:number;axis:string;checked_candidates:number;grid_candidates:number;not_evaluated:string[];overlay_dxf?:string;overlay_roundtrip_passed?:boolean};
-type Props={reviewId:string;selected:Face|null;faces:Face[];protectedIds:string[];scale:number|null;region:Bounds|null;scope:string;request:string;rules:Rule[];disabled:boolean;onDraft:(d:Draft|null)=>void};
+type Props={reviewId:string;selected:Face|null;faces:Face[];protectedIds:string[];lineLocks:LineLock[];scale:number|null;region:Bounds|null;scope:string;request:string;rules:Rule[];disabled:boolean;onDraft:(d:Draft|null)=>void};
 function download(name:string,data:string,type:string){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 const fields=[["scaleRef","Scale evidence (two anchors / source)"],["mobility","Movable partition evidence / permission"],["wall","Declared wall gap (m)"],["max","Maximum shift (m)"],["goal","Target minimum area (m²)"],["min","Donor minimum area (m²)"],["shift","Manual shift (m)"],["step","Search increment (m)"]] as const;
 export function GapRevision(p:Props){
  const [target,setTarget]=useState(""),[donor,setDonor]=useState(""),[geometryMode,setGeometryMode]=useState("aligned_rectangles"),[v,setV]=useState({scaleRef:"",mobility:"",wall:"",max:"",goal:"",min:"",shift:"0",step:"0.05"}),[result,setResult]=useState<{key:string;draft:Draft}|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState("");
- const payload={review_id:p.reviewId,target_id:target,donor_id:donor,scale:p.scale,region:p.region,scope:p.scope,request:p.request,mobility_ref:v.mobility,scale_ref:v.scaleRef,wall_gap_m:Number(v.wall),max_shift_m:Number(v.max),step_m:Number(v.step),shift_m:Number(v.shift),target_area_m2:Number(v.goal),donor_min_area_m2:Number(v.min),geometry_mode:geometryMode,protected_ids:[...new Set([...p.protectedIds,...p.faces.filter(f=>f.id!==target&&f.id!==donor).map(f=>f.id)])],rules:p.rules.filter(r=>r.face_id===target||r.face_id===donor)};
+ const payload={review_id:p.reviewId,target_id:target,donor_id:donor,scale:p.scale,region:p.region,scope:p.scope,request:p.request,mobility_ref:v.mobility,scale_ref:v.scaleRef,wall_gap_m:Number(v.wall),max_shift_m:Number(v.max),step_m:Number(v.step),shift_m:Number(v.shift),target_area_m2:Number(v.goal),donor_min_area_m2:Number(v.min),geometry_mode:geometryMode,protected_ids:[...new Set([...p.protectedIds,...p.faces.filter(f=>f.id!==target&&f.id!==donor).map(f=>f.id)])],line_locks:p.lineLocks,rules:p.rules.filter(r=>r.face_id===target||r.face_id===donor)};
  const key=JSON.stringify(payload),d=result?.key===key?result.draft:null;
  const ready=p.faces.some(f=>f.id===target)&&p.faces.some(f=>f.id===donor)&&target!==donor&&p.scale!==null&&!!p.region&&!!p.scope.trim()&&!!p.request.trim()&&!!v.scaleRef.trim()&&!!v.mobility.trim()&&[v.wall,v.max,v.step,v.shift,v.goal,v.min].every(x=>x.trim()!==""&&Number.isFinite(Number(x)))&&Number(v.wall)>=0&&Number(v.max)>0&&Number(v.step)>0&&Number(v.goal)>0&&Number(v.min)>0;
  function change(fn:()=>void){fn();p.onDraft(null);setResult(null);setError("")}

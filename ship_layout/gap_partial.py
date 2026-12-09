@@ -43,6 +43,7 @@ def edges(g):
 def identify(a,b,wall):
     if a.interiors or b.interiors:raise ValueError("Mutable rooms with holes are not supported")
     if a.intersection(b).area>EPS:raise ValueError("Source rooms overlap")
+    if len(a.exterior.coords)+len(b.exterior.coords)>2000:raise ValueError("Mutable geometry vertex budget exceeded")
     ea=list(edges(a));eb=list(edges(b))
     if len(ea)*len(eb)>100000:raise ValueError("Partition edge search budget exceeded")
     matches=[]

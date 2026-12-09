@@ -8,6 +8,7 @@ on:
       - 'ship_layout/gap_revision.py'
       - 'ship_layout/gap_partial.py'
       - 'ship_layout/gap_multi.py'
+      - 'ship_layout/gap_locks.py'
       - 'tests/test_studio_gap_multi.py'
       - 'tests/test_studio_gap_revision.py'
       - 'ship_layout/gap_evidence.py'

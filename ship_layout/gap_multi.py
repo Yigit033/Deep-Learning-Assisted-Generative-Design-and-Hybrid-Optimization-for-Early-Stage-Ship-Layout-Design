@@ -5,12 +5,13 @@ from shapely.ops import unary_union
 from .gap_revision import finite,shape,native,metrics,EPS
 from .gap_rules import txt,number,evaluate
 from .gap_partial import identify,transfer,verify
+from .gap_locks import line_guards
 MAX_COMBINATIONS=2500
 MAX_DONORS=3
 
 def search(scan,p):
     fields={"review_id","target_id","donors","scale","region","scope","request","scale_ref","target_area_m2","protected_ids","rules"}
-    if not isinstance(p,dict) or set(p)!=fields:raise ValueError("Invalid multi-partition request")
+    if not isinstance(p,dict) or not fields<=set(p) or set(p)-fields-{"line_locks"}:raise ValueError("Invalid multi-partition request")
     if not scan or scan.get("review_id")!=p["review_id"]:raise ValueError("Review expired; reload drawing")
     for k in ("scope","request","scale_ref"):
         if not txt(p[k],k,2000):raise ValueError(k+" required")
@@ -33,6 +34,7 @@ def search(scan,p):
     fs=[byid[i] for i in allids]
     if any(abs(f["z"]-fs[0]["z"])>1e-6 for f in fs):raise ValueError("All faces must share drawing plane")
     original=[shape(f,scale,origin) for f in fs[:len(ids)]];protected=[shape(f,scale,origin) for f in fs[len(ids):]]
+    protected+=line_guards(scan,p.get("line_locks",[]),scale,origin,fs[0]["z"],scope)
     if any(not scope.covers(g) for g in original):raise ValueError("All mutable rooms must be inside review region")
     if any(a.intersection(b).area>EPS for a,b in itertools.combinations(original,2)):raise ValueError("Source rooms overlap")
     a=original[0];segments=[];grids=[];mins=[];count=1
@@ -93,5 +95,20 @@ def search(scan,p):
     base={"schema":"gap-multi-draft-v1","source_sha256":scan["original_sha256"],"inspection_dxf_sha256":scan["sha256"],"review_id":scan["review_id"],"request":p,"coordinate_origin_native":origin,"meters_per_unit":scale,"grid_combinations":count,"tested_combinations":tested,"feasible_combinations":len(feasible),"pareto_count":len(frontier),"engineering_approved":False,"optimization_eligible":False,"training_eligible":False,"scale_verified":False,"not_evaluated":["physical wall construction/mobility","physical portals and escape","fire integrity","equipment/utilities","strength/stability","unknown or omitted geometry","class/statutory compliance"],"before":[{"id":i,"metrics":metrics(g),"polygon":native(g,scale,origin)} for i,g in zip(ids,original)]}
     alternatives=[]
     for cost,peak,excess,ds,gs,rows in frontier[:12]:
-        alternatives.append({"total_shift_m":cost,"max_shift_m":peak,"shifts_m":list(ds),"after":[{"id":i,"metrics":metrics(g),"polygon":native(g,scale,origin)} for i,g in zip(ids,gs)],"rule_results":rows})
+        data=overlay(original,gs)
+        alternatives.append({"total_shift_m":cost,"max_shift_m":peak,"shifts_m":list(ds),"after":[{"id":i,"metrics":metrics(g),"polygon":native(g,scale,origin)} for i,g in zip(ids,gs)],"rule_results":rows,"overlay_dxf":data,"overlay_sha256":hashlib.sha256(data.encode()).hexdigest(),"overlay_roundtrip_passed":True})
     return {**base,"status":"CONDITIONAL_DRAFTS" if alternatives else "NO_CANDIDATE_ON_TESTED_GRID","alternatives":alternatives,"pareto_truncated":len(frontier)>12}
+
+
+def overlay(before,after):
+    import ezdxf
+    doc=ezdxf.new("R2010");doc.units=6;m=doc.modelspace()
+    expected={f"{prefix}_{i:02d}":g for prefix,gs in (("BEFORE",before),("DRAFT",after)) for i,g in enumerate(gs)}
+    for layer,g in expected.items():
+        doc.layers.new(layer);m.add_lwpolyline(list(g.exterior.coords)[:-1],close=True,dxfattribs={"layer":layer})
+    out=io.StringIO();doc.write(out);data=out.getvalue()
+    reopened=ezdxf.read(io.StringIO(data));rows=list(reopened.modelspace())
+    if reopened.units!=6 or len(rows)!=len(expected) or {e.dxf.layer for e in rows}!=set(expected):raise ValueError("DXF inventory mismatch")
+    for e in rows:
+        if not e.closed or Polygon(list(e.get_points("xy"))).symmetric_difference(expected[e.dxf.layer]).area>EPS:raise ValueError("DXF geometry mismatch")
+    return data

@@ -99,3 +99,10 @@ class RevisionTests(unittest.TestCase):
         a["polygon"]["holes"]=[]
         b["polygon"]["shell"]=[[2.125,0],[5.125,0],[5.125,4],[2.125,4],[2.125,3],[3,3],[3,1],[2.125,1],[2.125,0]]
         with self.assertRaisesRegex(ValueError,"found 2"):revise(scan,p)
+
+    def test_source_line_lock(self):
+        self.scan["lines"]=[{"id":"door","z":0,"xy":[[2.4,1],[2.4,2]]}]
+        lock={"line_id":"door","clearance_m":.1,"basis":"QA only","role":"portal"}
+        self.assertEqual(revise(self.scan,{**self.p,"line_locks":[lock]})["status"],"NO_CANDIDATE_ON_TESTED_GRID")
+        with self.assertRaises(ValueError):revise(self.scan,{**self.p,"line_locks":[{**lock,"line_id":"unknown"}]})
+        with self.assertRaises(ValueError):revise(self.scan,{**self.p,"line_locks":[{**lock,"basis":""}]})

@@ -299,7 +299,7 @@ class Handler(BaseHTTPRequestHandler):
             value=self._inspect_cad(review)
             if review:
                 value["review_id"]=secrets.token_hex(16)
-                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","sha256","original_sha256")}
+                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","lines","sha256","original_sha256")}
         finally:gate.release()
         # Release the CAD slot before publishing a successful response, so a
         # sequential client can immediately begin another inspection.
