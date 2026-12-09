@@ -18,6 +18,7 @@ PRODUCT_ENTRY_POINTS = (
     "cad_import",  # launched by name as a CAD worker subprocess
     "cad_convert",
     "concept_project",
+    "studio_models",  # model installer CLI, run as python -m ship_layout.studio_models
 )
 
 # Everything the product may load. Grow it deliberately, never to silence a failure.
@@ -37,8 +38,8 @@ PRODUCT_ALLOWLIST = frozenset({
     "cad_import", "cad_convert", "cad_linework", "cad_text",
     "gap_review", "gap_evidence", "gap_rules", "gap_locks", "gap_partial",
     "gap_revision", "gap_multi",
-    # application service
-    "studio_service",
+    # application service and model installer
+    "studio_service", "studio_models",
 })
 
 

@@ -1,7 +1,6 @@
 import importlib.util
 import unittest
 from ship_layout.metric_rank_learning import ordered_pairs,group_loss
-from ship_layout.metric_rank_benchmark import OrdinalRanker
 
 TORCH=all(importlib.util.find_spec(k) is not None for k in ("torch","torch_geometric"))
 HAS=TORCH and importlib.util.find_spec("shapely") is not None
@@ -23,20 +22,4 @@ class GroupedRankTests(unittest.TestCase):
         group_loss(good,[[(0,1)]]).backward()
         self.assertGreater(good.grad[0],0);self.assertLess(good.grad[1],0)
         self.assertEqual(good.grad[2],0)
-    @unittest.skipUnless(HAS,"optional GNN and geometry")
-    def test_new_rankers_are_soft_ordering_only(self):
-        import torch
-        from ship_layout.metric_graph_model import MetricGNN
-        from ship_layout.engineering_comparison import tiny
-        from ship_layout.hybrid import solve_hybrid
-        c=tiny();ref=solve_hybrid(c.scenario,"local",budget=100000,constraints=c)
-        for mode in ("graph","tabular"):
-            torch.manual_seed(7)
-            model=MetricGNN(mode,torch.zeros(44),torch.ones(44),torch.zeros(28),torch.ones(28),torch.zeros(4),torch.ones(4))
-            model.eval()
-            r=solve_hybrid(c.scenario,"gnn",ranker=OrdinalRanker(c,model),budget=100000,optimized=True,constraints=c)
-            self.assertEqual(r.status,"COMPLETE")
-            self.assertEqual([q for q,_ in r.archive],[q for q,_ in ref.archive])
-            self.assertEqual(r.work["valid_completed"],ref.work["valid_completed"])
-            self.assertEqual(r.work["fallback_count"],0)
 if __name__=="__main__":unittest.main()

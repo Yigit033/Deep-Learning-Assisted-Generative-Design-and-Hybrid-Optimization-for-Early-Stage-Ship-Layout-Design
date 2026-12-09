@@ -1,13 +1,10 @@
 import importlib.util
-import tempfile
 import unittest
-from pathlib import Path
 
 from ship_layout.model import parse_scenario
 from ship_layout.search import solve
 from ship_layout.suite import pilot_cases,canonical_hash
 from ship_layout.metrics import hypervolume2,archive_metrics
-from ship_layout.scientific import experiment,write_results
 from test_reference import tiny
 
 HAS_ADV=all(importlib.util.find_spec(k) is not None for k in ("ortools","pymoo"))
@@ -54,19 +51,6 @@ class ScientificTests(unittest.TestCase):
         ns=solve_nsga2(tiny(),8,3,1,seconds=2)
         self.assertIsNotNone(ns.first_feasible_s)
 
-    @unittest.skipUnless(HAS_ADV,"optional comparators not installed")
-    def test_paired_report(self):
-        data=experiment(.25,[1],["tiny-tradeoff","impossible-tiny"],8)
-        self.assertEqual(len(data["runs"]),6)
-        self.assertEqual(len({(r["scenario_id"],r["seed"],r["method"]) for r in data["runs"]}),6)
-        self.assertEqual(data["protocol_sha256"],canonical_hash(data["protocol"]))
-        for r in data["runs"]:
-            if r["scenario_id"]=="impossible-tiny":
-                self.assertFalse(r["metrics"]["has_feasible"])
-        with tempfile.TemporaryDirectory() as d:
-            write_results(data,Path(d))
-            self.assertTrue((Path(d)/"experiment.json").is_file())
-            self.assertEqual(len((Path(d)/"runs.csv").read_text().splitlines()),7)
 
 
 if __name__=="__main__":

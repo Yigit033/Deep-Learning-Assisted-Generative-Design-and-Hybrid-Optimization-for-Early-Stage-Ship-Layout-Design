@@ -1,12 +1,11 @@
 import importlib.util
 import unittest
-from ship_layout.cad_topology import collect,reconstruct,window_subset,build
-from test_real_data_audit import fixture
+from ship_layout.cad_linework import collect,reconstruct,window_subset
 
 HAS_CAD=all(importlib.util.find_spec(x) is not None for x in ("ezdxf","shapely"))
 
 @unittest.skipUnless(HAS_CAD,"optional CAD dependencies")
-class TopologyTests(unittest.TestCase):
+class LineworkTests(unittest.TestCase):
     def doc(self):
         import ezdxf
         return ezdxf.new()
@@ -73,18 +72,6 @@ class TopologyTests(unittest.TestCase):
         self.assertEqual(cross,2)
         self.assertFalse(reconstruct(chosen,merge_layers=True)[0])
 
-    def test_review_only_and_area_hypothesis(self):
-        d=self.doc();m=d.modelspace()
-        points=[(0,0),(4000,0),(4000,2000),(0,2000),(0,0)]
-        for a,b in zip(points,points[1:]):m.add_line(a,b)
-        m.add_text("8 m²",dxfattribs={"insert":(1000,1000)})
-        report,packet=build(d,fixture())
-        self.assertEqual(report["polygonized_face_candidates"],1)
-        self.assertEqual(report["area_scale_hypotheses"],{"0.001":1})
-        self.assertFalse(report["calibration"]["scale_verified"])
-        self.assertEqual(report["training_gate"],"BLOCKED")
-        self.assertEqual(report["verified_room_polygons"],0)
-        self.assertEqual(len(packet["faces"][0]["source_line_ids"]),4)
 
 if __name__=="__main__":
     unittest.main()

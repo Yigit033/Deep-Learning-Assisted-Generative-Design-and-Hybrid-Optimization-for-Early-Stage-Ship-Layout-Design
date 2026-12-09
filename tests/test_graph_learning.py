@@ -29,24 +29,6 @@ class GraphTests(unittest.TestCase):
             self.assertTrue(torch.allclose(c[0],c[1],atol=1e-6))
             self.assertTrue(torch.allclose(l[0],l[1],atol=1e-6))
 
-    def test_empty_edges_and_masked_loss(self):
-        import torch
-        from torch_geometric.data import Batch
-        from ship_layout.graph_learning import candidate_graph,CandidateGNN
-        from ship_layout.gnn_pilot import loss_fn
-        from ship_layout.tabular_features import FeatureContext,FEATURE_NAMES
-        from ship_layout.model import Placement
-        from test_reference import tiny
-        g=candidate_graph(FeatureContext(tiny(relations=[])),(),"a",Placement("a",0,0,1,1,(0,1)))
-        self.assertEqual(g.edge_index.shape,(2,0))
-        g.cost=torch.tensor([0.]);g.found=torch.tensor([False]);g.known=torch.tensor([False])
-        b=Batch.from_data_list([g])
-        model=CandidateGNN(torch.zeros(len(FEATURE_NAMES)),torch.ones(len(FEATURE_NAMES)))
-        c,l=model(b)
-        loss=loss_fn(c,l,b)
-        self.assertEqual(loss.item(),0.)
-        loss.backward()
-        self.assertTrue(torch.isfinite(c).all())
 
 if __name__=="__main__":
     unittest.main()

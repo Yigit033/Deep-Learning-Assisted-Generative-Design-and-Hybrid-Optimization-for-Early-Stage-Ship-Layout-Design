@@ -16,7 +16,6 @@ on:
       - 'ship_layout/cad_text.py'
       - 'ship_layout/frozen_models.py'
       - 'ship_layout/gap_rules.py'
-      - 'ship_layout/cad_topology.py'
       - 'ship_layout/cad_convert.py'
       - 'tests/test_studio_gap_review.py'
       - 'tests/test_studio_geometry.py'

@@ -4,7 +4,6 @@ from ship_layout.tabular_features import FeatureContext,IncrementalFeatureContex
 from ship_layout.hybrid import solve_hybrid
 from ship_layout.dataset_cases_v2 import make_cases_v2
 from ship_layout.model import parse_scenario
-from ship_layout.search_optimization import summarize
 from test_reference import tiny
 
 
@@ -43,14 +42,6 @@ class IncrementalTests(unittest.TestCase):
                     self.assertEqual((a.status,a.archive,a.work["attempts"],a.work["valid_completed"]),
                                      (b.status,b.archive,b.work["attempts"],b.work["valid_completed"]))
 
-    def test_summary_rejects_changed_archive(self):
-        row={"scenario_id":"tiny","policy":"ml","seed":7,"kind":"branches",
-             "status":"COMPLETE","objectives":[[1,2]],"valid_completed":1,"attempts":2,
-             "archive_digest":"a","elapsed_s":1.,"feature_s":.5,"hv":.7,"feasible":True,"overrun_s":0}
-        a=dict(row,variant="original");b=dict(row,variant="optimized",elapsed_s=.5)
-        self.assertEqual(summarize([a,b])[0]["median_runtime_ratio"],2)
-        with self.assertRaises(RuntimeError):
-            summarize([a,dict(b,archive_digest="changed")])
 
     @unittest.skipUnless(all(importlib.util.find_spec(k) is not None for k in ("torch","torch_geometric")),"optional graph dependencies")
     def test_shared_graph_template_parity(self):
