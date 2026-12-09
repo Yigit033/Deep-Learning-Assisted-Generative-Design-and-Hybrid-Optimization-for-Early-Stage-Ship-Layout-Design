@@ -1,0 +1,104 @@
+[
+  {
+    "id": "aurora",
+    "format": "pdf",
+    "url": "https://bio.au.dk/fileadmin/aar.au.dk/Billeder/Forskning/Forskningsinfrastruktur/AURORA/1230-01-01_A_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sally_ride",
+    "format": "pdf",
+    "url": "https://scripps.ucsd.edu/system/files/2022-01/MainDeck-FirstPlatform.v2017-07-31.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "diplodus_ga",
+    "format": "pdf",
+    "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "diplodus_dwg",
+    "format": "dwg",
+    "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.dwg",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "langseth",
+    "format": "pdf",
+    "url": "https://lamont.columbia.edu/sites/lamont.columbia.edu/files/content/15105-000-01%20Langseth%20GA%20Rev-%20signed%2027Oct2015.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "atlantis_lab",
+    "format": "pdf",
+    "url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0003_Atlantis_labs_114884.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "atlantis_ga",
+    "format": "pdf",
+    "url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0001_Outbd_Profile__Dk_Plans_38610.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "rcrv",
+    "format": "pdf",
+    "url": "https://bid.oregonstate.edu/opportunity/viewFile/48752/P172794461JF%20-%20Exhibit%20C%20-%20Ship%20Drawing%20-%206096-070-001-%28L%29%20General%20Arrangement.pdf?1689873608=",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "taku",
+    "format": "pdf",
+    "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=108473",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "klahowya",
+    "format": "pdf",
+    "url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_1_Klahowya_3460-001-02_B.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "nsmv",
+    "format": "pdf",
+    "url": "https://www.maritime.dot.gov/sites/marad.dot.gov/files/docs/national-defense/office-ship-operations/rrf/2586/nsmv-general-arrangement-rev1.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "cm_brit",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/CM%20Brit%20AHTS.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "cmv_athos",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/CMV%20Athos%20-%20CMI%20Offshore%20Specifications.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "surya_alai",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Alai%20-%20Specifications%20%20GA%20Plan.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "surya_ipoh",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Ipoh%20-%20Specifications%20%20GA%20Plan.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "padas",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/Padas%20Spec.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "libaran",
+    "format": "pdf",
+    "url": "https://cmioffshore.com/vessel-specs-2019/Libaran%20spec%202.pdf",
+    "license": "unverified; no redistribution or training admission"
+  }
+]
