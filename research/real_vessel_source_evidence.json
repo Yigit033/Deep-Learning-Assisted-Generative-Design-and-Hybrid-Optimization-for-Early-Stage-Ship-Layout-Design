@@ -1,0 +1,1055 @@
+{
+  "version": "real-only-source-evidence-v1",
+  "acquisition_run": 48231967418,
+  "native_cad_run": 48232178966,
+  "approved_decks": 0,
+  "synthetic_datasets_created": 0,
+  "results": [
+    {
+      "id": "aurora",
+      "format": "pdf",
+      "url": "https://bio.au.dk/fileadmin/aar.au.dk/Billeder/Forskning/Forskningsinfrastruktur/AURORA/1230-01-01_A_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://bio.au.dk/fileadmin/aar.au.dk/Billeder/Forskning/Forskningsinfrastruktur/AURORA/1230-01-01_A_General_Arrangement.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 2523,
+          "height_pt": 1726,
+          "path_count": 31570,
+          "primitive_counts": {
+            "l": 98628,
+            "c": 3706,
+            "re": 522,
+            "qu": 235
+          },
+          "word_count": 399,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 468937,
+      "sha256": "e29da4aac0bb1532e7c243997dbc4a426b16f25934fe303810996db970b783c2"
+    },
+    {
+      "id": "sally_ride",
+      "format": "pdf",
+      "url": "https://scripps.ucsd.edu/system/files/2022-01/MainDeck-FirstPlatform.v2017-07-31.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2022-01/MainDeck-FirstPlatform.v2017-07-31.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 39672,
+          "primitive_counts": {
+            "l": 67257,
+            "c": 14294,
+            "qu": 338
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 465207,
+      "sha256": "b5b558fdc049741ebc2837b64f6c928d530aecb11bec43cb7eff0de2832677d8"
+    },
+    {
+      "id": "diplodus_ga",
+      "format": "pdf",
+      "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1684,
+          "height_pt": 2384,
+          "path_count": 23542,
+          "primitive_counts": {
+            "l": 78427,
+            "c": 4635,
+            "qu": 31,
+            "re": 123
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 359390,
+      "sha256": "935d977b23dead53ae2803dd01ee3fe1401d8537b967c66e51ec820d11b5845d"
+    },
+    {
+      "id": "diplodus_dwg",
+      "format": "dwg",
+      "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.dwg",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "dwg_signature_verified",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.dwg",
+      "dwg_version": "AC1032",
+      "bytes": 1643817,
+      "sha256": "5adf29127312064adf9dd1491cb9543447bba936354875220fbe23157cc5d390"
+    },
+    {
+      "id": "langseth",
+      "format": "pdf",
+      "url": "https://lamont.columbia.edu/sites/lamont.columbia.edu/files/content/15105-000-01%20Langseth%20GA%20Rev-%20signed%2027Oct2015.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://lamont.columbia.edu/sites/lamont.columbia.edu/files/content/15105-000-01%20Langseth%20GA%20Rev-%20signed%2027Oct2015.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 10612,
+          "primitive_counts": {
+            "l": 32319,
+            "c": 725,
+            "re": 57,
+            "qu": 54
+          },
+          "word_count": 3,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 24398,
+          "primitive_counts": {
+            "l": 64014,
+            "c": 984,
+            "qu": 120,
+            "re": 119
+          },
+          "word_count": 3,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 13672,
+          "primitive_counts": {
+            "l": 36476,
+            "c": 918,
+            "re": 110,
+            "qu": 68
+          },
+          "word_count": 3,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 7108,
+          "primitive_counts": {
+            "l": 25209,
+            "c": 703,
+            "qu": 91,
+            "re": 54
+          },
+          "word_count": 3,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 944360,
+      "sha256": "aa6d426bb394c43ed4dc9d13ba87281fc86e015a70efe1413859cdde8c592908"
+    },
+    {
+      "id": "atlantis_lab",
+      "format": "pdf",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0003_Atlantis_labs_114884.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0003_Atlantis_labs_114884.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 791.9995727539062,
+          "height_pt": 228.05099487304688,
+          "path_count": 10854,
+          "primitive_counts": {
+            "l": 35235,
+            "qu": 10,
+            "re": 45
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 3458,
+          "primitive_counts": {
+            "l": 37192,
+            "re": 133,
+            "qu": 6
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 4396,
+          "primitive_counts": {
+            "l": 49274,
+            "re": 190,
+            "qu": 6
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 3881,
+          "primitive_counts": {
+            "re": 188,
+            "l": 38386,
+            "qu": 6
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 434.2432861328125,
+          "path_count": 5879,
+          "primitive_counts": {
+            "re": 242,
+            "l": 50600,
+            "qu": 13
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 4324,
+          "primitive_counts": {
+            "l": 40361,
+            "re": 83,
+            "qu": 9
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 4206,
+          "primitive_counts": {
+            "l": 34637,
+            "re": 102,
+            "qu": 4
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 931310,
+      "sha256": "98d9ca00d6cd7d3397a068944c5b06ef355c1e54349ce195893e39975e081357"
+    },
+    {
+      "id": "atlantis_ga",
+      "format": "pdf",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0001_Outbd_Profile__Dk_Plans_38610.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/01/SAT0001_Outbd_Profile__Dk_Plans_38610.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 1224,
+          "path_count": 32423,
+          "primitive_counts": {
+            "l": 216836,
+            "qu": 71,
+            "re": 353
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 588712,
+      "sha256": "2d0696ddafb2a6bf34c708cf913c26ac962e13679a03e16e5e47d5a571873ad6"
+    },
+    {
+      "id": "rcrv",
+      "format": "pdf",
+      "url": "https://bid.oregonstate.edu/opportunity/viewFile/48752/P172794461JF%20-%20Exhibit%20C%20-%20Ship%20Drawing%20-%206096-070-001-%28L%29%20General%20Arrangement.pdf?1689873608=",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "taku",
+      "format": "pdf",
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=108473",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=108473",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1532,
+          "primitive_counts": {
+            "c": 735,
+            "l": 31191,
+            "qu": 126,
+            "re": 138
+          },
+          "word_count": 10,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1560,
+          "primitive_counts": {
+            "l": 49889,
+            "c": 1395,
+            "re": 67,
+            "qu": 92
+          },
+          "word_count": 4,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1637,
+          "primitive_counts": {
+            "l": 31250,
+            "c": 1109,
+            "qu": 89,
+            "re": 85
+          },
+          "word_count": 4,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1747,
+          "primitive_counts": {
+            "l": 56879,
+            "c": 1921,
+            "re": 620,
+            "qu": 66
+          },
+          "word_count": 4,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1576,
+          "primitive_counts": {
+            "c": 814,
+            "l": 25094,
+            "qu": 32,
+            "re": 56
+          },
+          "word_count": 4,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 1633,
+          "primitive_counts": {
+            "l": 32814,
+            "c": 517,
+            "qu": 7,
+            "re": 131
+          },
+          "word_count": 4,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 1329213,
+      "sha256": "1ad7e848113a20585fed94f09d069c3bbd536e9a8baaae35992ba3ee12f13ac4"
+    },
+    {
+      "id": "klahowya",
+      "format": "pdf",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_1_Klahowya_3460-001-02_B.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_1_Klahowya_3460-001-02_B.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1180.800048828125,
+          "height_pt": 771.8400268554688,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 1180.800048828125,
+          "height_pt": 771.8400268554688,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 1180.800048828125,
+          "height_pt": 771.8400268554688,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 4,
+          "width_pt": 1180.800048828125,
+          "height_pt": 771.8400268554688,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 334277,
+      "sha256": "a61a77d42f87d63fac5c99eb8b2bdb730134c861067d6e207e0bbe1d09fd381d"
+    },
+    {
+      "id": "nsmv",
+      "format": "pdf",
+      "url": "https://www.maritime.dot.gov/sites/marad.dot.gov/files/docs/national-defense/office-ship-operations/rrf/2586/nsmv-general-arrangement-rev1.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "cm_brit",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/CM%20Brit%20AHTS.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/CM%20Brit%20AHTS.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 12,
+          "primitive_counts": {
+            "c": 466,
+            "l": 4,
+            "re": 1
+          },
+          "word_count": 686,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 13,
+          "embedded_image_count": 2
+        }
+      ],
+      "bytes": 1260875,
+      "sha256": "8b1aeea9573e3be6decc40de62e42d5c5d81271cfbb776eb32161bba41bf5e45"
+    },
+    {
+      "id": "cmv_athos",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/CMV%20Athos%20-%20CMI%20Offshore%20Specifications.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/CMV%20Athos%20-%20CMI%20Offshore%20Specifications.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 12,
+          "primitive_counts": {
+            "c": 466,
+            "l": 4,
+            "re": 1
+          },
+          "word_count": 821,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 595.2755737304688,
+          "height_pt": 841.8897705078125,
+          "path_count": 19536,
+          "primitive_counts": {
+            "l": 252973,
+            "c": 6748,
+            "qu": 4068,
+            "re": 734
+          },
+          "word_count": 0,
+          "embedded_image_count": 54
+        }
+      ],
+      "bytes": 1210516,
+      "sha256": "a95e64a0d8d7fd6cc52d2311f1afcc21440bb3a1c6b7b95a12f5cd5bf8c087cd"
+    },
+    {
+      "id": "surya_alai",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Alai%20-%20Specifications%20%20GA%20Plan.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Alai%20-%20Specifications%20%20GA%20Plan.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 7,
+          "primitive_counts": {
+            "re": 5,
+            "l": 2
+          },
+          "word_count": 645,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 2,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 591610,
+      "sha256": "0ed4fdbe951cb165d84cffb131ab3fd79b87f7fe9dab669d37e3f9e3b3b971cf"
+    },
+    {
+      "id": "surya_ipoh",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Ipoh%20-%20Specifications%20%20GA%20Plan.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/Surya%20Ipoh%20-%20Specifications%20%20GA%20Plan.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 6,
+          "primitive_counts": {
+            "re": 4,
+            "l": 2
+          },
+          "word_count": 640,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 2,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 581658,
+      "sha256": "9d02e37be07ed002868c236c1f1ca9ee16a99f42ad28c16410003ac2b647bbe6"
+    },
+    {
+      "id": "padas",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/Padas%20Spec.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/Padas%20Spec.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.4400024414062,
+          "height_pt": 842.4000244140625,
+          "path_count": 6,
+          "primitive_counts": {
+            "re": 4,
+            "l": 2
+          },
+          "word_count": 33,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 2,
+          "width_pt": 595.4400024414062,
+          "height_pt": 842.4000244140625,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 998119,
+      "sha256": "4e9d879e74d6ee3fc9ef4d807fb183902e1046bdaa82f40c456fd7cb8cb2744d"
+    },
+    {
+      "id": "libaran",
+      "format": "pdf",
+      "url": "https://cmioffshore.com/vessel-specs-2019/Libaran%20spec%202.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://cmioffshore.com/vessel-specs-2019/Libaran%20spec%202.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 12,
+          "primitive_counts": {
+            "c": 466,
+            "l": 4,
+            "re": 1
+          },
+          "word_count": 449,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 828,
+          "height_pt": 583.2000122070312,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 2231401,
+      "sha256": "deeee7da10c5549c3099ab16be47d5c9f7acdb03a917d9079c9c8a62e0a0dcd6"
+    },
+    {
+      "id": "meteor_ga",
+      "format": "pdf",
+      "url": "https://www.ldf.uni-hamburg.de/meteor/meteor-dokumente/meteor-generalplan.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "merian_ga",
+      "format": "pdf",
+      "url": "https://www.ldf.uni-hamburg.de/en/merian/technisches/dokumente-tech-merian/generalplan-merian.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "discovery_umt",
+      "format": "pdf",
+      "url": "https://pppl.umt.edu.my/wp-content/uploads/2022/09/RV-Discovery.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://pppl.umt.edu.my/wp-content/uploads/2022/09/RV-Discovery.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1190.52001953125,
+          "height_pt": 841.6799926757812,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 672402,
+      "sha256": "c6bb4fe8db132e08a1b3ac18767639984589e33e188df696291cb6f3875bab96"
+    },
+    {
+      "id": "laurence_gould",
+      "format": "pdf",
+      "url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_01_02.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_01_02.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 15917,
+          "primitive_counts": {
+            "re": 5,
+            "l": 32612,
+            "qu": 468
+          },
+          "word_count": 178,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 185492,
+      "sha256": "2d81bc7577d09542598b506486d895d8324a0f6f042c8ccefd824c6f775b4625"
+    },
+    {
+      "id": "hos_warrior",
+      "format": "pdf",
+      "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warrior_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hos_warland",
+      "format": "pdf",
+      "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warland_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hos_achiever",
+      "format": "pdf",
+      "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Achiever_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hos_savage",
+      "format": "pdf",
+      "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Savage_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "hos_brass_ring",
+      "format": "pdf",
+      "url": "https://video.hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Brass_Ring_General_Arrangement.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'video.hornbeckoffshore.com'. (_ssl.c:1011)>"
+    },
+    {
+      "id": "hyak",
+      "format": "pdf",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_12_Hyak_8201-700-100-05_A.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_12_Hyak_8201-700-100-05_A.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 5148,
+          "primitive_counts": {
+            "l": 21143,
+            "qu": 99,
+            "c": 224
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1584,
+          "height_pt": 2592,
+          "path_count": 73527,
+          "primitive_counts": {
+            "l": 334433,
+            "c": 7075,
+            "qu": 259
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 1646990,
+      "sha256": "195681c65986f447a9b912e08d5f5c466a6a8da146a273664031cbe8a5aec0fe"
+    },
+    {
+      "id": "sanco_sword",
+      "format": "pdf",
+      "url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/69273adc5c52f814965f1cac/1764178652647/MV%2BSanco%2BSword.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/69273adc5c52f814965f1cac/1764178652647/MV%2BSanco%2BSword.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 162,
+          "primitive_counts": {
+            "re": 1,
+            "l": 161
+          },
+          "word_count": 141,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 842.0399780273438,
+          "path_count": 1412,
+          "primitive_counts": {
+            "re": 1412
+          },
+          "word_count": 864,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3200073242188,
+          "height_pt": 842.0399780273438,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 20,
+          "embedded_image_count": 3
+        }
+      ],
+      "bytes": 1405033,
+      "sha256": "a60df1223eee01d91f34dddf8b2b85837ff40aa1600a2ec2377fa28388aa55c6"
+    },
+    {
+      "id": "sanco_swift",
+      "format": "pdf",
+      "url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/643fd3a94fefeb58419ec234/1747392395507/MV%2BSanco%2BSwift%2BTechnical%2BSpecification.pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/643fd3a94fefeb58419ec234/1747392395507/MV%2BSanco%2BSwift%2BTechnical%2BSpecification.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 179,
+          "primitive_counts": {
+            "l": 178,
+            "re": 1
+          },
+          "word_count": 145,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 1544,
+          "primitive_counts": {
+            "re": 1544
+          },
+          "word_count": 857,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 22,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 22,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 5,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 171,
+          "primitive_counts": {
+            "re": 171
+          },
+          "word_count": 146,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 6,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 25,
+          "embedded_image_count": 2
+        }
+      ],
+      "bytes": 928154,
+      "sha256": "4ba018bff8a8376a801329e1c2e10865b248c1807efdfc4732bbccdbf66213c6"
+    }
+  ],
+  "native_cad": {
+    "source": "diplodus_dwg",
+    "raw_sha256": "5adf29127312064adf9dd1491cb9543447bba936354875220fbe23157cc5d390",
+    "source_bytes": 1643817,
+    "converter": "LibreDWG 0.15 official win64 release",
+    "converted_sha256": "dd793b00c370c53164dd09ae5f0a493dad12ec88659d5e695952d2f2c4ce2b9c",
+    "dxf_version": "AC1032",
+    "insunits": 0,
+    "modelspace_entities": 21879,
+    "entity_types": {
+      "LINE": 17149,
+      "ARC": 4053,
+      "CIRCLE": 371,
+      "POINT": 46,
+      "SOLID": 14,
+      "TEXT": 76,
+      "ELLIPSE": 11,
+      "SPLINE": 4,
+      "MTEXT": 2,
+      "INSERT": 30,
+      "HATCH": 1,
+      "LWPOLYLINE": 118,
+      "POLYLINE": 4
+    },
+    "layer_count": 40,
+    "named_blocks": 14,
+    "named_block_entities": 1131,
+    "block_entity_types": {
+      "ARC": 172,
+      "LINE": 522,
+      "HATCH": 58,
+      "SPLINE": 102,
+      "LWPOLYLINE": 182,
+      "MTEXT": 5,
+      "TEXT": 19,
+      "ATTDEF": 15,
+      "CIRCLE": 29,
+      "POLYLINE": 13,
+      "INSERT": 12,
+      "OLE2FRAME": 1,
+      "ELLIPSE": 1
+    },
+    "insert_count": 30,
+    "layout_counts": {
+      "Layout1": 2,
+      "Model": 21879
+    },
+    "audit_errors": 0,
+    "audit_fixes": 71,
+    "training_eligible": false,
+    "optimization_eligible": false,
+    "synthetic_generated": 0
+  }
+}
