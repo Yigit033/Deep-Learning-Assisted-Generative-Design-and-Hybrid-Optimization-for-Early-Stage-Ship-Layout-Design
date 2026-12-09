@@ -1,7 +1,7 @@
 {
-  "version": "real-only-source-evidence-v2",
-  "acquisition_run": 48233013055,
-  "native_cad_run": 48233013224,
+  "version": "real-only-source-evidence-v3",
+  "acquisition_run": 48234078411,
+  "native_cad_run": 48234078377,
   "approved_decks": 0,
   "synthetic_datasets_created": 0,
   "results": [
@@ -784,7 +784,9 @@
       "acquisition": "failed",
       "training_eligible": false,
       "optimization_eligible": false,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "http_status": 202,
+      "resolved_url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warrior_General_Arrangement.pdf",
+      "error": "ValueError: missing PDF signature"
     },
     {
       "id": "hos_warland",
@@ -794,7 +796,9 @@
       "acquisition": "failed",
       "training_eligible": false,
       "optimization_eligible": false,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "http_status": 202,
+      "resolved_url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warland_General_Arrangement.pdf",
+      "error": "ValueError: missing PDF signature"
     },
     {
       "id": "hos_achiever",
@@ -804,7 +808,9 @@
       "acquisition": "failed",
       "training_eligible": false,
       "optimization_eligible": false,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "http_status": 202,
+      "resolved_url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Achiever_General_Arrangement.pdf",
+      "error": "ValueError: missing PDF signature"
     },
     {
       "id": "hos_savage",
@@ -814,7 +820,9 @@
       "acquisition": "failed",
       "training_eligible": false,
       "optimization_eligible": false,
-      "error": "HTTPError: HTTP Error 404: Not Found"
+      "http_status": 202,
+      "resolved_url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Savage_General_Arrangement.pdf",
+      "error": "ValueError: missing PDF signature"
     },
     {
       "id": "hos_brass_ring",
@@ -1197,12 +1205,136 @@
       "sha256": "4a0582424565ecde5c618ab7d8019e754dcc6614db1ad26c5453b9bc165c1609"
     },
     {
+      "id": "mho_balder",
+      "url": "https://mho-co.dk/wp-content/uploads/2024/02/MHO-Balder-spec.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://mho-co.dk/wp-content/uploads/2024/02/MHO-Balder-spec.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 261,
+          "embedded_image_count": 99
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 5,
+          "primitive_counts": {
+            "re": 5
+          },
+          "word_count": 264,
+          "embedded_image_count": 93
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 30,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 1514534,
+      "sha256": "2c7d1975dec0dbc32854697919594b2475e935d06bf98acfda6da885c49a6b97"
+    },
+    {
+      "id": "neil_armstrong",
+      "url": "https://www.whoi.edu/cruiseplanning/files/1515427271937_13222_AR-26_PEACH_deck_plan_for_WHOI_gear.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/cruiseplanning/files/1515427271937_13222_AR-26_PEACH_deck_plan_for_WHOI_gear.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 36029,
+          "primitive_counts": {
+            "l": 42337,
+            "c": 11134,
+            "qu": 159,
+            "re": 7
+          },
+          "word_count": 128,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 401425,
+      "sha256": "bf163e3fa073fde11e985625ec3f85f60cfa2b425bc6110b0c6990dc4fc199da"
+    },
+    {
+      "id": "diplodus_lines_pdf",
+      "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.pdf",
+      "format": "pdf",
+      "kind": "auxiliary_geometry_candidate",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1684,
+          "height_pt": 1191,
+          "path_count": 6781,
+          "primitive_counts": {
+            "l": 48263,
+            "c": 4033,
+            "qu": 1,
+            "re": 111
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 243759,
+      "sha256": "7aa22e3e23f55659b0bba444fe8ce38029dcacdda7550fae94793c1acd2e8a00"
+    },
+    {
+      "id": "diplodus_lines_dwg",
+      "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.dwg",
+      "format": "dwg",
+      "kind": "auxiliary_geometry_candidate",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "dwg_signature_verified",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.dwg",
+      "dwg_version": "AC1032",
+      "bytes": 631302,
+      "sha256": "86a22c183599ea32e56f798f3932fb73891a2a6dfce2503b845abd59256b828e"
+    },
+    {
       "id": "bourbon_psv_1",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-ruby-p105.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1239,9 +1371,9 @@
       "id": "bourbon_psv_2",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-ruby-p105%20%281%29.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1278,9 +1410,9 @@
       "id": "bourbon_psv_3",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-diamond-4850-t.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1317,9 +1449,9 @@
       "id": "bourbon_psv_4",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-mistral.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1357,9 +1489,9 @@
       "id": "bourbon_psv_5",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/calm.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1398,9 +1530,9 @@
       "id": "bourbon_psv_6",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/rainbow.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1439,9 +1571,9 @@
       "id": "bourbon_psv_7",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-monsoon.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1479,9 +1611,9 @@
       "id": "bourbon_psv_8",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-front.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1521,9 +1653,9 @@
       "id": "bourbon_psv_9",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv_bourbon_clear.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1562,9 +1694,9 @@
       "id": "bourbon_psv_10",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2026-10/psv-bourbon-explorer-500-series_0.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1640,9 +1772,9 @@
       "id": "bourbon_psv_11",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-hamelin.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1682,9 +1814,9 @@
       "id": "bourbon_psv_12",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/3-psv-bahtera-hamos_2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1723,9 +1855,9 @@
       "id": "bourbon_psv_13",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-himalya.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1765,9 +1897,9 @@
       "id": "bourbon_psv_14",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/hera.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1808,9 +1940,9 @@
       "id": "bourbon_psv_15",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-hector-3230-t-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1849,9 +1981,9 @@
       "id": "bourbon_psv_16",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-hestia-3230-t-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1890,9 +2022,9 @@
       "id": "bourbon_psv_17",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-helios-3230-t-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1931,9 +2063,9 @@
       "id": "bourbon_psv_18",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-hermes-3230-t-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -1974,9 +2106,9 @@
       "id": "bourbon_psv_19",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-homere-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2016,9 +2148,9 @@
       "id": "bourbon_psv_20",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-horus-2890-t.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2059,9 +2191,9 @@
       "id": "bourbon_psv_21",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/Liberty%20150.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2156,9 +2288,9 @@
       "id": "bourbon_psv_22",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-liberty-100-1509-t-dp2_0.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2198,9 +2330,9 @@
       "id": "bourbon_psv_23",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2026-10/BEN%20NEVIS%20Technical%20data%20sheet_0.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2288,9 +2420,9 @@
       "id": "delaware_sharp_1",
       "url": "https://www.udel.edu/content/dam/udelImages/ceoe/documents/marine-operations/rvSharp-DryLab.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2317,9 +2449,9 @@
       "id": "delaware_sharp_2",
       "url": "https://www.udel.edu/content/dam/udelImages/ceoe/documents/marine-operations/rvSharp-WetLab.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2346,9 +2478,9 @@
       "id": "delaware_sharp_3",
       "url": "https://www.udel.edu/content/dam/udelImages/ceoe/documents/marine-operations/rvSharp-Profile.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2375,9 +2507,9 @@
       "id": "sproul_1",
       "url": "https://scripps.ucsd.edu/system/files/2020-08/01_level.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2405,9 +2537,9 @@
       "id": "sproul_2",
       "url": "https://scripps.ucsd.edu/system/files/2020-08/02_level.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2435,9 +2567,9 @@
       "id": "sproul_3",
       "url": "https://scripps.ucsd.edu/system/files/2020-08/hold_0.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2461,9 +2593,9 @@
       "id": "sproul_4",
       "url": "https://scripps.ucsd.edu/system/files/2020-08/outboard_profile.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2491,9 +2623,9 @@
       "id": "sproul_5",
       "url": "https://scripps.ucsd.edu/system/files/2020-08/ls_maindeck.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2512,23 +2644,792 @@
       ],
       "bytes": 25669,
       "sha256": "744b91935bbf3de61ae48853b33d2bde71254fd3773300cfd401014af6bf51d1"
+    },
+    {
+      "id": "ipma_diplodus_aux_1",
+      "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.pdf",
+      "format": "pdf",
+      "kind": "auxiliary_geometry_candidate",
+      "index_url": "https://www.ipma.pt/en/navios/diplodus/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1684,
+          "height_pt": 1191,
+          "path_count": 9971,
+          "primitive_counts": {
+            "l": 43877,
+            "c": 2636,
+            "re": 93
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 228034,
+      "sha256": "8a401bc7587fa38023d201c3c15a6b9f969abfd7b45a5d41c745c86df7e5eb4f"
+    },
+    {
+      "id": "ipma_diplodus_aux_2",
+      "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.dwg",
+      "format": "dwg",
+      "kind": "auxiliary_geometry_candidate",
+      "index_url": "https://www.ipma.pt/en/navios/diplodus/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "dwg_signature_verified",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.dwg",
+      "dwg_version": "AC1032",
+      "bytes": 2924082,
+      "sha256": "adb7008c80d049a788241c8ddcfd4847cb0be84b2c9efd56d94335fe77a0f003"
+    },
+    {
+      "id": "ipma_mario_ruivo_1",
+      "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/Arranjo_Geral_Mario-Ruivo.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://www.ipma.pt/pt/navios/mario-ruivo/index.jsp?print=true",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/Arranjo_Geral_Mario-Ruivo.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1684,
+          "height_pt": 2384,
+          "path_count": 203586,
+          "primitive_counts": {
+            "l": 376197,
+            "c": 6295,
+            "re": 1840,
+            "qu": 2121
+          },
+          "word_count": 0,
+          "embedded_image_count": 114
+        }
+      ],
+      "bytes": 1591327,
+      "sha256": "3da408c328e33650247e2fca7df4a9d48b9258e6d06f7c7185d28cb94cce3b09"
+    },
+    {
+      "id": "botruc_fleet_1",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-specs.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-specs.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 611,
+          "height_pt": 789,
+          "path_count": 51,
+          "primitive_counts": {
+            "re": 51
+          },
+          "word_count": 538,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 793,
+          "height_pt": 616,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 26,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 356959,
+      "sha256": "3df5082de2f083be702a92f504bb8177d01b1510cbb584133e32d90354606544"
+    },
+    {
+      "id": "botruc_fleet_2",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-general-arrangement.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-general-arrangement.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 135507,
+      "sha256": "d521527562177fbdadff5e9537b8dd5ff505085878a83d2f4b325c675f793f4f"
+    },
+    {
+      "id": "botruc_fleet_3",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/2512667-S02_C-TRUC_7_DECK_TIE_DOWNS.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/2512667-S02_C-TRUC_7_DECK_TIE_DOWNS.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 2592,
+          "height_pt": 1728,
+          "path_count": 2782,
+          "primitive_counts": {
+            "l": 22289,
+            "re": 12,
+            "qu": 71
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 87677,
+      "sha256": "b2f9442c69db995447d7473c9f21ec4cea069e721a849e3bcbeef96fa357b4ad"
+    },
+    {
+      "id": "botruc_fleet_4",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-specs-v2.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-specs-v2.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 783,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 207634,
+      "sha256": "f5fbbe8d408abf18209a6baa573397f8d5e7c50e692665a8573301aef73574ef"
+    },
+    {
+      "id": "botruc_fleet_5",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-10-general-arrangement.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-10-general-arrangement.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 2592,
+          "height_pt": 1728,
+          "path_count": 13220,
+          "primitive_counts": {
+            "l": 31019,
+            "re": 16,
+            "c": 634,
+            "qu": 204
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 131680,
+      "sha256": "52887578ac110fe033467e6b9c06e164b7c51904f533cb34374731b0db692801"
+    },
+    {
+      "id": "botruc_fleet_6",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-10-specs.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-10-specs.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.239990234375,
+          "height_pt": 785.1599731445312,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 9,
+            "l": 1
+          },
+          "word_count": 246,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 155995,
+      "sha256": "00546b8085c27b779149dd4ad9eff2a9301c58466c6e84dbb6d87ea805e4169e"
+    },
+    {
+      "id": "botruc_fleet_7",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-38-specs.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-38-specs.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1912,
+          "primitive_counts": {
+            "re": 1912
+          },
+          "word_count": 526,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 7,
+          "embedded_image_count": 5
+        }
+      ],
+      "bytes": 248911,
+      "sha256": "59d352b537bfe67ad20be00894339dc41accc77cea72a58d103c3250c4d40bb5"
+    },
+    {
+      "id": "botruc_fleet_8",
+      "url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-39-specs.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://botruc.com/fleet/",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-39-specs.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1870,
+          "primitive_counts": {
+            "re": 1870
+          },
+          "word_count": 537,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 11,
+          "embedded_image_count": 5
+        }
+      ],
+      "bytes": 248343,
+      "sha256": "90dd8120de17e608a381edfe2efc91852a2a6d950efd20496ff17680d97c9ac0"
+    },
+    {
+      "id": "clt_fleet_1",
+      "url": "https://www.clt-marine.com/_files/ugd/d82179_927f11f793a24c72a8ae26b981034537.pdf?index=true",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://53e730bb-4b09-440c-bc09-5087535d91b6.filesusr.com/ugd/d82179_927f11f793a24c72a8ae26b981034537.pdf?index=true",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1728,
+          "height_pt": 2592,
+          "path_count": 161232,
+          "primitive_counts": {
+            "l": 310187,
+            "c": 1900,
+            "qu": 320
+          },
+          "word_count": 223,
+          "embedded_image_count": 12
+        }
+      ],
+      "bytes": 1110274,
+      "sha256": "a34af37862f974d13b6d5b8fc76ffecfa2ec52d18783238a51430e7a7519daad"
+    },
+    {
+      "id": "clt_fleet_2",
+      "url": "https://www.clt-marine.com/_files/ugd/d82179_a3177db39112430a9199f6223daa03ae.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://53e730bb-4b09-440c-bc09-5087535d91b6.filesusr.com/ugd/d82179_a3177db39112430a9199f6223daa03ae.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 16465,
+          "primitive_counts": {
+            "l": 32507,
+            "c": 372,
+            "re": 52,
+            "qu": 14
+          },
+          "word_count": 34,
+          "embedded_image_count": 23
+        }
+      ],
+      "bytes": 295906,
+      "sha256": "918e65299e11f915fcddc5416279a7e75ca3caa8734fbe768290efbc502b9844"
+    },
+    {
+      "id": "clt_fleet_3",
+      "url": "https://www.clt-marine.com/_files/ugd/d82179_98667513a1984af7837c7550a61c2b26.pdf?index=true",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://53e730bb-4b09-440c-bc09-5087535d91b6.filesusr.com/ugd/d82179_98667513a1984af7837c7550a61c2b26.pdf?index=true",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 665.3389892578125,
+          "height_pt": 861.0609741210938,
+          "path_count": 32,
+          "primitive_counts": {
+            "l": 32
+          },
+          "word_count": 537,
+          "embedded_image_count": 5
+        }
+      ],
+      "bytes": 243006,
+      "sha256": "7445e73ae677f3da2245455c5479ffcc856d9477ec342b7fc886e201a28921c0"
+    },
+    {
+      "id": "clt_fleet_4",
+      "url": "https://www.clt-marine.com/_files/ugd/d82179_1430f903096f4bdba1fd9be353b0ba6a.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://53e730bb-4b09-440c-bc09-5087535d91b6.filesusr.com/ugd/d82179_1430f903096f4bdba1fd9be353b0ba6a.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 888,
+          "primitive_counts": {
+            "re": 888
+          },
+          "word_count": 489,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 139413,
+      "sha256": "e225142b5965f5ca689f95af035d95bcf22f56e443c53e743e452134ed5dbfdf"
+    },
+    {
+      "id": "clt_fleet_5",
+      "url": "https://www.clt-marine.com/_files/ugd/d82179_ed1c70b265164e8d828e2be0970b87fd.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://53e730bb-4b09-440c-bc09-5087535d91b6.filesusr.com/ugd/d82179_ed1c70b265164e8d828e2be0970b87fd.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 371,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 144961,
+      "sha256": "e4513d9b822133b67ced18f09fe76f2239880892b356c3fcfaddc1422ef23478"
+    },
+    {
+      "id": "clt_fleet_6",
+      "url": "https://www.clt-marine.com/_files/ugd/f91b85_b1a99846039d48bfb82303cb4132e4e7.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.clt-marine.com/vessels",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.clt-marine.com/_files/ugd/f91b85_b1a99846039d48bfb82303cb4132e4e7.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 62,
+          "primitive_counts": {
+            "l": 3806,
+            "c": 5645,
+            "re": 48
+          },
+          "word_count": 135,
+          "embedded_image_count": 5
+        }
+      ],
+      "bytes": 1968880,
+      "sha256": "8e1d5a4db163c1b62de0f359b0881d5f1d77542e8f4b30d0e7662be98d8ecdfd"
+    },
+    {
+      "id": "bourbon_horizon_1",
+      "url": "https://www.bourbonhorizon.no/s/Redegjrelse-aktsomhetsvurderinger-2026.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/6a2927471d2f4a3194c8c2e1/1781081927032/Redegj%C3%B8relse+-+aktsomhetsvurderinger+2026+.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 311,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 221,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 3,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 454,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 4,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 191,
+          "embedded_image_count": 2
+        }
+      ],
+      "bytes": 387376,
+      "sha256": "f01bd00ef0b96bbe8f0b5881bc57f59b9f45c8956354fc586e5f017544afc6b8"
+    },
+    {
+      "id": "bourbon_horizon_2",
+      "url": "https://www.bourbonhorizon.no/s/psv_bourbon_clear.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/68663c73f30d88179afc36df/1751530615244/psv_bourbon_clear.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 212042,
+          "primitive_counts": {
+            "re": 1721,
+            "l": 315492,
+            "qu": 474
+          },
+          "word_count": 120,
+          "embedded_image_count": 34
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 14
+          },
+          "word_count": 8,
+          "embedded_image_count": 134
+        }
+      ],
+      "bytes": 2774737,
+      "sha256": "b190f66287fde2d4eec5e0be1bd2b8f685b648b57cbeb154409c83840eb50c0a"
+    },
+    {
+      "id": "bourbon_horizon_3",
+      "url": "https://www.bourbonhorizon.no/s/psv-bourbon-mistral.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/68663e1473e6d86250e57edb/1751531030422/psv-bourbon-mistral.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 2,
+            "l": 1
+          },
+          "word_count": 84,
+          "embedded_image_count": 41
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 14
+          },
+          "word_count": 3,
+          "embedded_image_count": 110
+        }
+      ],
+      "bytes": 1068716,
+      "sha256": "af61310cc82b53200af9c40dce6618e9d383445518de02de2c26189f27999822"
+    },
+    {
+      "id": "bourbon_horizon_4",
+      "url": "https://www.bourbonhorizon.no/s/psv-bourbon-monsoon.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/68663fe2a8090f3666681fc9/1751531491599/psv-bourbon-monsoon.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 2,
+            "l": 1
+          },
+          "word_count": 84,
+          "embedded_image_count": 41
+        },
+        {
+          "page": 2,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 14
+          },
+          "word_count": 3,
+          "embedded_image_count": 110
+        }
+      ],
+      "bytes": 1070501,
+      "sha256": "bf47cdc5ff52e6aaa42a57b7f2257db9b32cb2a8b63e11ade2ec6bdcc5c1d9d5"
+    },
+    {
+      "id": "bourbon_horizon_5",
+      "url": "https://www.bourbonhorizon.no/s/bourbon-topaz-4925-t-dwt-dp2.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/686642eb7cc5ee636694ce50/1751532268250/bourbon-topaz-4925-t-dwt-dp2.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 112910,
+          "primitive_counts": {
+            "re": 34334,
+            "l": 131388,
+            "c": 889,
+            "qu": 937
+          },
+          "word_count": 128,
+          "embedded_image_count": 7
+        },
+        {
+          "page": 2,
+          "width_pt": 595,
+          "height_pt": 842,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 18
+          },
+          "word_count": 336,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 628396,
+      "sha256": "27426a964e458722240b8b619f4f86ed2504c9e20c528b9962806ae7636cea7b"
+    },
+    {
+      "id": "bourbon_horizon_6",
+      "url": "https://www.bourbonhorizon.no/s/Sapphire_brochure.pdf",
+      "format": "pdf",
+      "kind": "fleet_specification_candidate",
+      "index_url": "https://www.bourbonhorizon.no/fleet",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://static1.squarespace.com/static/66cc547128c912311524343f/t/686652d9e5138d4ce952e4fb/1751536349012/Sapphire_brochure.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1191,
+          "height_pt": 842,
+          "path_count": 141,
+          "primitive_counts": {
+            "re": 41,
+            "c": 704,
+            "l": 588
+          },
+          "word_count": 214,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 1191,
+          "height_pt": 842,
+          "path_count": 28,
+          "primitive_counts": {
+            "re": 11,
+            "l": 17
+          },
+          "word_count": 958,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 2351293,
+      "sha256": "17ea4afd3f98a21b4bced8d243995c94cb81acf6fe082258929ff4a68d6aaf0c"
     }
   ],
   "indexes": [
     {
       "id": "bourbon_psv",
       "url": "https://www.bourbonoffshore.com/en/fleet/PSV",
-      "added": 23
+      "added": 0
     },
     {
       "id": "delaware_sharp",
       "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-      "added": 3
+      "added": 0
     },
     {
       "id": "sproul",
       "url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
-      "added": 5
+      "added": 0
     },
     {
       "id": "atlantic_explorer",
@@ -2551,12 +3452,59 @@
       "id": "merian",
       "url": "https://www.ldf.uni-hamburg.de/merian/technisches.html",
       "added": 0
+    },
+    {
+      "id": "ipma_diplodus_aux",
+      "url": "https://www.ipma.pt/en/navios/diplodus/",
+      "added": 2
+    },
+    {
+      "id": "ipma_mario_ruivo",
+      "url": "https://www.ipma.pt/pt/navios/mario-ruivo/index.jsp?print=true",
+      "added": 1
+    },
+    {
+      "id": "botruc_fleet",
+      "url": "https://botruc.com/fleet/",
+      "added": 8
+    },
+    {
+      "id": "clt_fleet",
+      "url": "https://www.clt-marine.com/vessels",
+      "added": 6
+    },
+    {
+      "id": "bourbon_horizon",
+      "url": "https://www.bourbonhorizon.no/fleet",
+      "added": 6
+    },
+    {
+      "id": "mho_fleet",
+      "url": "https://mho-co.dk/fleet/",
+      "added": 0,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     }
   ],
   "duplicate_hash_groups": {
+    "27426a964e458722240b8b619f4f86ed2504c9e20c528b9962806ae7636cea7b": [
+      "bourbon_topaz",
+      "bourbon_horizon_5"
+    ],
     "847e8978e9a3d0216450dfd01bfad697169ff97199b48ab8321a62d72fff23ab": [
       "bourbon_psv_1",
       "bourbon_psv_2"
+    ],
+    "af61310cc82b53200af9c40dce6618e9d383445518de02de2c26189f27999822": [
+      "bourbon_psv_4",
+      "bourbon_horizon_3"
+    ],
+    "bf47cdc5ff52e6aaa42a57b7f2257db9b32cb2a8b63e11ade2ec6bdcc5c1d9d5": [
+      "bourbon_psv_7",
+      "bourbon_horizon_4"
+    ],
+    "b190f66287fde2d4eec5e0be1bd2b8f685b648b57cbeb154409c83840eb50c0a": [
+      "bourbon_psv_9",
+      "bourbon_horizon_2"
     ]
   },
   "native_cad": {
@@ -2612,6 +3560,81 @@
     "optimization_eligible": false,
     "synthetic_generated": 0,
     "semantic_diagnostic": {
+      "unique_stable_face_count": 6,
+      "shared_face_handles": [
+        [
+          "2FFE2",
+          "2FFE4"
+        ]
+      ],
+      "line_z_histogram_counts": [
+        15104,
+        2043
+      ],
+      "connected_drawing_islands": 4179,
+      "largest_drawing_islands": [
+        {
+          "edges": 8084,
+          "span_x_native": 17895.421099689127,
+          "span_y_native": 21218.71484686965
+        },
+        {
+          "edges": 351,
+          "span_x_native": 629.8872838132884,
+          "span_y_native": 807.0066086243241
+        },
+        {
+          "edges": 351,
+          "span_x_native": 629.8872838132884,
+          "span_y_native": 807.0066086243278
+        },
+        {
+          "edges": 261,
+          "span_x_native": 886.6936087089489,
+          "span_y_native": 462.89830575021915
+        },
+        {
+          "edges": 255,
+          "span_x_native": 179.68895592628905,
+          "span_y_native": 64.4575660494811
+        },
+        {
+          "edges": 227,
+          "span_x_native": 7526.565626504631,
+          "span_y_native": 3357.345924792069
+        },
+        {
+          "edges": 222,
+          "span_x_native": 253.4178032148484,
+          "span_y_native": 209.06049176424858
+        },
+        {
+          "edges": 186,
+          "span_x_native": 148.74224925849194,
+          "span_y_native": 31.000186300145288
+        },
+        {
+          "edges": 184,
+          "span_x_native": 69.72283151132433,
+          "span_y_native": 182.54998581876862
+        },
+        {
+          "edges": 184,
+          "span_x_native": 66.93615135161235,
+          "span_y_native": 179.66808582586236
+        },
+        {
+          "edges": 153,
+          "span_x_native": 407.53540771493863,
+          "span_y_native": 734.9572826677395
+        },
+        {
+          "edges": 127,
+          "span_x_native": 52.988663235290005,
+          "span_y_native": 55.38820303204557
+        }
+      ],
+      "view_identity_verified": false,
       "layer_entity_counts": {
         "0": {
           "LINE": 16756,
@@ -2684,7 +3707,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999982602085692,
-          "native_area": 5081144.1380127035
+          "native_area": 5081144.1380127035,
+          "face_sha256": "1b59cb2ea27c75fbb5fee5955067b09f32043443c1c696fb3941aea0b570ad31",
+          "span_x_native": 3850.291435881616,
+          "span_y_native": 1779.1416258585305,
+          "interior_ring_count": 4
         },
         {
           "source_handle": "22B3B",
@@ -2698,7 +3725,11 @@
           ],
           "stable": true,
           "min_iou": 0.999996805130735,
-          "native_area": 1369827.7507726245
+          "native_area": 1369827.7507726245,
+          "face_sha256": "ab83455dca3efd8a06222f33e9668f07f2e2fb1ca08b55e86d6d35ae24c40946",
+          "span_x_native": 728.8000812888458,
+          "span_y_native": 1921.9786802007948,
+          "interior_ring_count": 0
         },
         {
           "source_handle": "22B45",
@@ -2712,7 +3743,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999976270987456,
-          "native_area": 1281721.1490981837
+          "native_area": 1281721.1490981837,
+          "face_sha256": "417a5f29769348df95862ce034a355d88b0c95e26da5530a70a23dae08d7159f",
+          "span_x_native": 657.6573003196208,
+          "span_y_native": 1972.8826812795378,
+          "interior_ring_count": 0
         },
         {
           "source_handle": "23568",
@@ -2726,7 +3761,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999980551287599,
-          "native_area": 1216229.455666465
+          "native_area": 1216229.455666465,
+          "face_sha256": "2ba3297fb5314612aa0255ee80a2656f5c9ab935d36eed9928d0dee17b43fe69",
+          "span_x_native": 1955.8779843267039,
+          "span_y_native": 621.8329903054473,
+          "interior_ring_count": 0
         },
         {
           "source_handle": "2356F",
@@ -2740,7 +3779,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999982841786103,
-          "native_area": 7381770.408307378
+          "native_area": 7381770.408307378,
+          "face_sha256": "e4324e80b984602be80e445510886fe74c5acbccc74e3fda2c3240a2c5461790",
+          "span_x_native": 5761.418185612132,
+          "span_y_native": 2489.306272722315,
+          "interior_ring_count": 3
         },
         {
           "source_handle": "2FFE2",
@@ -2754,7 +3797,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999965928172124,
-          "native_area": 8321592.4398227325
+          "native_area": 8321592.4398227325,
+          "face_sha256": "2a4f0bba3ba215491f7c4b3c7465c40652f1bc31f7852e993c13123787b6f815",
+          "span_x_native": 14658.307301712772,
+          "span_y_native": 2622.982396481515,
+          "interior_ring_count": 2
         },
         {
           "source_handle": "2FFE4",
@@ -2768,7 +3815,11 @@
           ],
           "stable": true,
           "min_iou": 0.9999965928172124,
-          "native_area": 8321592.4398227325
+          "native_area": 8321592.4398227325,
+          "face_sha256": "2a4f0bba3ba215491f7c4b3c7465c40652f1bc31f7852e993c13123787b6f815",
+          "span_x_native": 14658.307301712772,
+          "span_y_native": 2622.982396481515,
+          "interior_ring_count": 2
         }
       ],
       "stable_label_face_candidates": 7,
