@@ -1,0 +1,799 @@
+{
+  "schema": "real-only-room-boundary-evidence-v1",
+  "stage": "P3.4b.6.2",
+  "runs": {
+    "initial": 48236889842,
+    "corrected": 48237055470,
+    "acquisition": 48237055129
+  },
+  "initial": [
+    {
+      "id": "aurora",
+      "source_sha256": "e29da4aac0bb1532e7c243997dbc4a426b16f25934fe303810996db970b783c2",
+      "scale": {
+        "m_per_pt_working": 0.035277777777777776,
+        "basis": "printed 1:100 and previous two-axis evidence; not certified"
+      },
+      "rooms": [
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            0.313282,
+            0.764589,
+            1
+          ],
+          "perimeter_coverage": 0.763121852571228,
+          "largest_uncovered_interval_pt": 92.45900976562507,
+          "source_line_support_counts": [
+            2,
+            8,
+            2,
+            8
+          ],
+          "area_pt2": 16197.071700000039,
+          "span_pt": [
+            134.63900000000012,
+            120.30000000000018
+          ],
+          "max_seed_displacement_pt": 2.7892406417113307,
+          "room_approved": false,
+          "area_m2_working": 20.157605667384306,
+          "max_uncovered_m_working": 3.2617484000651062,
+          "id": "dry_lab",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            0.52856,
+            1,
+            0.991769,
+            0.423076
+          ],
+          "perimeter_coverage": 0.7316831038372772,
+          "largest_uncovered_interval_pt": 92.46000976562505,
+          "source_line_support_counts": [
+            6,
+            9,
+            2,
+            12
+          ],
+          "area_pt2": 20450.710799999993,
+          "span_pt": [
+            170.03999999999996,
+            120.26999999999998
+          ],
+          "max_seed_displacement_pt": 3.498203124999918,
+          "room_approved": false,
+          "area_m2_working": 25.451351426944434,
+          "max_uncovered_m_working": 3.2617836778428835,
+          "id": "wet_lab",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            0.666901,
+            0.958927,
+            0.999998
+          ],
+          "perimeter_coverage": 0.9023478978730861,
+          "largest_uncovered_interval_pt": 27.600000000000023,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 6458.119200000002,
+          "span_pt": [
+            85.01999999999998,
+            75.96000000000004
+          ],
+          "max_seed_displacement_pt": 1.214358288770086,
+          "room_approved": false,
+          "area_m2_working": 8.037268871666669,
+          "max_uncovered_m_working": 0.9736666666666675,
+          "id": "officer_7_9",
+          "view": "below_main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            0.999998,
+            1
+          ],
+          "perimeter_coverage": 0.9999998359269991,
+          "largest_uncovered_interval_pt": 0.00005859375005456968,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 5220.96480000002,
+          "span_pt": [
+            141.71999999999997,
+            36.840000000000146
+          ],
+          "max_seed_displacement_pt": 1.064843749999909,
+          "room_approved": false,
+          "area_m2_working": 6.497603492222247,
+          "max_uncovered_m_working": 0.0000020670572935917635,
+          "id": "fuel_port",
+          "view": "below_tanktop"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            0.999998,
+            1
+          ],
+          "perimeter_coverage": 0.9999997538904988,
+          "largest_uncovered_interval_pt": 0.00008789062508185452,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 5220.96480000002,
+          "span_pt": [
+            141.71999999999997,
+            36.840000000000146
+          ],
+          "max_seed_displacement_pt": 0.8772192513368964,
+          "room_approved": false,
+          "area_m2_working": 6.497603492222247,
+          "max_uncovered_m_working": 0.0000031005859403876457,
+          "id": "fuel_starboard",
+          "view": "below_tanktop"
+        }
+      ],
+      "nearby_pairs": [
+        {
+          "a": "dry_lab",
+          "b": "wet_lab",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": 0,
+          "portal_verified": false
+        }
+      ],
+      "approved_rooms": 0,
+      "verified_portals": 0,
+      "training_eligible": false
+    },
+    {
+      "id": "sally_ride",
+      "source_sha256": "b5b558fdc049741ebc2837b64f6c928d530aecb11bec43cb7eff0de2832677d8",
+      "scale": null,
+      "rooms": [
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            0.848154,
+            0.998333,
+            0.991792,
+            0.916667
+          ],
+          "perimeter_coverage": 0.946661527270183,
+          "largest_uncovered_interval_pt": 9,
+          "source_line_support_counts": [
+            12,
+            17,
+            11,
+            4
+          ],
+          "area_pt2": 4736.879999999998,
+          "span_pt": [
+            108,
+            43.859999999999985
+          ],
+          "max_seed_displacement_pt": 0.3751612903225521,
+          "room_approved": false,
+          "id": "wet_lab",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.973864,
+            1,
+            0.99419
+          ],
+          "perimeter_coverage": 0.9912092465952983,
+          "largest_uncovered_interval_pt": 1.2599780273437773,
+          "source_line_support_counts": [
+            3,
+            6,
+            2,
+            8
+          ],
+          "area_pt2": 3138.6672,
+          "span_pt": [
+            61.98000000000002,
+            50.639999999999986
+          ],
+          "max_seed_displacement_pt": 0.8745988258317539,
+          "room_approved": false,
+          "id": "lounge",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.97644,
+            0.982167,
+            1
+          ],
+          "perimeter_coverage": 0.9897024920492463,
+          "largest_uncovered_interval_pt": 0.7799890136718659,
+          "source_line_support_counts": [
+            1,
+            10,
+            15,
+            3
+          ],
+          "area_pt2": 1781.9675999999997,
+          "span_pt": [
+            40.74000000000001,
+            43.73999999999998
+          ],
+          "max_seed_displacement_pt": 1.0760469667318375,
+          "room_approved": false,
+          "id": "hospital",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.991111,
+            1,
+            1
+          ],
+          "perimeter_coverage": 0.9978662583996415,
+          "largest_uncovered_interval_pt": 0.17999267578125,
+          "source_line_support_counts": [
+            3,
+            8,
+            1,
+            2
+          ],
+          "area_pt2": 1776.3299999999995,
+          "span_pt": [
+            40.5,
+            43.859999999999985
+          ],
+          "max_seed_displacement_pt": 1.3192563600782705,
+          "room_approved": false,
+          "id": "et_shop",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "perimeter_coverage": 0.9999999095775463,
+          "largest_uncovered_interval_pt": 0.000009765625009094947,
+          "source_line_support_counts": [
+            4,
+            7,
+            4,
+            2
+          ],
+          "area_pt2": 729,
+          "span_pt": [
+            27,
+            27
+          ],
+          "max_seed_displacement_pt": 0.7409784735812082,
+          "room_approved": false,
+          "id": "science_store",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            1,
+            0.99513,
+            0.136155
+          ],
+          "perimeter_coverage": 0.7234292186200211,
+          "largest_uncovered_interval_pt": 56.159995117187464,
+          "source_line_support_counts": [
+            1,
+            1,
+            4,
+            1
+          ],
+          "area_pt2": 2410.5311999999954,
+          "span_pt": [
+            65.21999999999991,
+            36.95999999999998
+          ],
+          "max_seed_displacement_pt": 1.1135483870967846,
+          "room_approved": false,
+          "id": "transformer_room",
+          "view": "first_platform"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            1,
+            0.106667,
+            1
+          ],
+          "perimeter_coverage": 0.8297572337860848,
+          "largest_uncovered_interval_pt": 22.26002685546871,
+          "source_line_support_counts": [
+            2,
+            7,
+            1,
+            1
+          ],
+          "area_pt2": 2663.2799999999997,
+          "span_pt": [
+            65.75999999999999,
+            40.5
+          ],
+          "max_seed_displacement_pt": 1.8622580645162543,
+          "room_approved": false,
+          "id": "transceiver_room",
+          "view": "first_platform"
+        }
+      ],
+      "nearby_pairs": [
+        {
+          "a": "wet_lab",
+          "b": "science_store",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": null,
+          "portal_verified": false
+        },
+        {
+          "a": "hospital",
+          "b": "et_shop",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": null,
+          "portal_verified": false
+        }
+      ],
+      "approved_rooms": 0,
+      "verified_portals": 0,
+      "training_eligible": false
+    }
+  ],
+  "results": [
+    {
+      "id": "aurora",
+      "source_sha256": "e29da4aac0bb1532e7c243997dbc4a426b16f25934fe303810996db970b783c2",
+      "scale": {
+        "m_per_pt_working": 0.035277777777777776,
+        "basis": "printed 1:100 and previous two-axis evidence; not certified"
+      },
+      "rooms": [
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            0.313282,
+            0.764589,
+            1
+          ],
+          "perimeter_coverage": 0.763121852571228,
+          "largest_uncovered_interval_pt": 92.45900976562507,
+          "source_line_support_counts": [
+            2,
+            8,
+            2,
+            8
+          ],
+          "area_pt2": 16197.071700000039,
+          "span_pt": [
+            134.63900000000012,
+            120.30000000000018
+          ],
+          "max_seed_displacement_pt": 2.7892406417113307,
+          "room_approved": false,
+          "area_m2_working": 20.157605667384306,
+          "max_uncovered_m_working": 3.2617484000651062,
+          "id": "dry_lab",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            0.52856,
+            1,
+            0.991769,
+            0.423076
+          ],
+          "perimeter_coverage": 0.7316831038372772,
+          "largest_uncovered_interval_pt": 92.46000976562505,
+          "source_line_support_counts": [
+            6,
+            9,
+            2,
+            12
+          ],
+          "area_pt2": 20450.710799999993,
+          "span_pt": [
+            170.03999999999996,
+            120.26999999999998
+          ],
+          "max_seed_displacement_pt": 3.498203124999918,
+          "room_approved": false,
+          "area_m2_working": 25.451351426944434,
+          "max_uncovered_m_working": 3.2617836778428835,
+          "id": "wet_lab",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            0.666901,
+            0.958927,
+            0.999998
+          ],
+          "perimeter_coverage": 0.9023478978730861,
+          "largest_uncovered_interval_pt": 27.600000000000023,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 6458.119200000002,
+          "span_pt": [
+            85.01999999999998,
+            75.96000000000004
+          ],
+          "max_seed_displacement_pt": 1.214358288770086,
+          "room_approved": false,
+          "area_m2_working": 8.037268871666669,
+          "max_uncovered_m_working": 0.9736666666666675,
+          "id": "officer_7_9",
+          "view": "below_main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            0.999998,
+            1
+          ],
+          "perimeter_coverage": 0.9999998359269991,
+          "largest_uncovered_interval_pt": 0.00005859375005456968,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 5220.96480000002,
+          "span_pt": [
+            141.71999999999997,
+            36.840000000000146
+          ],
+          "max_seed_displacement_pt": 1.064843749999909,
+          "room_approved": false,
+          "area_m2_working": 6.497603492222247,
+          "max_uncovered_m_working": 0.0000020670572935917635,
+          "id": "fuel_port",
+          "view": "below_tanktop"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            0.999998,
+            1
+          ],
+          "perimeter_coverage": 0.9999997538904988,
+          "largest_uncovered_interval_pt": 0.00008789062508185452,
+          "source_line_support_counts": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "area_pt2": 5220.96480000002,
+          "span_pt": [
+            141.71999999999997,
+            36.840000000000146
+          ],
+          "max_seed_displacement_pt": 0.8772192513368964,
+          "room_approved": false,
+          "area_m2_working": 6.497603492222247,
+          "max_uncovered_m_working": 0.0000031005859403876457,
+          "id": "fuel_starboard",
+          "view": "below_tanktop"
+        }
+      ],
+      "nearby_pairs": [
+        {
+          "a": "dry_lab",
+          "b": "wet_lab",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": 0,
+          "portal_verified": false
+        }
+      ],
+      "approved_rooms": 0,
+      "verified_portals": 0,
+      "training_eligible": false
+    },
+    {
+      "id": "sally_ride",
+      "source_sha256": "b5b558fdc049741ebc2837b64f6c928d530aecb11bec43cb7eff0de2832677d8",
+      "scale": {
+        "status": "unresolved_dimension_support",
+        "printed_m": 24.384,
+        "source_length_pt": 269.99993896484375,
+        "axis_coverage": 0.8953332735037963,
+        "largest_gap_pt": 15.300048828125,
+        "endpoint_horizontal_support": [
+          false,
+          false
+        ],
+        "extension_support_count": 2,
+        "nominal_half_print_m_per_pt": 0.0903111111111111,
+        "relative_difference": 2.2605618554827345e-7,
+        "m_per_pt_working": null,
+        "endpoint_geometry_verified": false,
+        "basis": "source dimension and half-size title block; not certified"
+      },
+      "rooms": [
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            0.848154,
+            0.998333,
+            0.991792,
+            0.916667
+          ],
+          "perimeter_coverage": 0.946661527270183,
+          "largest_uncovered_interval_pt": 9,
+          "source_line_support_counts": [
+            12,
+            17,
+            11,
+            4
+          ],
+          "area_pt2": 4736.879999999998,
+          "span_pt": [
+            108,
+            43.859999999999985
+          ],
+          "max_seed_displacement_pt": 0.3751612903225521,
+          "room_approved": false,
+          "id": "wet_lab",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.973864,
+            1,
+            0.99419
+          ],
+          "perimeter_coverage": 0.9912092465952983,
+          "largest_uncovered_interval_pt": 1.2599780273437773,
+          "source_line_support_counts": [
+            3,
+            6,
+            2,
+            8
+          ],
+          "area_pt2": 3138.6672,
+          "span_pt": [
+            61.98000000000002,
+            50.639999999999986
+          ],
+          "max_seed_displacement_pt": 0.8745988258317539,
+          "room_approved": false,
+          "id": "lounge",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.97644,
+            0.982167,
+            1
+          ],
+          "perimeter_coverage": 0.9897024920492463,
+          "largest_uncovered_interval_pt": 0.7799890136718659,
+          "source_line_support_counts": [
+            1,
+            10,
+            15,
+            3
+          ],
+          "area_pt2": 1781.9675999999997,
+          "span_pt": [
+            40.74000000000001,
+            43.73999999999998
+          ],
+          "max_seed_displacement_pt": 1.0760469667318375,
+          "room_approved": false,
+          "id": "hospital",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            0.991111,
+            1,
+            1
+          ],
+          "perimeter_coverage": 0.9978662583996415,
+          "largest_uncovered_interval_pt": 0.17999267578125,
+          "source_line_support_counts": [
+            3,
+            8,
+            1,
+            2
+          ],
+          "area_pt2": 1776.3299999999995,
+          "span_pt": [
+            40.5,
+            43.859999999999985
+          ],
+          "max_seed_displacement_pt": 1.3192563600782705,
+          "room_approved": false,
+          "id": "et_shop",
+          "view": "main"
+        },
+        {
+          "status": "source_supported_rectangle_candidate",
+          "edge_coverage": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "perimeter_coverage": 0.9999999095775463,
+          "largest_uncovered_interval_pt": 0.000009765625009094947,
+          "source_line_support_counts": [
+            4,
+            7,
+            4,
+            2
+          ],
+          "area_pt2": 729,
+          "span_pt": [
+            27,
+            27
+          ],
+          "max_seed_displacement_pt": 0.7409784735812082,
+          "room_approved": false,
+          "id": "science_store",
+          "view": "main"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            1,
+            0.99513,
+            0.136155
+          ],
+          "perimeter_coverage": 0.7234292186200211,
+          "largest_uncovered_interval_pt": 56.159995117187464,
+          "source_line_support_counts": [
+            1,
+            1,
+            4,
+            1
+          ],
+          "area_pt2": 2410.5311999999954,
+          "span_pt": [
+            65.21999999999991,
+            36.95999999999998
+          ],
+          "max_seed_displacement_pt": 1.1135483870967846,
+          "room_approved": false,
+          "id": "transformer_room",
+          "view": "first_platform"
+        },
+        {
+          "status": "partial_boundary_hypothesis",
+          "edge_coverage": [
+            1,
+            1,
+            0.106667,
+            1
+          ],
+          "perimeter_coverage": 0.8297572337860848,
+          "largest_uncovered_interval_pt": 22.26002685546871,
+          "source_line_support_counts": [
+            2,
+            7,
+            1,
+            1
+          ],
+          "area_pt2": 2663.2799999999997,
+          "span_pt": [
+            65.75999999999999,
+            40.5
+          ],
+          "max_seed_displacement_pt": 1.8622580645162543,
+          "room_approved": false,
+          "id": "transceiver_room",
+          "view": "first_platform"
+        }
+      ],
+      "nearby_pairs": [
+        {
+          "a": "wet_lab",
+          "b": "science_store",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": null,
+          "portal_verified": false
+        },
+        {
+          "a": "hospital",
+          "b": "et_shop",
+          "distance_pt": 0,
+          "overlap_pt2": 0,
+          "distance_m_working": null,
+          "portal_verified": false
+        }
+      ],
+      "approved_rooms": 0,
+      "verified_portals": 0,
+      "training_eligible": false
+    }
+  ],
+  "acquisition": {
+    "links": 111,
+    "successful": 102,
+    "unique_contents": 97,
+    "prior_unchanged": 102,
+    "investigator_index": {
+      "id": "investigator",
+      "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Deck-plans",
+      "added": 0,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  },
+  "summary": {
+    "source_count": 2,
+    "room_seeds": 12,
+    "strong_candidates": 6,
+    "partial_candidates": 6,
+    "geometric_contact_candidates": 3,
+    "approved_rooms": 0,
+    "verified_portals": 0,
+    "training_admissions": 0,
+    "synthetic_datasets_created": 0,
+    "local_evidence_assertions_passed": 12
+  }
+}
