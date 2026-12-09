@@ -7,6 +7,8 @@ on:
       - 'ship_layout/studio_models.py'
       - 'ship_layout/studio_service.py'
       - 'ship_layout/gap_review.py'
+      - 'ship_layout/gap_evidence.py'
+      - 'ship_layout/gap_rules.py'
       - 'frontend/**'
       - 'tests/test_studio_gap_review.py'
       - 'tests/test_studio_release.py'

@@ -354,6 +354,11 @@ class Handler(BaseHTTPRequestHandler):
             if post and path=="/api/v1/cad/inspect":return self.inspect_cad()
             if post and path=="/api/v1/cad/gap-review":return self.inspect_cad(review=True)
             if not post and path=="/api/v1/cad/capabilities":return self.json(200,{"dwg_configured":s.oda_exe is not None,"max_bytes":64*1024*1024,"review_only":True})
+            if post and path=="/api/v1/cad/conditional-rules":
+                from .gap_rules import evaluate
+                try:v=evaluate(self.body())
+                except ValueError as e:_fail(422,"RULE_INPUT_INVALID",str(e))
+                return self.json(200,v)
             if post and path=="/api/v1/geometry/corridor-union":return self.json(200,corridor_union(self.body()))
             if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
                                                                          "scope":"Local single-user, declared civilian concept projects only"})

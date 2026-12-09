@@ -25,3 +25,5 @@ export async function reviewGap<T>(file:File,format:"dwg"|"dxf"):Promise<T>{
   const r=await fetch("/api/v1/cad/gap-review",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Studio-Token":token,"X-Studio-CAD-Format":format},body:file,signal:AbortSignal.timeout(240000)});
   const v=await r.json();if(!r.ok)throw Error(v.error?.message||"GAP inspection failed");return v as T;
 }
+
+export const checkGapRules=<T>(body:unknown)=>call<T>("cad/conditional-rules",body);

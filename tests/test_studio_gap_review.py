@@ -5,6 +5,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from unittest.mock import patch
 from ship_layout.gap_review import review
+from ship_layout.gap_rules import evaluate
 from ship_layout.studio_service import Studio,StudioHTTP
 
 class GapReviewTests(unittest.TestCase):
@@ -24,6 +25,9 @@ class GapReviewTests(unittest.TestCase):
             f=r["faces"][0];self.assertAlmostEqual(f["native_area"]*.001**2,12)
             self.assertEqual(len(f["source_line_ids"]),4)
             self.assertEqual(len(f["label_candidates"]),1)
+            self.assertEqual(f["semantic_evidence"]["kind"],"room_text_candidate")
+            self.assertEqual(f["semantic_evidence"]["x_span_native"],4000)
+            self.assertEqual(f["semantic_evidence"]["y_span_native"],3000)
             self.assertFalse(r["engineering_approved"]);self.assertFalse(r["optimization_eligible"]);self.assertFalse(r["training_eligible"])
 
     def test_deck_title_hypotheses_and_independent_linework(self):
@@ -46,6 +50,23 @@ class GapReviewTests(unittest.TestCase):
             self.assertEqual(len({v["id"] for v in r["deck_candidates"]}),3)
             self.assertTrue(all(v["status"]=="TITLE_HYPOTHESIS" and v["focus_method"]=="title_anchor_navigation" and not v["region_verified"] for v in r["deck_candidates"]))
             self.assertFalse(r["optimization_eligible"])
+
+    def test_conditional_rules_fail_closed(self):
+        rule={"id":"r1","face_id":"face","kind":"owner","metric":"min_area_m2","limit":6,
+              "source":"owner specification","edition":"r1","clause":"A1","owner":"reviewer",
+              "applicability":"applicable_declared","basis":"declared pilot requirement","mandatory":True}
+        p={"face_id":"face","metrics":{"area_m2":4.5,"x_span_m":2.5,"y_span_m":1.8},"rules":[rule]}
+        self.assertEqual(evaluate(p)["results"][0]["status"],"CONDITIONAL_NOT_MET")
+        p["metrics"]["area_m2"]=6
+        self.assertEqual(evaluate(p)["results"][0]["status"],"CONDITIONAL_MET")
+        self.assertFalse(evaluate(p)["optimization_eligible"])
+        for change in ({"source":""},{"edition":""},{"applicability":"unknown"},{"basis":""}):
+            self.assertEqual(evaluate({**p,"rules":[{**rule,**change}]})["results"][0]["status"],"NOT_EVALUATED")
+        p["metrics"]["area_m2"]=None
+        self.assertEqual(evaluate(p)["results"][0]["status"],"NOT_EVALUATED")
+        for change in ({"limit":-1},{"limit":True},{"face_id":"wrong"},{"metric":"escape_certified"}):
+            with self.assertRaises(ValueError):evaluate({**p,"rules":[{**rule,**change}]})
+        with self.assertRaises(ValueError):evaluate({**p,"rules":[rule,rule]})
 
     def test_http_dwg_configuration_and_provenance(self):
         with TemporaryDirectory() as tmp:

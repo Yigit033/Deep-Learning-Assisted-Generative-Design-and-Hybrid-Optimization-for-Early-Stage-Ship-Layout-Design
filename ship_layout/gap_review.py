@@ -5,6 +5,7 @@ from collections import Counter
 from .cad_import import MAX_BYTES,UNITS
 from .cad_topology import collect,reconstruct
 from .cad_semantics import text_rows
+from .gap_evidence import semantic_kind,face_evidence
 
 MAX_MODELSPACE=40000
 MAX_FACE_VERTICES=200000
@@ -46,7 +47,8 @@ def review(path):
     records,stats=collect(doc)
     faces,diagnostics=reconstruct(records)
     all_labels=text_rows(doc)
-    labels=[{**r,"text":r["text"][:160]} for r in all_labels[:MAX_LABELS]]
+    labels=[{**r,"text":r["text"][:160],"semantic_kind":semantic_kind(r)} for r in all_labels[:MAX_LABELS]]
+    label_map={r["handle"]:r for r in labels}
     used=0;refs_used=0;preview=[]
     # Keep ALL accepted source linework, independent of the face overlay budget.
     lines=[r for r,_ in records]
@@ -60,7 +62,7 @@ def review(path):
     for row,g,matches in ranked:
         size=len(row["ring"])+sum(len(h) for h in row["holes"])
         if len(preview)>=MAX_PREVIEW_FACES or used+size>MAX_FACE_VERTICES or refs_used+len(row["source_line_ids"])>MAX_REFS:continue
-        preview.append({"id":row["handle"],"layer":row["layer"],"z":row["z"],"polygon":{"shell":row["ring"],"holes":row["holes"]},"native_area":row["native_area"],"source_line_ids":row["source_line_ids"],"label_candidates":sorted(matches),"status":"REVIEW_REQUIRED"})
+        preview.append({"id":row["handle"],"layer":row["layer"],"z":row["z"],"polygon":{"shell":row["ring"],"holes":row["holes"]},"native_area":row["native_area"],"source_line_ids":row["source_line_ids"],"label_candidates":sorted(matches),"semantic_evidence":face_evidence(row,g,[label_map[i] for i in matches]),"status":"REVIEW_REQUIRED"})
         used+=size;refs_used+=len(row["source_line_ids"])
     titles=deck_candidates(labels,records)
     result={"schema":"gap-review-v1","sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
@@ -71,7 +73,7 @@ def review(path):
         "diagnostics":diagnostics,"preview_truncated":len(preview)<len(faces) or len(labels)<len(all_labels),
         "source_linework_complete":len(lines)==len(records),"face_preview_count":len(preview),
         "engineering_approved":False,"optimization_eligible":False,"training_eligible":False,
-        "scope":"Modelspace only; all accepted collector linework, not all CAD entities. Curves flattened; blocks and unsupported entities may be omitted. Exact layer/elevation polygonization. Deck titles are text anchors; focus windows are navigation only, never deck boundaries. No wall/room/portal classification; unknown geometry is not free space."}
+        "scope":"Modelspace only; all accepted collector linework, not all CAD entities. Curves flattened; blocks and unsupported entities may be omitted. Exact layer/elevation polygonization. Deck titles are text anchors; focus windows are navigation only, never deck boundaries. Lexical room/access text hypotheses only; no physical wall/room/portal confirmation. Unknown geometry is not free space."}
     # Strict JSON and a bounded response. Do not publish incomplete evidence as full geometry.
     payload=json.dumps(result,allow_nan=False,separators=(",",":")).encode()
     if len(payload)>MAX_REVIEW_BYTES:raise ValueError("GAP review output limit exceeded; export one deck with fewer layers")
