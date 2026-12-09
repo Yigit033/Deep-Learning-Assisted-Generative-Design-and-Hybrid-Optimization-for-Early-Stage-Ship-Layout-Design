@@ -26,6 +26,23 @@ class GapReviewTests(unittest.TestCase):
             self.assertEqual(len(f["label_candidates"]),1)
             self.assertFalse(r["engineering_approved"]);self.assertFalse(r["optimization_eligible"]);self.assertFalse(r["training_eligible"])
 
+    def test_deck_title_hypotheses_and_independent_linework(self):
+        import ezdxf
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/"deck.dxf";self.fixture(p)
+            d=ezdxf.readfile(p);m=d.modelspace()
+            m.add_text("1-DECK",dxfattribs={"insert":(0,0)})
+            m.add_text("A DECK",dxfattribs={"insert":(0,10000)})
+            m.add_text("DECK STORE",dxfattribs={"insert":(0,5000)})
+            d.saveas(p)
+            with patch("ship_layout.gap_review.MAX_PREVIEW_FACES",0):r=review(p)
+            self.assertEqual(len(r["lines"]),r["linework_count"])
+            self.assertEqual(len(r["faces"]),0);self.assertTrue(r["preview_truncated"])
+            self.assertEqual({v["title"] for v in r["deck_candidates"]},{"1-DECK","A DECK"})
+            self.assertTrue(all(v["status"]=="TITLE_HYPOTHESIS" and v["focus_method"]=="title_column_midpoints" for v in r["deck_candidates"]))
+            self.assertFalse(r["optimization_eligible"])
+
     def test_http_dwg_configuration_and_provenance(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp);p=root/"deck.dxf";self.fixture(p);data=p.read_bytes()

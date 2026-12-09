@@ -8,6 +8,7 @@ import * as api from "./api";
 import "./style.css";
 import {ProgramEditor} from "./ProgramEditor";
 import {CadImport} from "./CadImport";
+import {GapReview} from "./GapReview";
 import {GenerationSettings} from "./GenerationSettings";
 import {ResultWorkspace} from "./ResultWorkspace";
 import {StudioBoundary} from "./StudioBoundary";
@@ -27,6 +28,7 @@ function layers(p:Project):Layer[]{
 }
 function download(p:Project){const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download="concept-project.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function App(){
+  const [mode,setMode]=useState<"concept"|"gap">("concept");
   const [project,setProject]=useState<Project|null>(null),[history,setHistory]=useState<Project[]>([]),[future,setFuture]=useState<Project[]>([]);
   const [selection,select]=useState<Ref>(initialRef),[view,setView]=useState<View>([0,-20,50,30]),[snap,setSnap]=useState(true),[grid,setGrid]=useState(true);
   const [tool,setTool]=useState<"select"|"pan"|"point">("select"),[cursor,setCursor]=useState<Point>([0,0]);
@@ -104,7 +106,10 @@ function App(){
   const editableRect=selection.kind==="segment"||selection.kind==="corridor"&&project?.version==="concept-project-v1";
   const scale=view[2]/650,origin=project?bounds(project.design.boundary.shell):[0,0,0,0],d=project?.design.delta_m||.5;
   return <div className="shell">
-    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / Geometry</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected&&!pollError?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected&&!pollError?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pollError||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></div></header>
+    <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / {mode==="concept"?"Concept geometry":"Existing vessel"}</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected&&!pollError?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected&&!pollError?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span>{mode==="concept"?<><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pollError||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></>:<span className="pill">REVIEW ONLY</span>}</div></header>
+    <div className="modebar" role="group" aria-label="Studio working mode"><button className={mode==="concept"?"pressed":""} aria-pressed={mode==="concept"} disabled={pending} onClick={()=>setMode("concept")}>Concept design</button><button className={mode==="gap"?"pressed":""} aria-pressed={mode==="gap"} disabled={pending||!connected} onClick={()=>setMode("gap")}>Existing GAP</button><span className="muted">{mode==="concept"?"Create new concept arrangements":"Inspect original CAD · no solver admission"}</span></div>
+    <div className="mode-content" hidden={mode!=="gap"}><GapReview disabled={pending||!connected} visible={mode==="gap"}/></div>
+    <div className="mode-content" hidden={mode!=="concept"}>
     <nav className="studio-nav" aria-label="Engineering workflow"><a href="#geometry-workspace">01 Geometry</a><a href="#cad-import">02 CAD import</a><a href="#room-program">03 Room program</a><a href="#generation">04 Generate</a>{job?.state==="SUCCEEDED"&&<a href="#computed-results">05 Results</a>}</nav>
     <div id="geometry-workspace" className="workspace">
       <aside className="sidebar"><div className="eyebrow">PROJECT</div><h2>{project?.design.id||"No project"}</h2><div className="flex gap-2"><select aria-label="Template" value={template} onChange={e=>setTemplate(e.target.value)}><option value="concept10">10-room deck</option><option value="network24">24-room network</option><option value="network32">32-room network</option></select><button disabled={pending||!connected} onClick={()=>action(async()=>{load(await api.template(template));notify("Template loaded.")})}>Load</button></div>
@@ -135,7 +140,8 @@ function App(){
     {pollError&&<p role="alert" className="danger">Job status connection interrupted; results may be stale. Generation disabled until connection recovers.</p>}
     <div className="jobgrid"><div>{jobs.length===0?<p>No calculations yet.</p>:jobs.slice(0,8).map(j=><button key={j.id} className={"jobrow "+(j.id===jobId?"selected":"")} onClick={()=>setJobId(j.id)}>{j.id.slice(0,8)} · {j.project.room_count} rooms <span>{j.state}</span></button>)}</div><div>{job&&<><b>{job.state}</b><p className="muted">{job.use_ai?"AI requested":"Classical"} · {job.strategy} · {job.search_budget_s??"—"} s search budget{job.started_at?" · "+new Date(job.started_at*1000).toLocaleTimeString():""}</p>{!terminal.has(job.state)&&<p>Calculation in progress. Published results appear after independent checks; no estimated percentage.</p>}{!terminal.has(job.state)&&<button disabled={pending} onClick={()=>action(async()=>{await api.cancel(job.id);notify("Cancellation requested.")})}>Cancel</button>}{job.error&&<p className="danger">{job.error}</p>}{job.result&&<><p>{job.result.status} · {job.result.design_count} Pareto designs · HV {job.result.hypervolume.toFixed(4)} · {job.result.successful_ai_calls} AI calls</p><a className="programlink" href="#computed-results">Open computed design viewer ↓</a><div className="files">{job.result.files.map(n=><a key={n} href={"/api/v1/jobs/"+job.id+"/files/"+encodeURIComponent(n)} download={n}>{n}</a>)}</div></>}</>}</div></div></section>
     {job?.state==="SUCCEEDED"&&job.result&&<ResultWorkspace key={job.id} job={job}/>}
-    <footer>Single-deck concept design · metres · fixed circulation · experimental AI · local workspace</footer>
+    </div>
+    <footer>{mode==="gap"?"Existing CAD · review only · local workspace":"Single-deck concept design · metres · fixed circulation · experimental AI · local workspace"}</footer>
   </div>
 }
 createRoot(document.getElementById("root")!).render(<StudioBoundary><App/></StudioBoundary>);

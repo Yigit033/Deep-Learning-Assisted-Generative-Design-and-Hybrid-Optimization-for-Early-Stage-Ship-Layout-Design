@@ -328,7 +328,8 @@ class Handler(BaseHTTPRequestHandler):
             module="ship_layout.gap_review" if review else "ship_layout.cad_import"
             try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             except subprocess.TimeoutExpired:_fail(422,"CAD_TIMEOUT","CAD inspection timed out; isolate one deck.")
-            if not out.is_file() or out.stat().st_size>8*1024*1024:_fail(422,"CAD_INVALID","CAD inspection failed.")
+            limit=32*1024*1024 if review else 8*1024*1024
+            if not out.is_file() or out.stat().st_size>limit:_fail(422,"CAD_INVALID","CAD inspection failed.")
             v=strict_json(out.read_bytes())
             if r.returncode!=0:_fail(422,"CAD_INVALID",v.get("error","DXF inspection failed."))
             if review:
