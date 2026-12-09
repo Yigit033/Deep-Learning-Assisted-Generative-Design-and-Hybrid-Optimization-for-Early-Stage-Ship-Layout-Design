@@ -5,8 +5,6 @@ from html import escape
 import json
 from math import hypot,isfinite
 from pathlib import Path
-import re
-import unicodedata
 
 from .cad_geometry import closed_candidate
 from .real_sources import acquire,REVISION,ASSETS,ATTRIBUTION,LICENSE,SOURCE_URL
@@ -16,45 +14,8 @@ VERSION="cad-semantic-review-v1"
 UNIT_HYPOTHESES=(.001,.01,1.)
 AREA_TOLERANCE=.10
 
-def normal(text):
-    text=unicodedata.normalize("NFKC",text).casefold()
-    return " ".join(re.findall(r"[a-z0-9]+",text))
+from .cad_text import normal, parse_area, explicit_length, text_rows  # noqa: F401  moved to the product module
 
-def parse_area(text):
-    # Strict area suffix, not volume or an unlabeled number.
-    matches=re.findall(r"(?<![\d.,-])(\d+(?:[.,]\d+)?)\s*m\s*(?:\^?2|²)(?![\w])",text,re.I)
-    if len(matches)!=1:
-        return None
-    value=float(matches[0].replace(",","."))
-    return value if isfinite(value) and value>0 else None
-
-def explicit_length(text):
-    m=re.fullmatch(r"\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\s*",text,re.I)
-    if not m:
-        return None
-    value=float(m[1].replace(",","."))
-    return value*{"mm":.001,"cm":.01,"m":1.}[m[2].lower()] if isfinite(value) and value>0 else None
-
-def text_rows(doc):
-    rows=[]
-    for e in doc.modelspace():
-        kind=e.dxftype()
-        if kind not in ("TEXT","MTEXT"):
-            continue
-        try:
-            text=e.plain_text()
-            # Insertion is only a point hypothesis, not a text bounding box.
-            p=e.dxf.insert
-            if kind=="TEXT":
-                from ezdxf.math import Vec3
-                p=e.ocs().to_wcs(Vec3(p))
-            if not all(isfinite(v) for v in p) or not text.strip():
-                continue
-            rows.append({"handle":e.dxf.handle,"layer":e.dxf.layer,"text":text,
-                         "xy":[p.x,p.y],"z":p.z,"area_m2":parse_area(text)})
-        except (AttributeError,ValueError,TypeError):
-            continue
-    return rows
 
 def dimensions(doc):
     rows=[]

@@ -1,6 +1,6 @@
 """Deterministic semantic evidence; no inferred engineering admission."""
 import re
-from .cad_semantics import normal
+from .cad_text import normal
 
 # Exact or bounded lexical matches; not a learned model or a layer-name convention.
 ROOM_WORDS=re.compile(r"\b(?:galley|mess|cabin|cabins|stateroom|office|laboratory|lab|workshop|store|storeroom|laundry|toilet|wc|shower|hospital|control room|engine room|day room|conference room|accommodation|accomodation)\b")

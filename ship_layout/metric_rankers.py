@@ -2,7 +2,7 @@
 import hashlib,json
 from pathlib import Path
 from time import perf_counter
-from .engineering_feature_audit import FROZEN_HASH
+from .frozen_models import METRIC_V2_DATASET_HASH as FROZEN_HASH
 from .engineering_features import EngineeringEncoder,FEATURE_VERSION,FEATURE_NAMES,GRAPH_VERSION,pyg_data
 
 ML_SHA="dca310e20ced90551fd210440427040f3687138d7bd2387cf1e48d4108f87d6e"

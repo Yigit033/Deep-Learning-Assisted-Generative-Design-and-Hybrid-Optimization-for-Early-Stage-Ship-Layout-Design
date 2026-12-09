@@ -14,8 +14,7 @@ from .dataset import audit_labels
 from .suite import canonical_hash
 from .tabular_features import IncrementalFeatureContext
 
-FROZEN_HASH="8a3d72d84c71f06829a4a9bc89fa5df6b56b4ea2f8204f6d28ac20f0ae0e049a"
-FROZEN_SOURCE="ba9941df795c17650a477ea532ed95743b5cef56"
+from .frozen_models import METRIC_V2_DATASET_HASH as FROZEN_HASH,METRIC_V2_DATASET_SOURCE as FROZEN_SOURCE
 
 def load(root,expected_source,*,require_ready=False):
     root=Path(root)

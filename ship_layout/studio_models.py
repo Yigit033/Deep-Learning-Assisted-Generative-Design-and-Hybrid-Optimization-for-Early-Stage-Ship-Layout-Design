@@ -2,7 +2,7 @@
 import argparse,json,shutil,zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from .final_validation import NETWORK_DIGESTS,verify_hashes
+from .frozen_models import NETWORK_DIGESTS,verify_hashes
 
 def install(archive,destination):
     archive=Path(archive);destination=Path(destination).resolve()

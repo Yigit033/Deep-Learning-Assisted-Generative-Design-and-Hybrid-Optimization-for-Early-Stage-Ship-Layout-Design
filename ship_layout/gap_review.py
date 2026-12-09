@@ -3,8 +3,8 @@ import argparse,hashlib,json,math,re
 from pathlib import Path
 from collections import Counter
 from .cad_import import MAX_BYTES,UNITS
-from .cad_topology import collect,reconstruct
-from .cad_semantics import text_rows
+from .cad_linework import collect,reconstruct
+from .cad_text import text_rows
 from .gap_evidence import semantic_kind,face_evidence
 
 MAX_MODELSPACE=40000

@@ -5,6 +5,7 @@ from pathlib import Path
 from random import Random
 from dataclasses import asdict
 from .suite import canonical_hash
+from .frozen_models import NETWORK_DIGESTS,verify_hashes  # noqa: F401  re-exported for research callers
 from .model import Placement
 from .concept_project import compile_project,generate,NETWORK_VERSION
 from .engineering_comparison import rect
@@ -22,10 +23,6 @@ CURVE_DIGESTS={"pairwise.json":"040fd467dda7a4a37d0ae34e79944b3da1daae64d51b8249
  "graph.pt":"00d051e17283eb22a8d0e33fe70df7913dbeb4c1b75dbc0665360be8d69011cc",
  "no_edges.pt":"3339858dd1d33eb4febe1f2e1f5eadcdfce283819bdaa3317698dc2ebeb0479f",
  "tabular.pt":"3ca0ff4f803e8cc802a39378bec7dde048404d6a5ee6499fd76337680ecefcbe"}
-NETWORK_DIGESTS={"pairwise.json":"73b572568acd07600b93e888559c17f40e185fa6aa1cbb4f581b973ef518ebe0",
- "graph.pt":"164eb042331ed8871016cce1aa9765a1f643dc5fcb825e0f97d4e3108947ba10",
- "no_edges.pt":"133d813d0e0e1d9acd5a94db722c6b2207c8adf7468f8fc6480188555dcb8a60",
- "tabular.pt":"4ce7f7ccd25b6dec8153c82d176b91f2d046627cd03cb4d273862d9079d46e41"}
 METHODS=("nsga2","legacy_classic","legacy_ai","repair_classic","repair_ai")
 SEEDS=(7,19)
 # Entire matrix is specified before any new solver results are inspected.
@@ -33,10 +30,6 @@ SEEDS=(7,19)
 CASES=((24,10,(8,),6.),(28,12,(12,),8.),(30,10,(8,20),8.),(32,14,(10,22),10.),
        (34,12,(10,24),10.),(36,14,(12,26),12.),(40,12,(14,28),12.),(44,14,(14,30),14.))
 
-def verify_hashes(root,expected):
-    for name,digest in expected.items():
-        if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:
-            raise ValueError("frozen file digest mismatch: "+name)
 
 def save(path,data):
     path.parent.mkdir(parents=True,exist_ok=True)

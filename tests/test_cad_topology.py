@@ -59,7 +59,7 @@ class TopologyTests(unittest.TestCase):
         self.rectangle(m)
         b=d.blocks.new("large");self.rectangle(b)
         m.add_blockref("large",(20,0))
-        with patch("ship_layout.cad_topology.MAX_ROOT_VISITS",3):
+        with patch("ship_layout.cad_linework.MAX_ROOT_VISITS",3):
             rec,stats=collect(d)
         self.assertEqual(len(rec),4)
         self.assertEqual(stats["root_inserts_budget_rolled_back"],1)

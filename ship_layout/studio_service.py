@@ -107,7 +107,7 @@ class Studio:
         self.gap_snapshot=None
         try:
             if self.models is not None:
-                from .final_validation import verify_hashes,NETWORK_DIGESTS
+                from .frozen_models import verify_hashes,NETWORK_DIGESTS
                 from .network_rankers import NetworkModels
                 verify_hashes(self.models,NETWORK_DIGESTS)
                 NetworkModels(self.models,trusted=True)
@@ -152,7 +152,7 @@ class Studio:
             if self.active is not None:_fail(409,"BUSY","One calculation is already active.")
             summary=validate_request(raw,self.models is not None)
             if raw["use_ai"]:
-                from .final_validation import verify_hashes,NETWORK_DIGESTS
+                from .frozen_models import verify_hashes,NETWORK_DIGESTS
                 try:verify_hashes(self.models,NETWORK_DIGESTS)
                 except (OSError,ValueError):_fail(409,"MODEL_INTEGRITY","Frozen model files changed or are missing. Restore the verified model bundle and restart.")
             jid=uuid.uuid4().hex;d=self.root/jid;d.mkdir(mode=0o700)
