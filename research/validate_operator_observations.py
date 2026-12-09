@@ -1,8 +1,30 @@
 """Validate actual operator facts; probe only new direct files. No training."""
-import collections, concurrent.futures, json, math
+import collections, concurrent.futures, json, math, hashlib, re, urllib.request
+import pymupdf
 from pathlib import Path
 from probe_real_vessel_sources import inspect
 ROOT=Path(__file__).parent
+def cabin_inventory(url, expected):
+    # Actual labelled cabin inventory, source PDF only. Rectangle hits are
+    # diagram observations, not inferred room polygons or metric dimensions.
+    with urllib.request.urlopen(url,timeout=20) as r:raw=r.read(32*1024*1024+1)
+    assert hashlib.sha256(raw).hexdigest()==expected
+    with pymupdf.open(stream=raw,filetype="pdf") as doc:
+        p=doc[1]
+        rects=[item[1] for path in p.get_drawings() for item in path["items"] if item[0]=="re" and item[1].get_area()>0]
+        labels=[]
+        for word in p.get_text("words"):
+            name=word[4]
+            if not re.fullmatch(r"(01|02)-\d{2}",name):continue
+            box=pymupdf.Rect(word[:4]);point=(box.tl+box.br)/2
+            matches=[r for r in rects if r.contains(point)]
+            labels.append({"cabin_id":name,"deck":name[:2],"rectangle_hits":len(matches),
+              "smallest_containing_rectangle_area_pt2":min((r.get_area() for r in matches),default=None),
+              "source_page":2,"metric_geometry":None,"training_eligible":False})
+        ids=[r["cabin_id"] for r in labels]
+        assert len(ids)==len(set(ids))
+        return {"source_sha256":expected,"cabins":sorted(labels,key=lambda r:r["cabin_id"]),
+                "deck_counts":dict(collections.Counter(r["deck"] for r in labels)),"metric_scale_verified":False}
 def main():
     d=json.loads((ROOT/"real_operator_observations.json").read_text())
     assert d["synthetic_generated"]==0 and not d["training_eligible"]
@@ -18,6 +40,10 @@ def main():
     assert not any("RCRV"==r["vessel"] or "OCRV"==r["vessel"] for r in fleet)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as p:results=list(p.map(inspect,d["intake"]))
     report={"schema":"real-operator-intake-v1","area_records":len(areas),"distinct_spaces":len(groups),"unambiguous_spaces":sum(len(g)==1 for g in groups.values()),"relation_counts":dict(collections.Counter(r["type"] for r in rel)),"fleet_rows":len(fleet),"results":results,"synthetic_generated":0,"approved_decks":0,"training_admissions":0}
+    km=next(r for r in results if r["id"]=="kilo_berthing")
+    assert km["acquisition"]=="pdf_parsed"
+    report["cabin_inventory"]=cabin_inventory(km["url"],km["sha256"])
+    assert report["cabin_inventory"]["deck_counts"]=={"01":18,"02":11}
     Path("operator_intake_report.json").write_text(json.dumps(report,indent=2))
     print("OPERATOR_REPORT "+json.dumps(report,separators=(",",":")),flush=True)
 if __name__=="__main__":main()
