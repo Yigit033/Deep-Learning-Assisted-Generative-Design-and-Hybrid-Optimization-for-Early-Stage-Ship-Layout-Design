@@ -75,18 +75,37 @@ def room(lines,seed,search,metric):
         r.update(area_m2_working=p.area*metric**2,max_uncovered_m_working=r["largest_uncovered_interval_pt"]*metric)
     return r,p
 def sally_scale(lines,rx,ry):
-    # The actual 80 ft horizontal dimension is visible at x358..696, y412.
-    # Match both source endpoints within 2 screenshot pixels, no area fitting.
+    # Visible 80 ft dimension; drawing line may be split around the label.
+    # Endpoint locations are selected by independent vertical extension support.
     a,b,y=358*rx,696*rx,412*ry
-    hits=[(abs(p-y)+abs(l-a)+abs(h-b),h-l) for p,l,h in lines["y"] if abs(p-y)<=2*ry and abs(l-a)<=2*rx and abs(h-b)<=2*rx]
-    if not hits:return None
-    _,length=min(hits)
-    return {"source_length_pt":length,"printed_m":24.384,"m_per_pt_working":24.384/length,"endpoint_geometry_verified":False}
+    extensions=[]
+    for target in (a,b):
+        c=[(abs(p-target),p,lo,hi) for p,lo,hi in lines["x"]
+           if abs(p-target)<=2*rx and lo<=y+2*ry and hi>=y-2*ry and hi-lo>=4*ry]
+        if not c:return {"status":"unresolved_extension_line","m_per_pt_working":None}
+        extensions.append(min(c)[1])
+    a,b=extensions
+    if b<=a:return {"status":"unresolved_inverted_dimension","m_per_pt_working":None}
+    axes=sorted({round(p,3) for p,lo,hi in lines["y"] if abs(p-y)<=2*ry and hi>a and lo<b})
+    if not axes:return {"status":"unresolved_dimension_axis","m_per_pt_working":None}
+    candidates=[(support(lines,"y",p,a,b),-abs(p-y),p) for p in axes]
+    (coverage,gap,n),_,axis=max(candidates)
+    # Check that both endpoints touch actual horizontal support on chosen axis.
+    ends=[any(abs(p-axis)<=.25 and lo-.5<=v<=hi+.5 for p,lo,hi in lines["y"]) for v in (a,b)]
+    length=b-a
+    expected=2*12*.0254/(3/32*72) # half-size print, as marked in drawing
+    metric=24.384/length
+    accepted=coverage>=.85 and all(ends) and abs(metric/expected-1)<=.03
+    return {"status":"working_scale_candidate" if accepted else "unresolved_dimension_support",
+      "printed_m":24.384,"source_length_pt":length,"axis_coverage":coverage,"largest_gap_pt":gap,
+      "endpoint_horizontal_support":ends,"extension_support_count":len(extensions),
+      "nominal_half_print_m_per_pt":expected,"relative_difference":metric/expected-1,
+      "m_per_pt_working":metric if accepted else None,"endpoint_geometry_verified":False,
+      "basis":"source dimension and half-size title block; not certified"}
 def inspect(key,cfg):
     with pymupdf.open(stream=acquire(key),filetype="pdf") as doc:
         page=doc[0];rx=page.rect.width/cfg["image"][0];ry=page.rect.height/cfg["image"][1]
         lines=vector_lines(page)
-        metric=E.get("unused")
         scale=None
         if key=="aurora":
             scale={"m_per_pt_working":100*.0254/72,"basis":"printed 1:100 and previous two-axis evidence; not certified"}

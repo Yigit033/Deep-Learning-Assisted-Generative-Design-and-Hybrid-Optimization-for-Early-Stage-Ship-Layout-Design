@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'research/real_vessel_sources.json'
+      - 'research/real_vessel_indexes.json'
       - 'research/probe_real_vessel_sources.py'
       - '.github/workflows/real-vessel-source-probe.yml'
 permissions:
