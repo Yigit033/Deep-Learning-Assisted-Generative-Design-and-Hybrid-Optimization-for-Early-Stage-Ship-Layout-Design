@@ -2,6 +2,7 @@ import {useLayoutEffect,useRef,useState} from "react";
 import type {Project,Point,Polygon} from "./types";
 import {bounds,path} from "./geometry";
 import * as api from "./api";
+import {GapReview} from "./GapReview";
 type Candidate={handle:string;layer:string}&({kind:"ring";polygon:Polygon;area_native:number;bounds:number[]}|{kind:"point";point:Point});
 type Inspection={sha256:string;dxf_version:string;insunits:number;meters_per_unit:number|null;entity_count:number;layers:Record<string,number>;unsupported:Record<string,number>;candidates:Candidate[]};
 const fmt=(n:number)=>n.toFixed(3);
@@ -39,5 +40,5 @@ export function CadImport({project,disabled,onApply}:{project:Project;disabled:b
  <label><input type="checkbox" checked={keepEndpoints} onChange={e=>{setKeepEndpoints(e.target.checked);setAck(false)}}/> Retain existing access endpoints if no POINT is selected (otherwise clear them)</label>
  <label><input type="checkbox" checked={ack} onChange={e=>setAck(e.target.checked)}/> I checked source units and role mapping; apply as an unvalidated concept draft</label>
  <div className="flex gap-2 flex-wrap"><button className="primary" disabled={!ready||!ack} onClick={()=>void apply()}>Apply CAD geometry</button><button disabled={!ready} onClick={exportMap}>Download CAD selection evidence</button></div></fieldset>}
- <p className="muted">DWG: convert locally with the optional ODA adapter described in STUDIO_CAD.md, then import DXF. Native DWG is not built into this browser.</p></section>
+ <p className="muted">This section is for concept geometry only. For an existing vessel, use the separate GAP review workspace below.</p><GapReview disabled={disabled||busy}/></section>
 }

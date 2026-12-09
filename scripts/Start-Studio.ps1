@@ -2,6 +2,7 @@ param(
     [string]$Python = "",
     [string]$Workspace = "",
     [string]$Models = "",
+    [string]$OdaExe = "",
     [int]$Port = 8765,
     [switch]$Setup,
     [switch]$Build,
@@ -40,6 +41,7 @@ if (-not $Workspace) { $Workspace = Join-Path $Root "results/studio" }
 $Url = "http://127.0.0.1:$Port/studio/"
 $ArgsForServer = @("-m","ship_layout.studio_service","--port","$Port","--workspace",$Workspace)
 if ($Models) { $ArgsForServer += @("--network-models",$Models) }
+if ($OdaExe) { $ArgsForServer += @("--oda-exe",(Resolve-Path -LiteralPath $OdaExe).Path) }
 if (-not $NoBrowser) {
     # Wait for actual service health, not a blind browser launch.
     $null = Start-Job -ScriptBlock {

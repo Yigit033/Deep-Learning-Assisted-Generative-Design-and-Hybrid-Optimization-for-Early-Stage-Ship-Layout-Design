@@ -92,7 +92,9 @@ def corridor_union(raw):
 
 class Studio:
     """One worker at a time; immutable requests; atomic job records and published bundles."""
-    def __init__(self,root,models=None):
+    def __init__(self,root,models=None,oda_exe=None):
+        self.oda_exe=Path(oda_exe).resolve(strict=True) if oda_exe is not None else None
+        if self.oda_exe is not None and not self.oda_exe.is_file():raise ValueError("Configured ODA converter is not a file")
         self.root=Path(root).resolve();self.root.mkdir(parents=True,exist_ok=True)
         self.lockpath=self.root/".studio.lock"
         try:
@@ -289,32 +291,49 @@ class Handler(BaseHTTPRequestHandler):
         try:return strict_json(self.rfile.read(n))
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
-    def inspect_cad(self):
+    def inspect_cad(self,review=False):
         gate=self.server.studio.cad_gate
         if not gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD inspection is active.")
-        try:return self._inspect_cad()
+        try:return self._inspect_cad(review)
         finally:gate.release()
 
-    def _inspect_cad(self):
+    def _inspect_cad(self,review=False):
         from tempfile import TemporaryDirectory
         from .cad_import import MAX_BYTES
-        if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/octet-stream":_fail(415,"CAD_REQUIRED","Send raw DXF bytes.")
+        if self.headers.get("Transfer-Encoding") or self.headers.get_content_type()!="application/octet-stream":_fail(415,"CAD_REQUIRED","Send raw CAD bytes.")
         try:n=int(self.headers.get("Content-Length","0"))
         except ValueError:_fail(400,"INVALID_LENGTH","Invalid Content-Length.")
-        if not 0<n<=MAX_BYTES:_fail(413,"CAD_LIMIT","DXF limit is 64 MiB.")
+        if not 0<n<=MAX_BYTES:_fail(413,"CAD_LIMIT","CAD limit is 64 MiB.")
+        kind=self.headers.get("X-Studio-CAD-Format","dxf")
+        if kind not in ("dxf","dwg") or (kind=="dwg" and not review):_fail(415,"CAD_FORMAT","Use GAP review for DWG; concept import accepts DXF.")
+        if kind=="dwg" and self.server.studio.oda_exe is None:_fail(409,"ODA_REQUIRED","Configure an installed ODA File Converter at Studio startup, or export a DXF copy in your CAD application.")
         with TemporaryDirectory() as tmp:
-            src=Path(tmp)/"source.dxf";out=Path(tmp)/"inspection.json"
+            src=Path(tmp)/("source."+kind);out=Path(tmp)/"inspection.json"
             with src.open("wb") as f:
                 left=n
                 while left:
                     data=self.rfile.read(min(left,1024*1024))
                     if not data:_fail(400,"TRUNCATED_CAD","Incomplete upload.")
                     f.write(data);left-=len(data)
-            try:r=subprocess.run([sys.executable,"-m","ship_layout.cad_import",str(src),str(out)],timeout=40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            except subprocess.TimeoutExpired:_fail(422,"CAD_TIMEOUT","CAD inspection exceeded 40 seconds; isolate one deck.")
+            original_digest=hashlib.sha256(src.read_bytes()).hexdigest()
+            dxf=src
+            if kind=="dwg":
+                from .cad_convert import convert_once
+                with src.open("rb") as f:magic=f.read(6)
+                if not re.fullmatch(b"AC10[0-9]{2}",magic):_fail(422,"CAD_INVALID","Unrecognized DWG header.")
+                dxf=Path(tmp)/"converted.dxf"
+                try:convert_once(self.server.studio.oda_exe,src,dxf)
+                except subprocess.TimeoutExpired:_fail(422,"DWG_TIMEOUT","DWG conversion timed out.")
+                except (OSError,ValueError,subprocess.CalledProcessError):_fail(422,"DWG_CONVERSION","Local DWG conversion failed. Check the installed converter and drawing.")
+            module="ship_layout.gap_review" if review else "ship_layout.cad_import"
+            try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            except subprocess.TimeoutExpired:_fail(422,"CAD_TIMEOUT","CAD inspection timed out; isolate one deck.")
             if not out.is_file() or out.stat().st_size>8*1024*1024:_fail(422,"CAD_INVALID","CAD inspection failed.")
             v=strict_json(out.read_bytes())
             if r.returncode!=0:_fail(422,"CAD_INVALID",v.get("error","DXF inspection failed."))
+            if review:
+                if v.get("sha256")!=hashlib.sha256(dxf.read_bytes()).hexdigest():_fail(422,"CAD_INVALID","Inspection source digest mismatch.")
+                v.update(original_sha256=original_digest,original_format=kind,conversion_used=kind=="dwg")
             return self.json(200,v)
 
     def dispatch(self,post):
@@ -329,6 +348,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not asset.is_file() or asset.is_symlink():_fail(404,"NOT_FOUND","Asset not found.")
                 return self.send_bytes(200,asset.read_bytes(),"text/javascript; charset=utf-8" if asset.suffix==".js" else "text/css; charset=utf-8")
             if post and path=="/api/v1/cad/inspect":return self.inspect_cad()
+            if post and path=="/api/v1/cad/gap-review":return self.inspect_cad(review=True)
+            if not post and path=="/api/v1/cad/capabilities":return self.json(200,{"dwg_configured":s.oda_exe is not None,"max_bytes":64*1024*1024,"review_only":True})
             if post and path=="/api/v1/geometry/corridor-union":return self.json(200,corridor_union(self.body()))
             if not post and path=="/api/v1/session":return self.json(200,{"api":API,"token":self.server.token,"network_ai_available":s.models is not None,
                                                                          "scope":"Local single-user, declared civilian concept projects only"})
@@ -360,7 +381,8 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--workspace",type=Path,default=Path("results/studio"))
     p.add_argument("--port",type=int,default=8765);p.add_argument("--network-models",type=Path)
-    a=p.parse_args();studio=Studio(a.workspace,a.network_models)
+    p.add_argument("--oda-exe",type=Path,help="Locally installed ODA File Converter executable")
+    a=p.parse_args();studio=Studio(a.workspace,a.network_models,a.oda_exe)
     try:
         with StudioHTTP(studio,a.port) as server:
             print("Studio: http://"+server.authority+"/studio/ (built frontend); legacy client at /",flush=True)
