@@ -6,6 +6,10 @@ Civilian early-stage internal arrangement research. Current scope is a reduced s
 
 Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
 
+## Current execution priority — real-data product definition (2026-12-09)
+
+See [Engineering Requirements & Product Definition](ENGINEERING_REQUIREMENTS.md) for the proposed Stage 1 baseline, implementation gaps, real-only policy and pilot acceptance plan. Historical milestones and synthetic research commands below are retained for reproducibility only; do not execute synthetic dataset generation for the current program. Real admission and field validation remain open.
+
 ## Research documents
 
 - [Literature review](LITERATURE_REVIEW.md) · [Evidence](RESEARCH_EVIDENCE.md)
