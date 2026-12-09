@@ -27,15 +27,19 @@ def rect(page,values):
     return pymupdf.Rect(x*w,y*h,X*w,Y*h)
 
 def linework(page,crop):
-    segments=[];counts={}
+    segments=[];counts={};kinds={}
+    matrix=page.rotation_matrix
     def add(a,b):
+        a=a*matrix;b=b*matrix
         if not crop.contains(a) or not crop.contains(b):return
         if a.distance_to(b)<.10:return
         segments.append(LineString([(a.x,a.y),(b.x,b.y)]))
     for path in page.get_drawings():
-        if not crop.intersects(path["rect"]) and not crop.contains(path["rect"]):continue
-        # PDF filled glyphs are excluded. Keep stroked geometry only.
-        if "s" not in path["type"]:continue
+        bounds=path["rect"]*matrix
+        if not crop.intersects(bounds) and not crop.contains(bounds):continue
+        # CAD exporters use filled outlines as well as strokes. Preserve actual
+        # straight edges, not inferred centrelines or invented door closures.
+        kinds[path["type"]]=kinds.get(path["type"],0)+1
         for item in path["items"]:
             k=item[0];counts[k]=counts.get(k,0)+1
             if k=="l":add(item[1],item[2])
@@ -46,16 +50,17 @@ def linework(page,crop):
                 q=item[1];p=[q.ul,q.ur,q.lr,q.ll,q.ul]
                 for a,b in zip(p,p[1:]):add(a,b)
             # Do not invent straight closures across curved walls or doors.
-    return segments,counts
+    return segments,counts,kinds
 
 def frame_scale(page,crop):
     # Number labels near centreline: consecutive 5-frame ticks, 0.5m/frame.
-    words=page.get_text("words",clip=crop)
+    words=page.get_text("words")
     centre=crop.y0+.45*crop.height
     candidates=[]
     for x0,y0,x1,y1,s,*_ in words:
-        if s.isdigit() and int(s) in range(0,51,5):
-            candidates.append((int(s),(x0+x1)/2,(y0+y1)/2))
+        p=pymupdf.Point((x0+x1)/2,(y0+y1)/2)*page.rotation_matrix
+        if crop.contains(p) and s.isdigit() and int(s) in range(0,51,5):
+            candidates.append((int(s),p.x,p.y))
     best=None
     for _,_,y in candidates:
         row=[(n,x) for n,x,Y in candidates if abs(Y-y)<2.5]
@@ -77,12 +82,12 @@ def frame_scale(page,crop):
 
 def analyse_view(page,v):
     crop=rect(page,v["crop"])
-    seg,counts=linework(page,crop)
+    seg,counts,kinds=linework(page,crop)
     if not seg:raise ValueError("empty stroked linework")
     scale=frame_scale(page,crop) if v.get("frame") else None
     anchors=[]
     for label in v.get("labels",[]):
-        hits=[r for r in page.search_for(label,clip=crop) if crop.contains(r)]
+        hits=[q for r in page.search_for(label) if crop.contains(q:=r*page.rotation_matrix)]
         if len(hits)==1:
             r=hits[0];anchors.append((label,Point((r.x0+r.x1)/2,(r.y0+r.y1)/2),"pdf_text"))
         else:anchors.append((label,None,"missing_or_ambiguous_text"))
@@ -110,7 +115,7 @@ def analyse_view(page,v):
                     if scale:rec["area_m2_working"]=a.area*scale["m_per_pt"]**2
                     rec["shared_with_other_seeds"]=[other for other,q,_ in anchors if other!=label and q is not None and a.covers(q)]
         results.append(rec)
-    return {"view":v["id"],"straight_segments":len(seg),"source_item_counts":counts,
+    return {"view":v["id"],"straight_segments":len(seg),"source_item_counts":counts,"path_types":kinds,"page_rotation":page.rotation,
             "grid_stats":stats,"longitudinal_scale_candidate":scale,"second_nonparallel_anchor_verified":False,
             "labels":results,"approved_rooms":0,"approved_portals":0,"optimization_eligible":False,"training_eligible":False}
 
@@ -127,7 +132,7 @@ def inspect(key,cfg):
 def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         results=list(pool.map(lambda kv:inspect(*kv),CONFIG.items()))
-    report={"schema":"real-only-geometry-diagnostics-v1","source_count":len(results),"synthetic_generated":0,"approved_decks":0,"results":results}
+    report={"schema":"real-only-geometry-diagnostics-v2","source_count":len(results),"synthetic_generated":0,"approved_decks":0,"results":results}
     Path("real_geometry_report.json").write_text(json.dumps(report,indent=2))
     for r in results:print("REAL_GEOM "+json.dumps(r,separators=(",",":")),flush=True)
     # Fail if no actual source view was processed. Never promote candidates.
