@@ -1,0 +1,51 @@
+[
+  {
+    "id": "bourbon_psv",
+    "url": "https://www.bourbonoffshore.com/en/fleet/PSV",
+    "pattern": "\\.pdf$",
+    "kind": "fleet_specification_candidate",
+    "max": 25
+  },
+  {
+    "id": "delaware_sharp",
+    "url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
+    "pattern": "rvSharp.*(?:General|Lab|Profile).*\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 8
+  },
+  {
+    "id": "sproul",
+    "url": "https://scripps.ucsd.edu/ships/sproul/deck-plans",
+    "pattern": "(?:maindeck|hold|01level|02level|01_level|02_level|outboard|deck).*\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 10
+  },
+  {
+    "id": "atlantic_explorer",
+    "url": "https://bios.asu.edu/ship-ops/vessel-specifications",
+    "pattern": "Atlantic_Explorer_General_Arrangement.*\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 6
+  },
+  {
+    "id": "langseth_dwg",
+    "url": "https://lamont.columbia.edu/content/marcus-g-langseth-vessel-schematics-autocad-files-dwg",
+    "pattern": "\\.dwg$",
+    "kind": "native_drawing_candidate",
+    "max": 10
+  },
+  {
+    "id": "meteor",
+    "url": "https://www.ldf.uni-hamburg.de/en/meteor/technisches.html",
+    "pattern": "generalplan.*\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 2
+  },
+  {
+    "id": "merian",
+    "url": "https://www.ldf.uni-hamburg.de/merian/technisches.html",
+    "pattern": "generalplan.*\\.pdf$",
+    "kind": "vessel_drawing_candidate",
+    "max": 2
+  }
+]

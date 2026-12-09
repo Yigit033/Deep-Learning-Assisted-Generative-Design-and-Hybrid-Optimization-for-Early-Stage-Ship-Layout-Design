@@ -3,6 +3,8 @@ No raw drawings, extracted paths/text or training data are written by default.
 For a licensed local source use a separate reviewed extraction process.
 """
 import concurrent.futures
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
 import hashlib
 import json
 import re
@@ -48,13 +50,51 @@ def inspect(row):
         r.update(acquisition="failed",error=f"{type(e).__name__}: {str(e)[:250]}")
     return r
 
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            href=dict(attrs).get("href")
+            if href:self.links.append(href)
+
+def discover(rows):
+    seen={r["url"] for r in rows}
+    stats=[]
+    for idx in json.loads(SOURCES.with_name("real_vessel_indexes.json").read_text(encoding="utf-8")):
+        info={"id":idx["id"],"url":idx["url"],"added":0}
+        try:
+            with urllib.request.urlopen(idx["url"],timeout=20) as response:
+                data=response.read(4*1024*1024+1)
+                origin=response.geturl()
+            if len(data)>4*1024*1024:raise ValueError("index exceeds limit")
+            parser=LinkParser();parser.feed(data.decode("utf-8",errors="replace"))
+            for href in parser.links:
+                url=urljoin(origin,href).split("#")[0]
+                u=urlsplit(url)
+                if u.scheme!="https" or u.hostname!=urlsplit(origin).hostname:continue
+                if not re.search(idx["pattern"],unquote(u.path),re.I):continue
+                if url in seen:continue
+                seen.add(url)
+                fmt="dwg" if u.path.lower().endswith(".dwg") else "pdf"
+                rows.append({"id":idx["id"]+"_"+str(info["added"]+1),"url":url,"format":fmt,"kind":idx["kind"],
+                             "index_url":idx["url"],"license":"unverified; no redistribution or training admission"})
+                info["added"]+=1
+                if info["added"]>=idx["max"]:break
+        except Exception as e:info["error"]=f"{type(e).__name__}: {str(e)[:180]}"
+        stats.append(info)
+        print("INDEX_PROBE "+json.dumps(info),flush=True)
+    return stats
+
 def main():
     rows=json.loads(SOURCES.read_text(encoding="utf-8"))
+    indexes=discover(rows)
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results=list(pool.map(inspect,rows))
     report={"version":"real-vessel-source-probe-v1","source_count":len(rows),
             "parsed_or_signature_verified":sum(r["acquisition"]!="failed" for r in results),
-            "approved_geometry_count":0,"results":results}
+            "approved_geometry_count":0,"indexes":indexes,"results":results}
     Path("source_probe_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
     for r in results:
         print("SOURCE_PROBE "+json.dumps(r,separators=(",",":")),flush=True)

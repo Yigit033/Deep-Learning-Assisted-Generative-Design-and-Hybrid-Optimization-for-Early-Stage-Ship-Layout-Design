@@ -172,5 +172,47 @@
     "format": "pdf",
     "url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/643fd3a94fefeb58419ec234/1747392395507/MV%2BSanco%2BSwift%2BTechnical%2BSpecification.pdf",
     "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sharp_upper",
+    "url": "https://www.udel.edu/content/dam/udelImages/ceoe/documents/marine-operations/rvSharp-GeneralUpper.pdf",
+    "kind": "vessel_drawing_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sharp_lower",
+    "url": "https://www.udel.edu/content/dam/udelImages/ceoe/documents/marine-operations/rvSharp-GeneralLower.pdf",
+    "kind": "vessel_drawing_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sproul_main",
+    "url": "https://scripps.ucsd.edu/system/files/2020-08/maindeck_0.pdf",
+    "kind": "vessel_drawing_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "atlantic_explorer_main",
+    "url": "https://bios.asu.edu/sites/default/files/imported-bios/Atlantic_Explorer_General_Arrangement_Drawings-Main-Deck-Hold-Level.pdf",
+    "kind": "vessel_drawing_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "bourbon_topaz",
+    "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/bourbon-topaz-4925-t-dwt-dp2.pdf",
+    "kind": "fleet_specification_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "celtic_explorer",
+    "url": "https://www.marine.ie/Home/sites/default/files/MIFiles/Docs/ResearchVessels/MI-210sq-Tech%20Spec%20CE-Update%202015%20FINAL.pdf?language=en",
+    "kind": "vessel_drawing_candidate",
+    "format": "pdf",
+    "license": "unverified; no redistribution or training admission"
   }
 ]

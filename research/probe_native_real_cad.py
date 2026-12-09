@@ -3,11 +3,82 @@ Export factual aggregate CAD diagnostics only; no source coordinates/geometry.
 """
 import collections, hashlib, json, os, pathlib, subprocess, tempfile, urllib.request
 import ezdxf
+import re, math, statistics, unicodedata
+from shapely import union_all
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import polygonize
+from shapely.strtree import STRtree
 
 URL="https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Arranjo_Geral.dwg"
 SHA="5adf29127312064adf9dd1491cb9543447bba936354875220fbe23157cc5d390"
 def hist(entities):
     return dict(collections.Counter(e.dxftype() for e in entities))
+def normalized(value):
+    return "".join(c for c in unicodedata.normalize("NFKD",value.lower()) if not unicodedata.combining(c))
+
+# Keyword classes are explicitly hypotheses, not certified room identities.
+PATTERNS={"accommodation":r"\b(camarote|cabine|cabina|cabin|beliche|alojamento)\b",
+          "lab":r"\b(laboratorio|laboratory|lab)\b",
+          "machinery":r"\b(maquinas|maquina|engine|machinery|motores|motor)\b",
+          "sanitary":r"\b(wc|w\.c\.|sanitario|sanitarios|duche|banho|toilet)\b",
+          "galley":r"\b(cozinha|galley|copa)\b",
+          "circulation":r"\b(corredor|passagem|escada|hall|corridor)\b",
+          "store":r"\b(paiol|armazem|store|storage|despensa)\b",
+          "bridge":r"\b(ponte|bridge|comando|wheelhouse|navegacao)\b",
+          "mess":r"\b(refeitorio|sala|mess|sal[oã]o)\b"}
+def semantic(m):
+    layers={}
+    labels=[]
+    lines=[]
+    lengths=[]
+    closed=[]
+    for e in m:
+        typ=e.dxftype();layer=e.dxf.layer
+        rec=layers.setdefault(layer,collections.Counter());rec[typ]+=1
+        if typ in ("TEXT","MTEXT"):
+            raw=e.plain_text() if typ=="MTEXT" else e.dxf.text
+            txt=normalized(raw)
+            kinds=[k for k,p in PATTERNS.items() if re.search(p,txt)]
+            if kinds:labels.append((str(e.dxf.handle),kinds,Point(e.dxf.insert.x,e.dxf.insert.y)))
+        if typ=="LINE":
+            a,b=e.dxf.start,e.dxf.end
+            if abs(a.z-b.z)>1e-6:continue
+            line=LineString([(a.x,a.y),(b.x,b.y)])
+            if line.length>1e-9:lines.append((layer,line));lengths.append(line.length)
+        if typ=="LWPOLYLINE" and e.closed:
+            pts=list(e.get_points("xyb"))
+            if len(pts)>=3 and all(abs(p[2])<1e-9 for p in pts):
+                poly=Polygon([(p[0],p[1]) for p in pts])
+                if poly.is_valid and poly.area>0:closed.append(poly)
+    if not lines:return {"error":"no planar linework"}
+    # Resolution relative to measured native line lengths; no physical units assumed.
+    median=statistics.median(lengths)
+    grids=[median*x for x in (1e-6,1e-5,1e-4)]
+    # Use all actual straight segments; do not bridge open doors or approximate arcs.
+    # Closed faces are not automatically rooms.
+    sets=[];diag=[]
+    for g in grids:
+        union=union_all([l for _,l in lines],grid_size=g)
+        polys=[p for p in polygonize(list(union.geoms) if hasattr(union,"geoms") else [union]) if p.is_valid and p.area>0]
+        sets.append((polys,STRtree(polys)))
+        diag.append({"grid_native":g,"face_count":len(polys)})
+    matches=[]
+    for handle,classes,point in labels:
+        hits=[[polys[i] for i in tree.query(point,predicate="covered_by")] for polys,tree in sets]
+        row={"source_handle":handle,"keyword_classes":classes,"face_matches":[len(h) for h in hits],"stable":False}
+        if all(len(h)==1 for h in hits):
+            a=hits[1][0]
+            ious=[a.intersection(h[0]).area/a.union(h[0]).area for h in hits]
+            row.update(min_iou=min(ious),native_area=a.area,stable=min(ious)>=.95)
+        matches.append(row)
+    return {"layer_entity_counts":{k:dict(v) for k,v in layers.items()},
+            "planar_line_count":len(lines),"median_native_line_length":median,
+            "straight_closed_polyline_count":len(closed),"keyword_label_count":len(labels),
+            "keyword_classes":dict(collections.Counter(k for _,ks,_ in labels for k in ks)),
+            "polygonization":diag,"label_face_diagnostics":matches,
+            "stable_label_face_candidates":sum(r["stable"] for r in matches),
+            "approved_rooms":0,"approved_portals":0,"physical_scale_verified":False}
+
 def main():
     with tempfile.TemporaryDirectory() as t:
         p=pathlib.Path(t)
@@ -33,6 +104,7 @@ def main():
              "insert_count":len(inserts),"layout_counts":{l.name:len(l) for l in doc.layouts},
              "audit_errors":len(audit.errors),"audit_fixes":len(audit.fixes),
              "training_eligible":False,"optimization_eligible":False,"synthetic_generated":0}
+        out["semantic_diagnostic"]=semantic(m)
         pathlib.Path("native_cad_report.json").write_text(json.dumps(out,indent=2))
         print("NATIVE_CAD "+json.dumps(out),flush=True)
 if __name__=="__main__":main()
