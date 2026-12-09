@@ -17,3 +17,18 @@
 
 /* Wheel ownership is local to the CAD viewport, not the whole page. */
 .cad-viewport{display:flex;flex-direction:column;flex:1;min-width:0;overscroll-behavior:contain;user-select:none}.cad-viewport .gap-canvas-host{overscroll-behavior:contain;touch-action:none}.cad-viewport .canvasbar{flex-wrap:wrap}.cad-viewport .gap-canvas.pan:active{cursor:grabbing}
+
+/* Fixed viewport geometry: inspector content must not resize the CAD camera. */
+.gap-grid{align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.gap-grid>.gap-layers,.gap-grid>.gap-inspector{height:clamp(540px,74vh,820px);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.gap-grid>.gap-drawing{height:clamp(540px,74vh,820px);min-height:0;overflow:hidden}
+.gap-drawing .cad-viewport{min-height:0;flex:1}
+.gap-drawing .gap-canvas-host{height:0;min-height:0;flex:1}
+.gap-drawing .canvasbar,.gap-drawing .canvasfoot,.gap-tools{flex:none}
+.gap-candidate-head{display:flex;align-items:center;justify-content:space-between;color:#b8d1e0;margin:12px 0 6px}
+.gap-candidate-list{height:200px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border:1px solid var(--line);border-radius:6px;padding:4px}
+.gap-candidate{width:100%;text-align:left;display:flex;flex-direction:column;gap:4px;padding:8px;white-space:normal;overflow-wrap:anywhere;border:1px solid transparent;margin:0 0 3px!important;background:#142535}
+.gap-candidate strong{font-size:12px;line-height:1.35}.gap-candidate span{font-size:10px;color:#a8bfce}.gap-selected-detail{border:1px solid #456379;background:#142535;border-radius:7px;padding:10px;margin-top:10px;overflow-wrap:anywhere}
+.gap-area-evidence{padding:8px;border-top:1px solid var(--line);margin-top:8px;color:#c9dce7}.gap-readiness{font-size:11px;color:#a8bfce}.gap-readiness p{margin:5px 0}.gap-inline-check{display:flex!important;align-items:center;gap:6px}
+@media(max-width:1100px){.gap-grid{grid-template-rows:auto auto}.gap-grid>.gap-inspector{height:auto;max-height:650px}.gap-grid>.gap-drawing,.gap-grid>.gap-layers{height:clamp(440px,66vh,700px)}}
+@media(max-width:700px){.gap-grid>.gap-layers{height:auto;max-height:260px}.gap-grid>.gap-drawing{height:clamp(380px,60vh,620px)}}
