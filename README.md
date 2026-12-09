@@ -1,143 +1,86 @@
-# Deep Learning-Assisted Generative Design and Hybrid Optimization for Early-Stage Ship Layout Design
+# Ship Layout Studio
 
-Civilian early-stage internal arrangement research. Current scope is a reduced single-deck benchmark, not a complete naval-architecture or certification tool.
+**Deep learning–assisted generative design and hybrid optimization for early-stage ship layout design.**
 
-## Current milestone — v0.29
+Ship Layout Studio generates internal arrangement alternatives for a single civilian deck. You declare the deck geometry, fixed spaces, circulation and room program, and it returns several audited layouts within seconds. Every layout is checked independently and exported as an editable metric DXF and SVG drawing. It also opens existing general-arrangement (GA) drawings for structured review and bounded partition-revision drafts.
 
-Reference exhaustive/budgeted search, independent constraint validator, CP-SAT discrete Pareto search, and NSGA-II greedy-decoder comparator. Paired time-budgeted pilot framework with fixed-reference hypervolume and auditable artifacts. Synthetic dataset factory with grouped splits, action labels and graph features. Crowded v2 scenario generator, ranking/classification readiness gates and label replay audit. Constraint-aware expert teacher and CP-SAT label audit. Development ML baselines (ridge, histogram boosting, XGBoost and logistic classification); inspect CI for results.
+The project is both a master's thesis and the foundation of a product. This repository is the working software. The research question and the evidence behind it are in [docs/THESIS.md](docs/THESIS.md).
 
-## Current execution priority — real-data product definition (2026-12-09)
+> **Status: v0.43 research prototype.** Local, single-user, Windows-first. It is not a class, SOLAS or flag-state compliance tool, and its output is a concept drawing, not a production drawing. No real vessel deck has been admitted for validation yet. See [Limitations](#limitations).
 
-See [Engineering Requirements & Product Definition](ENGINEERING_REQUIREMENTS.md) for the proposed Stage 1 baseline, implementation gaps, real-only policy and pilot acceptance plan. Historical milestones and synthetic research commands below are retained for reproducibility only; do not execute synthetic dataset generation for the current program. Real admission and field validation remain open.
+## What it does
 
-## Research documents
+| | |
+|---|---|
+| **Concept generation** | A versioned JSON project (deck polygon with holes, fixed exclusions, corridor network, zones, room program, weighted relations, hard adjacency rules) goes in. A Pareto set of feasible layouts comes out, with phase timings, physical metrics and a SHA-256 manifest. |
+| **Hybrid search** | Exact constraint validation, randomized local search, CP-SAT, NSGA-II and Pareto destroy-and-repair share one strictly timed archive. Optional learned rankers (pairwise linear and GINE graph network) reorder candidates but never prune them. |
+| **Design intelligence** | Post-search assessment: residual usable area, relationship path costs, zone use and room margins. Includes preference-weighted re-ranking and a geometrically diverse shortlist. |
+| **CAD in and out** | DXF import with explicit role mapping. Optional DWG import and export through a locally installed ODA File Converter. Every exported DXF is re-opened and compared with its source coordinates before it is published. |
+| **Studio** | A local browser application with a geometry editor, room program and relationship matrix, job control, 2D and schematic 3D result viewers, Pareto comparison, and existing-GA review. |
 
-- [Literature review](LITERATURE_REVIEW.md) · [Evidence](RESEARCH_EVIDENCE.md)
-- [Existing solutions](EXISTING_SOLUTIONS.md) · [Dataset research](DATASET_RESEARCH.md)
-- [Problem formulation](PROBLEM_FORMULATION.md) · [Research gap](RESEARCH_GAP.md)
-- [Executable prototype](PROTOTYPE_SPEC.md) · [Reference results](BASELINE_RESULTS.md)
-- [Advanced optimization](ADVANCED_OPTIMIZATION.md) · [Scientific benchmark](SCIENTIFIC_BENCHMARK.md) · [Dataset factory](DATASET_FACTORY.md) · [Dataset quality](DATASET_QUALITY.md) · [Expert labeling](EXPERT_LABELING.md) · [ML baseline](ML_BASELINE.md) · [Data realism](DATA_REALISM.md) · [GNN pilot](GNN_PILOT.md) · [Project status](PROJECT_STATUS.md) · [Hybrid foundation](HYBRID_FOUNDATION.md) · [Hybrid benchmark](HYBRID_BENCHMARK.md) · [Search optimization](SEARCH_OPTIMIZATION.md) · [Real data acquisition](REAL_DATA_ACQUISITION.md) · [Metric geometry](METRIC_GEOMETRY.md) · [CAD semantic review](CAD_SEMANTIC_REVIEW.md) · [CAD topology](CAD_TOPOLOGY.md) · [Selected deck review](DECK_REVIEW.md) · [Design demonstrator](DESIGN_DEMONSTRATOR.md) · [Engineering constraints](ENGINEERING_CONSTRAINTS.md) · [Metric dataset](METRIC_DATASET.md) · [Metric quality and diversity](METRIC_DATASET_QUALITY.md) · [Engineering features](ENGINEERING_FEATURES.md) · [External data plan](EXTERNAL_DATA_PLAN.md)
+A 24-room deck with a crossing corridor network (2,688 grid cells) yields its first feasible layout in about 0.6 s. A 10 s search returns four independently audited alternatives with DXF and SVG drawings.
 
-## Quick start
+## Quick start (Windows)
 
-Python 3.10 or 3.12, from repository root:
+You need Python 3.12. Node 22 is only required to rebuild the frontend from source.
 
-```bash
-python -m unittest discover -s tests -v
-python -m ship_layout examples/civilian_deck.json --budget 25000 --output result.json
+```bat
+Start-Studio.cmd -Setup        :: first run: creates .venv and installs locked dependencies
+Start-Studio.cmd               :: later runs: opens http://127.0.0.1:8765/studio/
 ```
 
-Optional advanced solvers (install in a virtual environment):
+Options, AI model installation, DWG conversion, workspace and log locations, and troubleshooting are covered in the [Studio guide](docs/STUDIO.md).
+
+## Engine without the UI
+
 ```bash
-python -m pip install -r requirements-optimization.txt
-python -m unittest discover -s tests -v
-python -m ship_layout.benchmark examples/civilian_deck.json --output comparison.json
+python -m pip install -r requirements-optimization.txt -r requirements-real-data.txt -c constraints.txt
+python -m ship_layout.concept_project examples/concept_project_24_network.json \
+    --output results/c24 --seconds 10 --strategy repair
 ```
 
-On Windows use `py` if needed. Advanced tests skip without optional dependencies; separate CI installs them. Comparison output records method-specific budgets, status, independently validated archives and software versions. It is a smoke comparison, not a fair ranking.
+The output directory holds `report.json`, `alternatives.csv`, one DXF and one SVG per design, `project.json` and `manifest.json`. Add `--preferences examples/design_preferences.json` for the design-intelligence report. Add `--models <dir> --trusted-models` to use the frozen learned rankers. Omitting them runs the classical search only.
 
-Run the paired pilot (optional solvers installed):
+## Development
+
 ```bash
-python -m ship_layout.scientific --seconds 0.5 --seeds 1 2 --output results/pilot
+python -m venv .venv && .venv/Scripts/activate      # Linux/macOS: source .venv/bin/activate
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-gnn.txt -r requirements-real-data.txt -c constraints.txt
+python -m unittest discover -s tests              # full suite; CI fails on any skip
+cd frontend && npm ci && npm run build && npx playwright test
 ```
-Results are pilot-only, with cooperative deadlines and actual overruns logged.
 
-Generate the synthetic learning pilot (no optional dependencies required):
-```bash
-python -m ship_layout.dataset --families 24 --variants 2 --output data/processed/pilot-v1
+Python 3.10 and 3.12 are tested. `constraints.txt` and `frontend/package-lock.json` lock every transitive dependency, so CI and the launcher install the same versions. Architecture and module boundaries are described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Repository layout
+
 ```
-Inspect manifest and split JSONL; dataset files remain outside source control.
-
-Generate the crowded data quality pilot:
-```bash
-python -m ship_layout.dataset_quality --output data/processed/pilot-v2
+ship_layout/     engine, learned-ranking inference, CAD adapters, Studio service
+frontend/        React 19 + TypeScript + Tailwind Studio UI, Playwright browser tests
+tests/           unittest suite, including the product/research architecture boundary
+examples/        declared synthetic concept projects and preference presets
+scripts/         Windows launcher and portable packager
+docs/            architecture, Studio guide, thesis, reproducibility, project history
 ```
-Inspect quality.json; a false readiness gate is not an implementation failure.
 
-Run the expert curriculum (optional solvers installed):
-```bash
-python -m ship_layout.expert_pilot --output data/processed/pilot-v3
-```
-Inspect manifest quality gates and separate CP audit.
+## Documentation
 
-For P4.1, download the frozen expert-labeling pilot artifact and follow [ML_BASELINE.md](ML_BASELINE.md).
+- [Studio guide](docs/STUDIO.md): install, run, workspaces, logs, AI models, DWG, troubleshooting
+- [Architecture](docs/ARCHITECTURE.md): layers, search portfolio, enforced product boundary, service security model
+- [Thesis](docs/THESIS.md): research question, verified results including negative ones, planned experiments
+- [Reproducibility](docs/REPRODUCIBILITY.md): locked dependencies, CI gates, archived evidence, re-running past experiments
+- [Changelog](CHANGELOG.md) and the [project history](docs/history/README.md) (milestone notes v0.1–v0.43)
 
-P4.2 graph pilot: see [GNN_PILOT.md](GNN_PILOT.md) for CPU dependencies, frozen artifacts and reproduction.
+## Limitations
 
-P5.1: see [HYBRID_FOUNDATION.md](HYBRID_FOUNDATION.md) for frozen model artifacts and hybrid pilot.
+- Single deck on a finite grid with rectangular rooms. There is no multi-deck synthesis, hull form, stability, structure, fire zoning, weight or HVAC analysis.
+- Only two optimization objectives are used: weighted access distance and bounding-box gap. Design-intelligence criteria are applied after the search.
+- No feasible result within the budget does **not** prove the problem infeasible.
+- Learned guidance is experimental. In frozen evaluations it has not yet beaten the strongest classical control (see [Thesis](docs/THESIS.md)), so classical search is the default.
+- CAD import accepts closed planar `LWPOLYLINE` and `POINT` entities for concept mapping. Existing-GA review covers bounded planar linework. Real DWG conversion depends on the user's licensed converter.
+- Local use only: never expose the service to a network.
 
-P5.2: see [HYBRID_BENCHMARK.md](HYBRID_BENCHMARK.md); run `python -m ship_layout.hybrid_benchmark` with frozen model artifacts.
+## Data and licensing
 
-P5.3: opt-in incremental features and shared graph state; run `python -m ship_layout.search_optimization` with frozen artifacts.
-
-## Roadmap
-
-- P0: focused literature and problem definition drafted; full systematic review and supervisor approval outstanding.
-- P1/P2.1: finite-grid model, validator and reference search.
-- P2.2: CP-SAT and NSGA-II integration; both Python 3.10/3.12 CI jobs passed.
-- P2.3: paired pilot framework; 30 pilot runs and 20 tests passed; Python 3.12 advanced CI also passed.
-- P3.1: grouped synthetic dataset and action-level graph features; CI passed.
-- P3.2: crowded generator and quality audit; ranking gate failed, classification pilot gate passed.
-- P3.3: expert pilot passed both development quality gates; 2,589 labeled actions.
-- P4.1: tabular baseline passed; ridge/logistic selected on development validation.
-- P4.2: graph pilot passed; GNN mean ranking 69.36%, Ridge 72.08% (development validation).
-- P5.1: integration verified, 42 tests and 15 runs passed.
-- P5.2: matched wall/branch development benchmark; inspect Hybrid performance benchmark CI.
-- P5.3: 50 tests and 144 runs passed; fixed-branch median speed ratios 1.90 heuristic, 1.69 ML, 1.54 GNN. Optimized path remains explicit for reproducibility.
-- P6.1: actual pinned DXF acquired and parsed, all CI passed.
-- P6.2: metric geometry foundation, explicit CAD extraction and real survey; human calibration and semantic review outstanding.
-- P6.2.1: semantic survey verified; no accepted physical scale or room polygon.
-- P6.2.2: real topology CI passed; 14,451 linework primitives and 7,420 unreviewed faces.
-- P6.2.3: selected Gunnerus 1-Deck, documented mm units, local review and trace audit; inspect CI.
-- P6.3a: conservative synthetic metric bridge and solver-generated design previews; real geometry remains blocked on qualified review.
-- P6.3: engineering hard-domain filters and independent metric audit; inspect Engineering constraint pilot CI.
-- P6.3b: common engineering constraints for CP-SAT, NSGA-II and expert action labels; exact controls and development integration pilot in CI.
-- P6.3b: verified 148-layout exact control, infeasible control and five-method pilot.
-- P6.4: grouped metric synthetic generator, independent labels and readiness gates; inspect Metric engineering dataset pilot CI.
-- P6.4.2: v1 verified; ranking blocked by four near-geometry cross-split pairs.
-- P6.4.3: diversified v2 and pre-label component splitting, budget/CP challenges; inspect readiness report before training.
-
-No AI performance, engineering compliance or industrial readiness claim. Do not commit proprietary drawings, credentials or unlicensed data. Repository currently public.
-
-- P6.4.4: versioned 44-field metric encoder and 28-node/4-edge graph features; development-only audit, no training.
-
-- [P6.5a metric development training](METRIC_TRAINING.md): fixed protocol, frozen synthetic data, no holdout reads; check CI.
-
-- [P6.5b matched-budget metric benchmark](METRIC_BENCHMARK.md): new rankers, timed Pareto archive, 220 paired runs planned, see CI for actual outcomes.
-
-- [P6.5c grouped neural ranking](METRIC_RANK_LEARNING.md): fixed ranking objective/architecture ablations and 230 online paired runs planned; v0.25 baseline verified.
-
-- [P6.5d real-area challenge and controlled scaling](REAL_CALIBRATION_SCALING.md): Gunnerus reported-area synthetic surrogates and fresh v3 dataset; no real geometry or training admission, CI pending.
-
-- [P6.5d.3 gated learning curve](LEARNING_CURVE.md): nested geometry-component data scaling, 48 training runs planned; real-area short-budget failures documented.
-
-- [P6.6 adaptive engine](ADAPTIVE_ENGINE.md): first-feasible local ordering, bounded AI shortlist, exact geometry cache and 408 matched stress runs planned.
-
-- [V3.1 sampling repair](V31_SAMPLING_REPAIR.md): gated retraining, original V3 retained.
-- [Real geometry validation](REAL_GEOMETRY_VALIDATION.md): source-grounded evidence and explicit independent validation blockers.
-
-- [End-to-end concept design engine](CONCEPT_PRODUCT.md): versioned project input, multi-start learned/classic portfolio, audited metric DXF/SVG export. v0.31 implementation, CI pending.
-
-- [Expanded geometry and circulation](EXPANDED_GEOMETRY.md): v0.32 opt-in network project, expanded limits and exact bitboard search; frozen models excluded until validated.
-
-- [Network-aware AI](NETWORK_AI.md): mixed room/segment graph, new development training and opt-in network model integration, CI pending. DXF verified; native DWG future adapter.
-
-- [Advanced engineering optimization](ADVANCED_OPTIMIZATION.md): opt-in incumbent-based Pareto repair, AI/classical ablation and audited CAD comparison, v0.34.
-
-- [Engineering design intelligence](DESIGN_INTELLIGENCE.md): physical assessment, user preferences, diverse shortlist and offline CAD comparison report (v0.35, CI pending).
-
-- [Frozen scientific evaluation](FINAL_SCIENTIFIC_VALIDATION.md): P1 heldout inference and dense network matched evaluation, real validation explicitly blocked (v0.36).
-
-- [Studio application architecture](STUDIO_ARCHITECTURE.md): local API and functional browser integration preview, v0.37; run `python -m ship_layout.studio_service`. Full GUI not yet implemented.
-
-- [Interactive geometry editor](STUDIO_GEOMETRY.md): React/TypeScript/Tailwind local-first workspace, SVG metric editing, validation and actual CAD jobs (v0.38, browser CI pending).
-
-- [Compartment and relationship designer](STUDIO_PROGRAM.md): editable room requirements and symmetric matrix in the shared metric project (v0.39). Windows localhost instructions included.
-
-- [Generation workspace and computed 2D/3D viewer](STUDIO_RESULTS.md): v0.40, real job snapshot, selectable exported alternatives, Three.js illustrative extrusion (CI pending).
-
-- [Engineering intelligence explorer](STUDIO_INTELLIGENCE.md): v0.41, Pareto plot, same-scale comparison, preference re-ranking and evidence tables.
-
-- [CAD integration](STUDIO_CAD.md): v0.42 DXF import and optional local ODA DWG conversion with concept-entity roundtrip gate.
-
-- [Product QA and Windows launcher](STUDIO_PRODUCT_QA.md): v0.43 release candidate; portable packaging and verified optional model installer, test gates pending.
+No proprietary, third-party or unlicensed drawings are committed to this repository. Restricted source-derived reports stay outside it. All rights reserved: no open-source license has been granted at this stage. Contact the author about evaluation, research or commercial use.

@@ -3,7 +3,7 @@ import argparse,subprocess,zipfile
 from pathlib import Path
 def package(root,out):
     root=Path(root).resolve();out=Path(out).resolve()
-    paths=subprocess.check_output(["git","ls-files","-z","ship_layout","examples","scripts","Start-Studio.cmd","requirements-optimization.txt","requirements-real-data.txt","requirements-learning.txt","requirements-gnn.txt","constraints.txt","STUDIO_ARCHITECTURE.md","STUDIO_GEOMETRY.md","STUDIO_PROGRAM.md","STUDIO_RESULTS.md","STUDIO_INTELLIGENCE.md","STUDIO_CAD.md","STUDIO_PRODUCT_QA.md","README.md"],cwd=root).decode().split("\0")
+    paths=subprocess.check_output(["git","ls-files","-z","ship_layout","examples","scripts","Start-Studio.cmd","requirements-optimization.txt","requirements-real-data.txt","requirements-learning.txt","requirements-gnn.txt","constraints.txt","README.md","CHANGELOG.md","docs/STUDIO.md","docs/ARCHITECTURE.md"],cwd=root).decode().split("\0")
     paths=[root/p for p in paths if p]
     dist=root/"frontend/dist"
     if not (dist/"index.html").is_file():raise ValueError("Build frontend first")

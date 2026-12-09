@@ -87,4 +87,4 @@ No product license has been purchased, no commercial software has been installed
 - [ ] Compare search methods before implementing CAD integration.
 
 ## 2026-12-07 implementation decision
-Added R0, a dependency-free finite-grid exhaustive/budgeted classical reference, before CP-SAT and NSGA-II. It provides a tiny-instance correctness oracle rather than a scalable industrial optimizer. See [PROTOTYPE_SPEC.md](PROTOTYPE_SPEC.md).
+Added R0, a dependency-free finite-grid exhaustive/budgeted classical reference, before CP-SAT and NSGA-II. It provides a tiny-instance correctness oracle rather than a scalable industrial optimizer. See [PROTOTYPE_SPEC.md](../history/PROTOTYPE_SPEC.md).

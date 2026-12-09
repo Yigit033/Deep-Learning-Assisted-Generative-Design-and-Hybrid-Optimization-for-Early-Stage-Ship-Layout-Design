@@ -1,0 +1,105 @@
+# Studio guide
+
+Studio is a local, single-user browser application. A Python service bound to `127.0.0.1` runs the concept engine and CAD workers in isolated subprocesses. The browser UI is served from the same address. Nothing is uploaded anywhere.
+
+## Requirements
+
+- Windows 10 or 11 with **Python 3.12**. The `py` launcher is used to create the environment.
+- Node 22, only if you rebuild the frontend (`-Build`) or work from a checkout without `frontend/dist`. Release packages include the prebuilt frontend.
+- Optional: CPU PyTorch 2.6.0 and the frozen model bundle, for experimental AI guidance.
+- Optional: a licensed, locally installed [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter), for DWG files.
+
+## Install and start
+
+```bat
+Start-Studio.cmd -Setup                 :: create .venv, install locked classical dependencies
+Start-Studio.cmd                        :: start; the browser opens once the service reports healthy
+```
+
+| Option | Effect |
+|---|---|
+| `-Setup` | Creates `.venv` with Python 3.12 if missing and installs the dependencies pinned by `constraints.txt`. With `-Models`, it also installs CPU torch and the GNN dependencies. |
+| `-Models <dir>` | Enables experimental AI guidance from a verified model directory, normally `results/network-learning`. |
+| `-OdaExe <path>` | Enables DWG import through the given ODA File Converter executable. |
+| `-Workspace <dir>` | Sets where jobs and logs are stored. The default is `results/studio`. |
+| `-Port <n>` | Sets the loopback port. The default is 8765. |
+| `-Build` | Rebuilds the frontend with `npm ci && npm run build`. |
+| `-NoBrowser` | Starts the service without opening a browser. |
+| `-Python <exe>` | Uses an existing interpreter instead of `.venv`. |
+
+Stop Studio with Ctrl+C or by closing its window. Closing the window kills the process without cleanup; the next start recovers by itself (see [Workspace](#workspace-and-logs)).
+
+Without the launcher, use `python -m ship_layout.studio_service --workspace results/studio --port 8765 [--network-models DIR] [--oda-exe PATH]`.
+
+## Working in Studio
+
+**Concept design**
+
+1. **Geometry.** Edit the deck outline, corridor segments, fixed exclusions, zones and access points on a metric SVG canvas. Undo and redo are available. Projects can be imported and exported as JSON, and the templates in `examples/` are a starting point.
+2. **Program.** Define rooms with minimum area, allowed rectangular shapes, zone, minimum side, wall contact and maximum corridor path. Relations go in a symmetric matrix: distance weight plus required or forbidden adjacency.
+3. **Generate.** Choose the search budget (1–120 s), seed, strategy (`legacy`, `repair` or `nsga2`) and preference weights. One job runs at a time and can be cancelled.
+4. **Results.** Every published alternative is shown from the job's verified bundle, never from the current draft. The 2D view shows exact metric geometry. The 3D view is a schematic extrusion. A Pareto explorer, same-scale comparison and preference re-ranking are available, and DXF and SVG downloads are hash-checked.
+
+Validation in the browser is advisory. The Python engine re-validates every submission, and every returned layout passes an independent audit before it is published.
+
+**Existing GA review.** Open a DXF (or a DWG, with `-OdaExe`) of up to 64 MiB. Studio parses it in an isolated subprocess and shows the linework with layer and elevation filters, candidate faces, text evidence and measurement. You can annotate rooms, protect source lines, record conditional numeric rules and draft bounded two- or three-room partition shifts, each with an export overlay. Everything here is a review aid. None of it is an engineering approval, and none of it feeds the concept solver.
+
+## AI models (optional, experimental)
+
+AI guidance uses frozen, hash-pinned checkpoints that this project produced. Classical search is the default and remains the strongest measured control, so treat AI mode as experimental.
+
+```bat
+Start-Studio.cmd -Setup -Models results\network-learning
+.venv\Scripts\python -m ship_layout.studio_models network-learning-development.zip --destination results\network-learning
+Start-Studio.cmd -Models results\network-learning
+```
+
+The installer refuses an existing destination. It extracts only allowlisted files and verifies all four checkpoint digests and the training schema. Studio verifies the digests again at start-up and before every AI job.
+
+## DWG
+
+Studio never bundles or emulates a DWG library. With `-OdaExe`, an uploaded DWG is converted to DXF in a temporary directory with a timeout, and the converted copy is discarded after inspection. Command-line conversion of generated designs:
+
+```bash
+python -m ship_layout.cad_convert export design-001.dxf design-001.dwg --oda-exe "C:/path/ODAFileConverter.exe"
+```
+
+An export is accepted only if converting it back to DXF reproduces the generated rings, text and access marks.
+
+## Workspace and logs
+
+```
+results/studio/
+  .studio.lock          ownership lock (held by the running process)
+  logs/studio.log       service log, rotated at 2 MiB, 5 files kept
+  <job-id>/             request.json, project.json, status.json, worker.log, bundle/
+```
+
+- **One Studio per workspace.** A second instance on the same workspace stops with *"Workspace … is in use by Studio process N"*. Close that window or pass a different `-Workspace`.
+- **Crash-safe.** The operating system holds the lock and releases it when the process dies, even if the window was closed or the process killed. A leftover `.studio.lock` file never blocks start-up, so never delete it by hand while Studio runs. Jobs that were running are marked `INTERRUPTED` on the next start.
+- **What is logged.** `studio.log` records start and stop, request lines with status and size, job result-validation failures, CAD and DWG worker failures with their stderr tail, and full tracebacks for unexpected server errors. Request bodies, uploaded drawings and the session token are never logged. Each job's own solver output is in `<job-id>/worker.log`.
+
+## Limits
+
+| Item | Limit |
+|---|---|
+| Concept project | 20 rooms and 2,500 cells (v1); 32 rooms and 6,000 cells for corridor-network projects |
+| Search budget | 1–120 s of search. Compile, model loading and export are not counted. The job watchdog allows budget + 180 s |
+| Request body | 512 KiB of strict JSON. Duplicate keys and non-finite numbers are rejected |
+| CAD upload | 64 MiB. Inspection 40 s, existing-GA review 60 s. 200k entities and 600 candidates |
+| Downloads | Only files listed in a succeeded job's manifest, hash-checked on every request, up to 32 MiB |
+
+## Security model
+
+The service binds to loopback only. It rejects requests whose `Host` is not the exact loopback authority and requests from a foreign `Origin`, sends no CORS headers, and requires a per-session token on every state-changing request. It is designed for one trusted local user. **Do not expose it to a network** (no port forwarding, reverse proxy or `0.0.0.0` bind).
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Workspace … is in use by Studio process N` | Another Studio is using this workspace. Close it or use `-Workspace`. |
+| `Python environment missing` | Run `Start-Studio.cmd -Setup`. |
+| Browser shows the legacy page or no assets | The frontend is not built. Run `Start-Studio.cmd -Build`, which needs Node 22. |
+| Port already in use | Use `-Port 8770` or stop the other program. |
+| AI switch disabled | Start with `-Models <dir>`. If it says the models changed, reinstall the verified bundle. |
+| `DWG_CONVERSION` or `CAD_INSPECTION_FAILED` | See `logs/studio.log` for the converter or worker stderr, or export DXF from your CAD tool instead. |

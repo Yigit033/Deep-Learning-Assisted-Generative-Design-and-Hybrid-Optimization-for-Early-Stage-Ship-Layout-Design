@@ -1,0 +1,69 @@
+# Architecture
+
+```
+            ┌──────────── frontend/ (React 19, TypeScript, Tailwind, Three.js) ────────────┐
+            │ geometry editor · program matrix · jobs · 2D/3D results · explorer · GA review │
+            └───────────────────────────────┬──────────────────────────────────────────────┘
+                                            │ same-origin HTTP, loopback only
+┌───────────────────────────────────────────┴───────────────────────────────────────────┐
+│ studio_service   API, job supervisor, workspace lock, service log                       │
+│   ├─ subprocess: concept_project     (one job at a time, watchdog, verified bundle)     │
+│   ├─ subprocess: cad_import / gap_review   (bounded CAD parsing, 40/60 s)               │
+│   └─ subprocess: ODA File Converter  (optional, user-installed)                         │
+└───────────────────────────────────────────┬───────────────────────────────────────────┘
+                                            │
+   concept_project ─ compile project ─▶ portfolio search ─▶ independent audit ─▶ concept_export
+                                         │                                       (DXF/SVG + roundtrip)
+         classical: search · advanced (CP-SAT, NSGA-II) · neighborhood (Pareto repair) · hybrid
+         learned (optional, inference only): metric_rankers · network_rankers ─ frozen_models
+         contract: model · validator · metrics · engineering · circulation_network · metric_geometry
+```
+
+## Layers
+
+| Layer | Modules | Responsibility |
+|---|---|---|
+| **Contract** | `model`, `validator`, `metrics`, `engineering`, `metric_geometry`, `metric_bridge`, `circulation_network` | Strict integer-grid scenario contract and exact objective evaluation. The validator is independent of every generator. Metric geometry is conservatively discretized, and the corridor network is checked for exact union and full-width joins. |
+| **Classical search** | `search`, `advanced`, `neighborhood`, `hybrid`, `adaptive_policy` | Reference enumeration for tiny cases, CP-SAT and NSGA-II comparators, bounded Pareto destroy-and-repair, and a shared exact-search controller with interchangeable soft-ordering policies. |
+| **Learned guidance** | `tabular_features`, `engineering_features`, `network_features`, `metric_rankers`, `metric_graph_model`, `network_rankers`, `network_model`, `frozen_models`, `learning_data`, `expert` | Outcome-free features, hash-pinned frozen checkpoints and `weights_only` loading. Models only reorder candidates under a per-call time limit; when a call expires, ordering falls back to classical. They never prune or validate. |
+| **Concept pipeline** | `concept_project`, `concept_export`, `design_intelligence` | Versioned project input, time-sliced multi-start portfolio over one strictly timed Pareto archive, audit, assessment, diverse shortlist, and staged atomic publication with a SHA-256 manifest. |
+| **CAD** | `cad_import`, `cad_convert`, `cad_linework`, `cad_text`, `gap_*` | Conservative DXF extraction, optional ODA conversion with roundtrip parity, linework face reconstruction, text evidence, and existing-GA review with conditional partition drafts. |
+| **Application** | `studio_service`, `studio_models`, `workspace_lock` | Local HTTP service, job supervision, verified model installer, crash-safe workspace ownership. |
+| **Research** | `dataset*`, `metric_dataset*`, `metric_training`, `metric_rank_learning`, `network_data`, `network_training`, `ml_baseline`, `graph_learning`, `final_validation`, `engineering_comparison`, `engineering_feature_audit`, `rankers` | Data generation, training and frozen evaluation for the thesis. Never imported by the product. |
+
+## The product boundary is enforced
+
+[`tests/test_architecture_boundary.py`](../tests/test_architecture_boundary.py) walks every import reachable from the product entry points: `studio_service`, `concept_project`, the CAD workers launched by name, and the model installer. It covers module-level imports, function-level imports, and modules started as subprocesses. The test fails if anything outside an explicit allowlist is reachable. A second test fails on stale allowlist entries. Adding a product dependency on a dataset generator, trainer or experiment therefore fails CI before it can reach a customer package. Grow the allowlist deliberately, never to silence a failure.
+
+## Concept job lifecycle
+
+1. `POST /api/v1/jobs`. The request is strictly validated (exact keys, budget 1–120 s, the engine's own compile step) and written as an immutable snapshot (`request.json`, `project.json`, `status.json`).
+2. A supervisor thread runs `python -m ship_layout.concept_project` in a subprocess with single-threaded BLAS. A watchdog kills it at budget + 180 s, and cancellation terminates it with kill escalation.
+3. The worker publishes its bundle atomically. The service then re-verifies every manifest digest, provenance (project hash, strategy, AI admission), the engineering audit and the DXF roundtrip of every design before it marks the job `SUCCEEDED`.
+4. Downloads serve only manifest-listed files of succeeded jobs and re-hash them on every request.
+
+States are `QUEUED`, `RUNNING`, `CANCELLING`, `SUCCEEDED`, `FAILED`, `CANCELLED` and `INTERRUPTED`. Jobs that were still active when a previous process died are marked `INTERRUPTED` at start-up.
+
+## Search portfolio
+
+| Strategy | Phases (share of the search budget) |
+|---|---|
+| `legacy`, classical | local 25%, NSGA-II 75% |
+| `legacy`, with models | local 20%, pairwise 25%, GNN 25%, NSGA-II 30% |
+| `repair` (network projects) | local 20%, NSGA-II 40%, Pareto destroy-and-repair 40%; with models, repair alternates pairwise and GNN ordering |
+
+Each phase starts from a fresh state and seed and writes to one shared archive with a strict deadline. Compile, imports, model load, audit and export are timed separately and are not part of the budget.
+
+## Service security model
+
+- Binds `127.0.0.1` only. The `Host` header must equal the exact loopback authority, and foreign `Origin` headers are rejected. No CORS headers are sent.
+- A per-process random session token is required on every state-changing request, compared in constant time.
+- JSON bodies are capped at 512 KiB, duplicate keys and non-finite numbers are rejected, and uploads are size-capped and parsed only in subprocesses with timeouts.
+- Executable paths (models, ODA) come only from the command line, never from the browser. Model checkpoints are digest-pinned and loaded with `weights_only`.
+- On rejected uploads, unread request bodies are drained before responding, so clients receive a JSON error instead of a connection reset.
+
+## Operations
+
+- **Workspace ownership.** An OS file lock (`msvcrt.locking` / `fcntl.flock`) on `.studio.lock` is held for the process lifetime and released by the kernel on any exit. See [`workspace_lock.py`](../ship_layout/workspace_lock.py).
+- **Logging.** `logs/studio.log` (rotating, 2 MiB × 5) records lifecycle events, request lines, worker and converter failures with stderr tails, and unhandled tracebacks. It never records bodies, drawings or tokens.
+- **Dependencies.** Direct pins live in `requirements-*.txt`. The full transitive lock for Python 3.10–3.12 on all platforms is `constraints.txt`, and the frontend lock is `frontend/package-lock.json`.

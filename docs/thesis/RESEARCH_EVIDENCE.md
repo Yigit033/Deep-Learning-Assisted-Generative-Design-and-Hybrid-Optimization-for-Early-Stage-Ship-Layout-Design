@@ -27,4 +27,4 @@ This document supplements [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md). It recor
 
 Acquire full text of Kim & Roh and the multi-deck study through institutional access; perform forward/backward citation search and extract reproducible comparative metrics. Confirm the ShipSpace records independently. Look specifically for graph-conditioned candidate ranking in civilian facility and ship layout optimization before claiming a research gap. Document unavailable papers rather than extrapolating from abstracts.
 
-The implemented experiment is an original, deliberately reduced mathematical benchmark, not a reproduction of any cited article. See [PROTOTYPE_SPEC.md](PROTOTYPE_SPEC.md).
+The implemented experiment is an original, deliberately reduced mathematical benchmark, not a reproduction of any cited article. See [PROTOTYPE_SPEC.md](../history/PROTOTYPE_SPEC.md).

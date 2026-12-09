@@ -1,7 +1,7 @@
 # Executable Prototype Specification — v0.2
 > 2026-12-07 · Engineering scope freeze for first reference engine only
 
-This specification supersedes broader implementation suggestions in [PROBLEM_FORMULATION.md](PROBLEM_FORMULATION.md) for the first runnable prototype; the larger thesis formulation remains a proposal.
+This specification supersedes broader implementation suggestions in [PROBLEM_FORMULATION.md](../thesis/PROBLEM_FORMULATION.md) for the first runnable prototype; the larger thesis formulation remains a proposal.
 
 ## Scope and representation
 
