@@ -1,6 +1,6 @@
 {
-  "version": "real-only-source-evidence-v3",
-  "acquisition_run": 48234078411,
+  "version": "real-only-source-evidence-v4",
+  "acquisition_run": 48235643139,
   "native_cad_run": 48234078377,
   "approved_decks": 0,
   "synthetic_datasets_created": 0,
@@ -1329,6 +1329,35 @@
       "sha256": "86a22c183599ea32e56f798f3932fb73891a2a6dfce2503b845abd59256b828e"
     },
     {
+      "id": "revelle_main",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/maindeck.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/maindeck.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 1945,
+          "primitive_counts": {
+            "l": 38739,
+            "qu": 30,
+            "re": 15
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 171013,
+      "sha256": "6c67329f9deaec595d0b9b47ff5881ce40df085839921928651ae3b0848e9fc5"
+    },
+    {
       "id": "bourbon_psv_1",
       "url": "https://www.bourbonoffshore.com/sites/default/files/2021-08/psv-bourbon-ruby-p105.pdf",
       "format": "pdf",
@@ -2649,9 +2678,9 @@
       "id": "ipma_diplodus_aux_1",
       "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "auxiliary_geometry_candidate",
       "index_url": "https://www.ipma.pt/en/navios/diplodus/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2679,9 +2708,9 @@
       "id": "ipma_diplodus_aux_2",
       "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-marcas-calado.dwg",
       "format": "dwg",
+      "license": "unverified; no redistribution or training admission",
       "kind": "auxiliary_geometry_candidate",
       "index_url": "https://www.ipma.pt/en/navios/diplodus/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "dwg_signature_verified",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2695,9 +2724,9 @@
       "id": "ipma_mario_ruivo_1",
       "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/Arranjo_Geral_Mario-Ruivo.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "vessel_drawing_candidate",
       "index_url": "https://www.ipma.pt/pt/navios/mario-ruivo/index.jsp?print=true",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2726,9 +2755,9 @@
       "id": "botruc_fleet_1",
       "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-specs.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2763,9 +2792,9 @@
       "id": "botruc_fleet_2",
       "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-7-general-arrangement.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2789,9 +2818,9 @@
       "id": "botruc_fleet_3",
       "url": "https://botruc.com/wp-content/uploads/2026/09/2512667-S02_C-TRUC_7_DECK_TIE_DOWNS.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2819,9 +2848,9 @@
       "id": "botruc_fleet_4",
       "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-specs-v2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2845,9 +2874,9 @@
       "id": "botruc_fleet_5",
       "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-9-10-general-arrangement.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2876,9 +2905,9 @@
       "id": "botruc_fleet_6",
       "url": "https://botruc.com/wp-content/uploads/2026/09/c-truc-10-specs.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2905,9 +2934,9 @@
       "id": "botruc_fleet_7",
       "url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-38-specs.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2944,9 +2973,9 @@
       "id": "botruc_fleet_8",
       "url": "https://botruc.com/wp-content/uploads/2026/09/cheramie-bo-truc-39-specs.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://botruc.com/fleet/",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -2983,9 +3012,9 @@
       "id": "clt_fleet_1",
       "url": "https://www.clt-marine.com/_files/ugd/d82179_927f11f793a24c72a8ae26b981034537.pdf?index=true",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3013,9 +3042,9 @@
       "id": "clt_fleet_2",
       "url": "https://www.clt-marine.com/_files/ugd/d82179_a3177db39112430a9199f6223daa03ae.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3044,9 +3073,9 @@
       "id": "clt_fleet_3",
       "url": "https://www.clt-marine.com/_files/ugd/d82179_98667513a1984af7837c7550a61c2b26.pdf?index=true",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3072,9 +3101,9 @@
       "id": "clt_fleet_4",
       "url": "https://www.clt-marine.com/_files/ugd/d82179_1430f903096f4bdba1fd9be353b0ba6a.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3100,9 +3129,9 @@
       "id": "clt_fleet_5",
       "url": "https://www.clt-marine.com/_files/ugd/d82179_ed1c70b265164e8d828e2be0970b87fd.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3128,9 +3157,9 @@
       "id": "clt_fleet_6",
       "url": "https://www.clt-marine.com/_files/ugd/f91b85_b1a99846039d48bfb82303cb4132e4e7.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.clt-marine.com/vessels",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3158,9 +3187,9 @@
       "id": "bourbon_horizon_1",
       "url": "https://www.bourbonhorizon.no/s/Redegjrelse-aktsomhetsvurderinger-2026.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3213,9 +3242,9 @@
       "id": "bourbon_horizon_2",
       "url": "https://www.bourbonhorizon.no/s/psv_bourbon_clear.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3254,9 +3283,9 @@
       "id": "bourbon_horizon_3",
       "url": "https://www.bourbonhorizon.no/s/psv-bourbon-mistral.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3294,9 +3323,9 @@
       "id": "bourbon_horizon_4",
       "url": "https://www.bourbonhorizon.no/s/psv-bourbon-monsoon.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3334,9 +3363,9 @@
       "id": "bourbon_horizon_5",
       "url": "https://www.bourbonhorizon.no/s/bourbon-topaz-4925-t-dwt-dp2.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3376,9 +3405,9 @@
       "id": "bourbon_horizon_6",
       "url": "https://www.bourbonhorizon.no/s/Sapphire_brochure.pdf",
       "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
       "kind": "fleet_specification_candidate",
       "index_url": "https://www.bourbonhorizon.no/fleet",
-      "license": "unverified; no redistribution or training admission",
       "acquisition": "pdf_parsed",
       "training_eligible": false,
       "optimization_eligible": false,
@@ -3413,6 +3442,806 @@
       ],
       "bytes": 2351293,
       "sha256": "17ea4afd3f98a21b4bced8d243995c94cb81acf6fe082258929ff4a68d6aaf0c"
+    },
+    {
+      "id": "revelle_1",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/01level.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/01level.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 784,
+          "primitive_counts": {
+            "l": 15335,
+            "qu": 3,
+            "re": 7
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 83491,
+      "sha256": "ac9f43df92cf29c1150f69aeaf14d10ceacd0f3fabadf12999f55f4816030168"
+    },
+    {
+      "id": "revelle_2",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/02level.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/02level.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 626,
+          "primitive_counts": {
+            "l": 14668,
+            "qu": 14
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 77595,
+      "sha256": "83a219a5f74152744b33b06347661da8a5957ffd2c8befffd8928147ae12e4ad"
+    },
+    {
+      "id": "revelle_3",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/03level.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/03level.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 361,
+          "primitive_counts": {
+            "l": 4487
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 27605,
+      "sha256": "3a1a9b6ffa4dbdee28a440f8bb95cdd6bf0e4d41be8cbe5221a7402f6089ad5b"
+    },
+    {
+      "id": "revelle_4",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/04level.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/04level.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 131,
+          "primitive_counts": {
+            "l": 1703
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 12966,
+      "sha256": "1503d09206ced7ad589d71b0d4714c0a667672c8f5e94b7851db164459f5f116"
+    },
+    {
+      "id": "revelle_5",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/05level.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/05level.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 109,
+          "primitive_counts": {
+            "l": 1695,
+            "qu": 3,
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 13135,
+      "sha256": "24ae8245ea23aca0debfd539d383a2fd436081c52fc78579ca76a6f16340879d"
+    },
+    {
+      "id": "revelle_6",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/1stplat.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/1stplat.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 693,
+          "primitive_counts": {
+            "l": 14735
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 79445,
+      "sha256": "51a391676c14aacc04f0c77adf91e3e2255ab3243377a4b2bc4c187484a866bf"
+    },
+    {
+      "id": "revelle_7",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/hold.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/hold.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 548,
+          "primitive_counts": {
+            "l": 15222,
+            "re": 2,
+            "qu": 11
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 83583,
+      "sha256": "ada1a0d3b3897e3d0081ef4f52af0e3ae974251a0bfea09e114e409eee62da81"
+    },
+    {
+      "id": "revelle_8",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/dblbtm.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/dblbtm.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 367,
+          "primitive_counts": {
+            "l": 11034,
+            "qu": 18
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 63065,
+      "sha256": "77da1bca6f48c30f8cc51cb07fdf7b6264f260cb6e3cc519c6707b7cf1cf8659"
+    },
+    {
+      "id": "revelle_9",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/RR-WinchDeck.2014-09-15.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/RR-WinchDeck.2014-09-15.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 10588,
+          "primitive_counts": {
+            "l": 38737,
+            "c": 2093,
+            "qu": 15
+          },
+          "word_count": 9,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 157228,
+      "sha256": "2fdde677b130cdd77c36c27ec79658f7a5754e968729c2012ccb812ef3da3f92"
+    },
+    {
+      "id": "revelle_10",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/ibp.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/ibp.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 308,
+          "primitive_counts": {
+            "l": 14379,
+            "qu": 3
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 75469,
+      "sha256": "49f10bebf5f60b6d44d1028592a19b18d019837a04ef1e843ad5ae6549d09f9f"
+    },
+    {
+      "id": "revelle_11",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/obp-stbd.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/obp-stbd.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 1091,
+          "primitive_counts": {
+            "l": 14518,
+            "qu": 37,
+            "re": 12
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 88655,
+      "sha256": "84a4f2ae2c4b2475dab65830257304f3c4db83f1c15748a17151d03b31d3c9bc"
+    },
+    {
+      "id": "revelle_12",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/obp-port.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/obp-port.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 3204,
+          "height_pt": 1188,
+          "path_count": 1191,
+          "primitive_counts": {
+            "l": 14827,
+            "qu": 37,
+            "re": 13
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 88496,
+      "sha256": "14a05289f4e23ed259b9d87f8aa0f8fa85233c2b26221729620440a243b8cef1"
+    },
+    {
+      "id": "revelle_13",
+      "url": "https://scripps.ucsd.edu/system/files/2025-03/RevelleTopside_0.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2025-03/RevelleTopside_0.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 4
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 343910,
+      "sha256": "4138d6153e264df4d2bba1b9294eb3ac157c2166f4b851e49525bfa3a6bb6db7"
+    },
+    {
+      "id": "revelle_14",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/RR-Stern-AFrame.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/RR-Stern-AFrame.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 4146,
+          "primitive_counts": {
+            "l": 23912,
+            "re": 83,
+            "c": 2451,
+            "qu": 12
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 148572,
+      "sha256": "88f0e4228b3cefc48d23f8db5b4f6a9fbfd8d4052119fa037a29a32662e4db46"
+    },
+    {
+      "id": "revelle_15",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/TransducerTube-Sketch01.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/TransducerTube-Sketch01.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 864,
+          "height_pt": 432,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 441849,
+      "sha256": "3ac25b980245c621f41e632b32abb30d01a556e432eda410d1a26187759a907d"
+    },
+    {
+      "id": "revelle_16",
+      "url": "https://scripps.ucsd.edu/system/files/2021-12/RR.TransducerWellDescription.2000-Slater.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2021-12/RR.TransducerWellDescription.2000-Slater.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 556,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 624,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 610.5599975585938,
+          "path_count": 17,
+          "primitive_counts": {
+            "l": 17
+          },
+          "word_count": 63,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 792,
+          "height_pt": 610.56005859375,
+          "path_count": 25,
+          "primitive_counts": {
+            "l": 25
+          },
+          "word_count": 156,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 7,
+          "width_pt": 792,
+          "height_pt": 610.56005859375,
+          "path_count": 19,
+          "primitive_counts": {
+            "l": 19
+          },
+          "word_count": 73,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 8,
+          "width_pt": 792,
+          "height_pt": 610.5599975585938,
+          "path_count": 29,
+          "primitive_counts": {
+            "l": 29
+          },
+          "word_count": 114,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 9,
+          "width_pt": 792,
+          "height_pt": 610.56005859375,
+          "path_count": 15,
+          "primitive_counts": {
+            "l": 15
+          },
+          "word_count": 22,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 10,
+          "width_pt": 792,
+          "height_pt": 610.56005859375,
+          "path_count": 15,
+          "primitive_counts": {
+            "l": 15
+          },
+          "word_count": 28,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 11,
+          "width_pt": 792,
+          "height_pt": 610.5599975585938,
+          "path_count": 21,
+          "primitive_counts": {
+            "l": 21
+          },
+          "word_count": 53,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 12,
+          "width_pt": 792,
+          "height_pt": 610.5599975585938,
+          "path_count": 33,
+          "primitive_counts": {
+            "l": 33
+          },
+          "word_count": 54,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 13,
+          "width_pt": 792,
+          "height_pt": 610.5599975585938,
+          "path_count": 5,
+          "primitive_counts": {
+            "l": 5
+          },
+          "word_count": 10,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 538684,
+      "sha256": "e28245d38db4d01079ccf600a2c57d4b6163689f0d4d74265866b860b40e3c9c"
+    },
+    {
+      "id": "revelle_17",
+      "url": "https://scripps.ucsd.edu/system/files/2025-02/DeckLabSpaces%20_RR_3-2024.pdf",
+      "format": "pdf",
+      "kind": "vessel_drawing_candidate",
+      "index_url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2025-02/DeckLabSpaces%20_RR_3-2024.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 261,
+          "primitive_counts": {
+            "c": 1595,
+            "l": 288,
+            "re": 4
+          },
+          "word_count": 13,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 274,
+          "primitive_counts": {
+            "l": 347,
+            "c": 1591,
+            "re": 11
+          },
+          "word_count": 198,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 3,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 274,
+          "primitive_counts": {
+            "l": 301,
+            "c": 1591,
+            "re": 8
+          },
+          "word_count": 84,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 269,
+          "primitive_counts": {
+            "l": 293,
+            "c": 1591,
+            "re": 7
+          },
+          "word_count": 37,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 260,
+          "primitive_counts": {
+            "l": 281,
+            "c": 1591,
+            "re": 4
+          },
+          "word_count": 180,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 6,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 260,
+          "primitive_counts": {
+            "l": 281,
+            "c": 1591,
+            "re": 4
+          },
+          "word_count": 57,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 7,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 260,
+          "primitive_counts": {
+            "l": 281,
+            "c": 1591,
+            "re": 4
+          },
+          "word_count": 173,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 8,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 285,
+          "primitive_counts": {
+            "l": 313,
+            "c": 1591,
+            "re": 13
+          },
+          "word_count": 114,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 9,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 275,
+          "primitive_counts": {
+            "l": 301,
+            "c": 1591,
+            "re": 9
+          },
+          "word_count": 44,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 10,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 275,
+          "primitive_counts": {
+            "l": 301,
+            "c": 1591,
+            "re": 9
+          },
+          "word_count": 71,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 11,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 292,
+          "primitive_counts": {
+            "l": 325,
+            "c": 1591,
+            "re": 14
+          },
+          "word_count": 113,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 12,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 266,
+          "primitive_counts": {
+            "l": 289,
+            "c": 1591,
+            "re": 6
+          },
+          "word_count": 36,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 13,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 260,
+          "primitive_counts": {
+            "l": 281,
+            "c": 1591,
+            "re": 4
+          },
+          "word_count": 113,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 14,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 276,
+          "primitive_counts": {
+            "l": 301,
+            "c": 1591,
+            "re": 10
+          },
+          "word_count": 116,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 8,
+            "c": 4
+          },
+          "word_count": 9,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 7940082,
+      "sha256": "7e305dacc4543ced42cd731c2e56926bd912d3e7691ed775348988420bafc68b"
     }
   ],
   "indexes": [
@@ -3456,33 +4285,38 @@
     {
       "id": "ipma_diplodus_aux",
       "url": "https://www.ipma.pt/en/navios/diplodus/",
-      "added": 2
+      "added": 0
     },
     {
       "id": "ipma_mario_ruivo",
       "url": "https://www.ipma.pt/pt/navios/mario-ruivo/index.jsp?print=true",
-      "added": 1
+      "added": 0
     },
     {
       "id": "botruc_fleet",
       "url": "https://botruc.com/fleet/",
-      "added": 8
+      "added": 0
     },
     {
       "id": "clt_fleet",
       "url": "https://www.clt-marine.com/vessels",
-      "added": 6
+      "added": 0
     },
     {
       "id": "bourbon_horizon",
       "url": "https://www.bourbonhorizon.no/fleet",
-      "added": 6
+      "added": 0
     },
     {
       "id": "mho_fleet",
       "url": "https://mho-co.dk/fleet/",
       "added": 0,
       "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "revelle",
+      "url": "https://scripps.ucsd.edu/ships/revelle/deck-plans",
+      "added": 17
     }
   ],
   "duplicate_hash_groups": {
