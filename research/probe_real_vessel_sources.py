@@ -89,7 +89,18 @@ def discover(rows):
 
 def main():
     rows=json.loads(SOURCES.read_text(encoding="utf-8"))
+    prior_path=SOURCES.with_name("real_vessel_source_evidence.json")
+    if prior_path.exists():
+        seen={r["url"] for r in rows}
+        for old in json.loads(prior_path.read_text(encoding="utf-8"))["results"]:
+            if old["acquisition"]!="failed" and old["url"] not in seen:
+                rows.append({k:old[k] for k in ("id","url","format","license","kind","index_url") if k in old});seen.add(old["url"])
     indexes=discover(rows)
+    # Dynamic IDs must not collide with retained sources.
+    seen_ids=set()
+    for row in rows:
+        if row["id"] in seen_ids:row["id"]+=":"+hashlib.sha256(row["url"].encode()).hexdigest()[:10]
+        seen_ids.add(row["id"])
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         results=list(pool.map(inspect,rows))
     report={"version":"real-vessel-source-probe-v1","source_count":len(rows),

@@ -214,5 +214,33 @@
     "kind": "vessel_drawing_candidate",
     "format": "pdf",
     "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "mho_balder",
+    "url": "https://mho-co.dk/wp-content/uploads/2024/02/MHO-Balder-spec.pdf",
+    "format": "pdf",
+    "kind": "fleet_specification_candidate",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "neil_armstrong",
+    "url": "https://www.whoi.edu/cruiseplanning/files/1515427271937_13222_AR-26_PEACH_deck_plan_for_WHOI_gear.pdf",
+    "format": "pdf",
+    "kind": "vessel_drawing_candidate",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "diplodus_lines_pdf",
+    "url": "https://www.ipma.pt/export/sites/ipma/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.pdf",
+    "format": "pdf",
+    "kind": "auxiliary_geometry_candidate",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "diplodus_lines_dwg",
+    "url": "https://www.ipma.pt/opencms/bin/docs/publicacoes/pescas.mar/navios/NI_Diplodus_Plano-geometrico.dwg",
+    "format": "dwg",
+    "kind": "auxiliary_geometry_candidate",
+    "license": "unverified; no redistribution or training admission"
   }
 ]

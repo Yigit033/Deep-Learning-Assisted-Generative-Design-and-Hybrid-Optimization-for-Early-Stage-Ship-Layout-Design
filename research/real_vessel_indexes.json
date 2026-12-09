@@ -47,5 +47,47 @@
     "pattern": "generalplan.*\\.pdf$",
     "kind": "vessel_drawing_candidate",
     "max": 2
+  },
+  {
+    "id": "ipma_diplodus_aux",
+    "url": "https://www.ipma.pt/en/navios/diplodus/",
+    "pattern": "(?:Plano-geometrico|Marcas|Calado).*\\.(?:pdf|dwg)$",
+    "kind": "auxiliary_geometry_candidate",
+    "max": 6
+  },
+  {
+    "id": "ipma_mario_ruivo",
+    "url": "https://www.ipma.pt/pt/navios/mario-ruivo/index.jsp?print=true",
+    "pattern": "(?:arranjo|plano|general).*\\.(?:pdf|dwg)$",
+    "kind": "vessel_drawing_candidate",
+    "max": 6
+  },
+  {
+    "id": "botruc_fleet",
+    "url": "https://botruc.com/fleet/",
+    "pattern": "\\.pdf$",
+    "kind": "fleet_specification_candidate",
+    "max": 20
+  },
+  {
+    "id": "clt_fleet",
+    "url": "https://www.clt-marine.com/vessels",
+    "pattern": "\\.pdf$",
+    "kind": "fleet_specification_candidate",
+    "max": 15
+  },
+  {
+    "id": "bourbon_horizon",
+    "url": "https://www.bourbonhorizon.no/fleet",
+    "pattern": "\\.pdf$",
+    "kind": "fleet_specification_candidate",
+    "max": 8
+  },
+  {
+    "id": "mho_fleet",
+    "url": "https://mho-co.dk/fleet/",
+    "pattern": "\\.pdf$",
+    "kind": "fleet_specification_candidate",
+    "max": 10
   }
 ]
