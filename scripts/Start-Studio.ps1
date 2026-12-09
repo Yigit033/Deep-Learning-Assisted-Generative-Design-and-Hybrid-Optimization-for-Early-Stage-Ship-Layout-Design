@@ -24,10 +24,10 @@ if (-not $Python) {
 }
 $Python = (Resolve-Path -LiteralPath $Python).Path
 if ($Setup) {
-    Invoke-Checked $Python @("-m","pip","install","-r","requirements-optimization.txt","-r","requirements-real-data.txt")
+    Invoke-Checked $Python @("-m","pip","install","-r","requirements-optimization.txt","-r","requirements-real-data.txt","-c","constraints.txt")
     if ($Models) {
         Invoke-Checked $Python @("-m","pip","install","torch==2.6.0","--index-url","https://download.pytorch.org/whl/cpu")
-        Invoke-Checked $Python @("-m","pip","install","-r","requirements-gnn.txt")
+        Invoke-Checked $Python @("-m","pip","install","-r","requirements-gnn.txt","-c","constraints.txt")
     }
 }
 if ($Build -or -not (Test-Path "frontend/dist/index.html")) {

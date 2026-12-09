@@ -1,4 +1,4 @@
-# Direct dependencies; transitive lock still pending.
+# Direct pins. Install with -c constraints.txt for the full tested lock.
 numpy==1.26.4
 ortools==9.12.4544
 pymoo==0.6.1.3

@@ -1,4 +1,4 @@
-# Direct pins; full transitive lock remains future work.
+# Direct pins. Install with -c constraints.txt for the full tested lock.
 -r requirements-optimization.txt
 scikit-learn==1.6.1
 xgboost==2.1.4

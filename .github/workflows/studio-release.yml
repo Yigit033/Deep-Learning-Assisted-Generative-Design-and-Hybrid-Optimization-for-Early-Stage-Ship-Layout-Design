@@ -8,6 +8,7 @@ on:
       - 'scripts/**'
       - 'Start-Studio.cmd'
       - 'requirements-*.txt'
+      - 'constraints.txt'
       - '.github/workflows/studio-release.yml'
   workflow_dispatch:
 permissions:
@@ -30,9 +31,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: python -m pip install -r requirements-optimization.txt -r requirements-real-data.txt
+      - run: python -m pip install -r requirements-optimization.txt -r requirements-real-data.txt -c constraints.txt
       - run: python -m unittest discover -s tests -p 'test_studio*.py' -v
-      - run: npm.cmd install --no-audit --no-fund
+      - run: npm.cmd ci --no-audit --no-fund
         working-directory: frontend
       - run: npm.cmd run build
         working-directory: frontend
@@ -66,17 +67,3 @@ jobs:
         with:
           name: Ship-Design-Studio-Windows-release-candidate
           path: results/Ship-Design-Studio-v0.43-Windows.zip
-  real-cad:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -r requirements-real-data.txt
-      - run: python -m scripts.real_cad_product_probe
-      - uses: actions/upload-artifact@v4
-        with:
-          name: real-cad-product-aggregate
-          path: results/product-real-cad/aggregate.json

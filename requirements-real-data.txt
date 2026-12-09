@@ -1,3 +1,3 @@
-# Direct pins; full transitive lock remains outstanding.
+# Direct pins. Install with -c constraints.txt for the full tested lock.
 ezdxf==1.4.2
 shapely==2.1.2
