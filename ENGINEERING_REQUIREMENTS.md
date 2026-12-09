@@ -74,3 +74,6 @@ Parallel acquisition remains P0; do not delay first viable revision until arbitr
 ## Open decisions and exit
 Actual engineer must confirm real prior revision, cause, time, tools, fixed/movable scope, rule sources, required CAD format and reviewer. Confirm permissions for academic use and publication separately. If automated checking is more valuable than revision, update baseline with evidence before engine changes. All priorities, pilot scope, checks and exclusions are proposed product/research decisions, not interview findings.
 Stage 1 exit: ten topics, sixteen requirements and sixteen planned acceptance tests traced; scope, existing gap audit, logical contract and pilot gates documented. No implementation, solver/ML run, new data or admission in this stage. Next: Stage 2 real source and revision acquisition; do not skip to implementation.
+
+### Conditional partition draft increment
+R07/R08/R09/R10 have a narrowly scoped conditional two-rectangle draft path, not engineering acceptance. Independently verified scale, physical wall mobility, all locked entities, portals, class applicability and complete CAD revision remain unresolved. No new training data.

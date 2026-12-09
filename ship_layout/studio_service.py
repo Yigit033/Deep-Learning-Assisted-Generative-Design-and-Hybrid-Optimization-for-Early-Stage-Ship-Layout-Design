@@ -104,6 +104,7 @@ class Studio:
         self.guard=threading.RLock();self.active=None;self.cancel_event=None;self.thread=None;self.closed=False
         self.models=Path(models).resolve() if models is not None else None
         self.cad_gate=threading.BoundedSemaphore(1)
+        self.gap_snapshot=None
         try:
             if self.models is not None:
                 from .final_validation import verify_hashes,NETWORK_DIGESTS
@@ -294,7 +295,11 @@ class Handler(BaseHTTPRequestHandler):
     def inspect_cad(self,review=False):
         gate=self.server.studio.cad_gate
         if not gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD inspection is active.")
-        try:value=self._inspect_cad(review)
+        try:
+            value=self._inspect_cad(review)
+            if review:
+                value["review_id"]=secrets.token_hex(16)
+                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","sha256","original_sha256")}
         finally:gate.release()
         # Release the CAD slot before publishing a successful response, so a
         # sequential client can immediately begin another inspection.
@@ -354,6 +359,16 @@ class Handler(BaseHTTPRequestHandler):
             if post and path=="/api/v1/cad/inspect":return self.inspect_cad()
             if post and path=="/api/v1/cad/gap-review":return self.inspect_cad(review=True)
             if not post and path=="/api/v1/cad/capabilities":return self.json(200,{"dwg_configured":s.oda_exe is not None,"max_bytes":64*1024*1024,"review_only":True})
+            if post and path=="/api/v1/cad/partition-draft":
+                from .gap_revision import revise
+                from shapely.errors import GEOSException
+                payload=self.body()
+                if not s.cad_gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD operation is active.")
+                try:
+                    try:v=revise(s.gap_snapshot,payload)
+                    except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:_fail(422,"REVISION_INPUT_INVALID",str(e)[:350])
+                finally:s.cad_gate.release()
+                return self.json(200,v)
             if post and path=="/api/v1/cad/conditional-rules":
                 from .gap_rules import evaluate
                 try:v=evaluate(self.body())

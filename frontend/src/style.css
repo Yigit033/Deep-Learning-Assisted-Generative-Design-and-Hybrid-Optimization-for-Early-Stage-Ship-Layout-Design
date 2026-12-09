@@ -34,3 +34,5 @@
 @media(max-width:700px){.gap-grid>.gap-layers{height:auto;max-height:260px}.gap-grid>.gap-drawing{height:clamp(380px,60vh,620px)}}
 
 .gap-rules-workspace{padding:20px 24px;background:#142130;border-block:1px solid var(--line)}.gap-rule-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.gap-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.gap-profile-fields label{display:block;font-size:12px;color:var(--muted)}.gap-profile-fields input:not([type=checkbox]),.gap-profile-fields select{display:block;width:100%;margin-top:5px}.gap-reference{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.gap-reference a{color:#9dd9cf;text-decoration:underline}.gap-reference p{font-size:12px}.gap-reference small{color:#e3bd80}@media(max-width:800px){.gap-rule-columns,.gap-profile-fields{grid-template-columns:1fr}}
+
+.gap-rules-workspace .phase-table{font-size:12px}.gap-rules-workspace .studio-panel{min-width:0}.gap-rules-workspace .gap-profile-fields input{min-width:0}.gap-rules-workspace .phase-table td{white-space:normal}

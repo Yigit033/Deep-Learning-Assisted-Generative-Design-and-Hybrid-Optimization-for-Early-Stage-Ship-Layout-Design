@@ -6,7 +6,7 @@ type Line={id:string;layer:string;xy:Point[]};
 type Face={id:string;polygon:Polygon;bounds:Bounds};
 type Label={handle:string;text:string;xy:Point};
 type Camera={x:number;y:number;s:number};
-type Props={visible:boolean;lines:Line[];faces:Face[];labels:Label[];showLines:boolean;showFaces:boolean;showLabels:boolean;active:string;onSelect:(id:string)=>void;focus:Bounds|null;region:Bounds|null;onRegion:(b:Bounds)=>void;scale:number|null;sourceKey:string;titleAnchor?:{xy:Point;title:string};fitRequest:number};
+type Props={visible:boolean;lines:Line[];faces:Face[];labels:Label[];showLines:boolean;showFaces:boolean;showLabels:boolean;active:string;onSelect:(id:string)=>void;focus:Bounds|null;region:Bounds|null;onRegion:(b:Bounds)=>void;scale:number|null;sourceKey:string;titleAnchor?:{xy:Point;title:string};fitRequest:number;revision?:{id:string;polygon:Polygon}[]};
 export function extentOf(points:Point[]):Bounds{
  let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;
  for(const p of points){x=Math.min(x,p[0]);y=Math.min(y,p[1]);X=Math.max(X,p[0]);Y=Math.max(Y,p[1])}
@@ -69,6 +69,7 @@ export function CadViewport(p:Props){
    const ring=(r:Point[])=>{r.forEach((q,i)=>{const [x,y]=screen(q);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.closePath()};
    if(p.showLines){ctx.strokeStyle="#a4bacb";ctx.lineWidth=.8;ctx.beginPath();for(const l of indexed){if(!intersects(l.bounds,visible))continue;l.xy.forEach((q,i)=>{const [x,y]=screen(q);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)})}ctx.stroke()}
    for(const f of p.faces){if((!p.showFaces&&f.id!==p.active)||!intersects(f.bounds,visible))continue;ctx.beginPath();ring(f.polygon.shell);for(const r of f.polygon.holes)ring(r);ctx.fillStyle=f.id===p.active?"rgba(75,177,222,.32)":"rgba(86,156,138,.10)";ctx.fill("evenodd");ctx.strokeStyle=f.id===p.active?"#81d7ff":"#65a697";ctx.lineWidth=f.id===p.active?2:.6;ctx.stroke()}
+   for(const [i,f] of (p.revision??[]).entries()){ctx.beginPath();ring(f.polygon.shell);for(const r of f.polygon.holes)ring(r);ctx.fillStyle=i===0?"rgba(82,210,163,.22)":"rgba(236,183,99,.17)";ctx.fill("evenodd");ctx.strokeStyle=i===0?"#67dfb0":"#efc077";ctx.lineWidth=2;ctx.setLineDash([6,3]);ctx.stroke();ctx.setLineDash([])}
    if(p.showLabels){ctx.font="11px system-ui";ctx.fillStyle="#e6bb81";let count=0;for(const l of p.labels){const [x,y]=screen(l.xy);if(x<0||x>w||y<0||y>h)continue;ctx.fillRect(x-1,y-1,3,3);if(count++<150&&camera.s>fit(all,w,h).s*1.7)ctx.fillText(l.text.slice(0,48),x+4,y-4)}}
    if(p.region){
      const [x,y]=screen([p.region[0],p.region[3]]),[X,Y]=screen([p.region[2],p.region[1]]);

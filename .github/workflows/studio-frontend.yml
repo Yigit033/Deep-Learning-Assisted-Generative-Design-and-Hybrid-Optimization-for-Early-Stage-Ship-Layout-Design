@@ -5,6 +5,8 @@ on:
       - 'frontend/**'
       - 'ship_layout/studio_service.py'
       - 'ship_layout/gap_review.py'
+      - 'ship_layout/gap_revision.py'
+      - 'tests/test_studio_gap_revision.py'
       - 'ship_layout/gap_evidence.py'
       - 'ship_layout/gap_rules.py'
       - 'ship_layout/cad_topology.py'
