@@ -4,6 +4,7 @@ from shapely.geometry import Polygon,box
 from shapely.ops import unary_union
 from shapely import affinity
 from .gap_rules import evaluate,number,txt
+from . import gap_partial
 EPS=1e-8
 
 def finite(v,name,lo,hi):
@@ -66,7 +67,9 @@ def overlay(a,b,c,d):
 
 def revise(scan,p):
     fields={"review_id","target_id","donor_id","scale","region","scope","request","mobility_ref","scale_ref","wall_gap_m","max_shift_m","step_m","shift_m","mode","target_area_m2","donor_min_area_m2","protected_ids","rules"}
-    if not isinstance(p,dict) or set(p)!=fields:raise ValueError("Invalid revision request")
+    if not isinstance(p,dict) or set(p) not in (fields,fields|{"geometry_mode"}):raise ValueError("Invalid revision request")
+    geometry_mode=p.get("geometry_mode","aligned_rectangles")
+    if geometry_mode not in ("aligned_rectangles","partial_straight"):raise ValueError("Unknown geometry mode")
     if not scan or p["review_id"]!=scan.get("review_id"):raise ValueError("Review expired or changed; reload source.")
     for k in ("scope","request","mobility_ref","scale_ref"):
         if not txt(p[k],k,2000):raise ValueError(k+" is required")
@@ -88,8 +91,12 @@ def revise(scan,p):
     o=R[:2];a,b,*protected=[shape(x,s,o) for x in fs]
     scope=box(0,0,(R[2]-R[0])*s,(R[3]-R[1])*s)
     if not scope.covers(a) or not scope.covers(b):raise ValueError("Both rooms must lie fully inside review region")
-    axis,sign,gap=axis_pair(a,b)
-    if abs(gap-wall)>EPS:raise ValueError("Declared wall gap does not match source polygons at working scale")
+    segment=None
+    if geometry_mode=="partial_straight":
+        segment=gap_partial.identify(a,b,wall);axis,sign,gap=segment.axis,segment.sign,segment.gap
+    else:
+        axis,sign,gap=axis_pair(a,b)
+        if abs(gap-wall)>EPS:raise ValueError("Declared wall gap does not match source polygons at working scale")
     rules=p["rules"]
     if not isinstance(rules,list) or len(rules)>50 or any(not isinstance(r,dict) or r.get("face_id") not in ids[:2] for r in rules):raise ValueError("Rules must target selected pair")
     if len({r.get("id") for r in rules})!=len(rules):raise ValueError("Duplicate rule IDs")
@@ -107,14 +114,17 @@ def revise(scan,p):
         moves=sorted((i*step for i in range(-count,count+1)),key=lambda d:(abs(d),d))
     checked=0;chosen=None
     for d in moves:
-        checked+=1;pair=shifted(a,b,axis,sign,d)
+        checked+=1;pair=gap_partial.transfer(a,b,segment,d) if segment else shifted(a,b,axis,sign,d)
         if pair is None:continue
         c,e=pair
-        if not independent(a,b,c,e,protected,axis,sign,gap):continue
+        if segment:
+            if not gap_partial.verify(a,b,c,e,segment,d,protected):continue
+        elif not independent(a,b,c,e,protected,axis,sign,gap):continue
+        if not scope.covers(c) or not scope.covers(e):continue
         rows=checks(c,e)
         meets=c.area>=target-EPS and e.area>=donor-EPS and all(not r["mandatory"] or r["status"]=="CONDITIONAL_MET" for r in rows)
         if p["mode"]=="preview" or meets:chosen=(d,c,e,rows,meets);break
-    base={"schema":"gap-partition-draft-v1","review_id":scan["review_id"],"source_sha256":scan["original_sha256"],"inspection_dxf_sha256":scan["sha256"],"request":p,"axis":axis,"wall_gap_m":gap,"coordinate_origin_native":o,"meters_per_unit":s,"checked_candidates":checked,"grid_candidates":len(moves),"before":[{"id":i,"metrics":metrics(g),"polygon":native(g,s,o)} for i,g in zip(ids[:2],(a,b))],"baseline_rules":baseline,"engineering_approved":False,"optimization_eligible":False,"training_eligible":False,"scale_verified":False,"not_evaluated":["physical partition mobility and construction","doors and escape","fire integrity","equipment and utilities","strength and stability","unclassified/omitted geometry","statutory/class compliance"]}
+    base={"schema":"gap-partition-draft-v1","geometry_mode":geometry_mode,"partition_segment_metric":None if segment is None else {"axis":axis,"target_edge":segment.a,"donor_edge":segment.b,"interval":[segment.lo,segment.hi],"outward_sign":sign},"review_id":scan["review_id"],"source_sha256":scan["original_sha256"],"inspection_dxf_sha256":scan["sha256"],"request":p,"axis":axis,"wall_gap_m":gap,"coordinate_origin_native":o,"meters_per_unit":s,"checked_candidates":checked,"grid_candidates":len(moves),"before":[{"id":i,"metrics":metrics(g),"polygon":native(g,s,o)} for i,g in zip(ids[:2],(a,b))],"baseline_rules":baseline,"engineering_approved":False,"optimization_eligible":False,"training_eligible":False,"scale_verified":False,"not_evaluated":["physical partition mobility and construction","doors and escape","fire integrity","equipment and utilities","strength and stability","unclassified/omitted geometry","statutory/class compliance"]}
     if chosen is None:return {**base,"status":"NO_CANDIDATE_ON_TESTED_GRID" if p["mode"]=="search" else "GEOMETRY_REJECTED","after":[]}
     d,c,e,rows,meets=chosen;data=overlay(a,b,c,e)
     return {**base,"status":"CONDITIONAL_DRAFT" if meets else "PREVIEW_REQUIREMENTS_NOT_MET","shift_m":d,"after":[{"id":i,"metrics":metrics(g),"polygon":native(g,s,o)} for i,g in zip(ids[:2],(c,e))],"rule_results":rows,"encoded_geometry_checks_passed":True,"declared_numeric_requirements_met":meets,"overlay_dxf":data,"overlay_sha256":hashlib.sha256(data.encode()).hexdigest(),"overlay_roundtrip_passed":True}

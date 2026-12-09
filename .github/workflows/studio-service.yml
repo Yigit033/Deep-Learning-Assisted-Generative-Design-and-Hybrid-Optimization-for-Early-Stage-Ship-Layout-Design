@@ -5,6 +5,7 @@ on:
       - 'ship_layout/studio_*'
       - 'tests/test_studio_service.py'
       - 'ship_layout/gap_revision.py'
+      - 'ship_layout/gap_partial.py'
       - 'tests/test_studio_gap_revision.py'
       - '.github/workflows/studio-service.yml'
   workflow_dispatch:

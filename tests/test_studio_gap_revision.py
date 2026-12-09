@@ -68,3 +68,34 @@ class RevisionTests(unittest.TestCase):
                 with self.assertRaises(HTTPError) as e:call("partition-draft",json.dumps(p).encode(),"application/json")
                 self.assertEqual(e.exception.code,422)
             finally:server.shutdown();server.server_close();thread.join();studio.close()
+
+    def test_partial_straight_partition(self):
+        from shapely.geometry import Polygon
+        a=face("a",0,2,0,4);b=face("b",2.125,5.125,1,3)
+        scan={**self.scan,"faces":[a,b]}
+        p={**self.p,"region":[-1,-1,6,5],"geometry_mode":"partial_straight","target_area_m2":9,"donor_min_area_m2":4}
+        r=revise(scan,p)
+        self.assertEqual(r["status"],"CONDITIONAL_DRAFT")
+        self.assertEqual(r["shift_m"],.5)
+        self.assertAlmostEqual(r["after"][0]["metrics"]["area_m2"],9)
+        self.assertAlmostEqual(r["after"][1]["metrics"]["area_m2"],5)
+        self.assertEqual(r["partition_segment_metric"]["interval"],[2,4])
+        self.assertTrue(r["overlay_roundtrip_passed"])
+        self.assertFalse(r["engineering_approved"])
+        a["polygon"]["shell"]=[[0,0],[2,0],[2,4],[0,4],[0,3],[-.5,3],[-.5,1],[0,1],[0,0]]
+        r=revise(scan,{**p,"target_area_m2":10})
+        self.assertEqual(r["shift_m"],.5)
+        self.assertAlmostEqual(r["after"][0]["metrics"]["area_m2"],10)
+        scan["faces"].append(face("locked",2.3,2.4,1.5,2))
+        r=revise(scan,{**p,"target_area_m2":10,"protected_ids":["locked"]})
+        self.assertEqual(r["status"],"NO_CANDIDATE_ON_TESTED_GRID")
+
+    def test_partial_rejects_ambiguous_and_holes(self):
+        a=face("a",0,2,0,4);b=face("b",2.125,5.125,1,3)
+        scan={**self.scan,"faces":[a,b]}
+        p={**self.p,"region":[-1,-1,6,5],"geometry_mode":"partial_straight"}
+        a["polygon"]["holes"]=[[[.25,.25],[.5,.25],[.5,.5],[.25,.5],[.25,.25]]]
+        with self.assertRaises(ValueError):revise(scan,p)
+        a["polygon"]["holes"]=[]
+        b["polygon"]["shell"]=[[2.125,0],[5.125,0],[5.125,4],[2.125,4],[2.125,3],[3,3],[3,1],[2.125,1],[2.125,0]]
+        with self.assertRaisesRegex(ValueError,"found 2"):revise(scan,p)

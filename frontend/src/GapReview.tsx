@@ -55,8 +55,8 @@ export function GapReview({disabled,visible}:{disabled:boolean;visible:boolean})
  const annotatedInScope=faces.filter(f=>notes[f.id]&&notes[f.id].role!=="unclassified"&&notes[f.id].role!=="not relevant").length;
  const formatArea=(f:Face)=>metric?(f.native_area*n*n).toLocaleString(undefined,{maximumFractionDigits:3})+" m²":f.native_area.toExponential(3)+" native²";
  const displayName=(f:Face)=>f.label_candidates.map(id=>labelMap.get(id)).filter(Boolean).join(" / ")||"Unlabelled face";
- const revisionFaces=(scan?.faces??[]).filter(f=>notes[f.id]?.role==="room candidate").map(f=>({id:f.id,name:notes[f.id].name||displayName(f)}));
- const protectedIds=(scan?.faces??[]).filter(f=>notes[f.id]?.role==="protected region candidate"||notes[f.id]?.role==="corridor candidate").map(f=>f.id);
+ const revisionFaces=(scan?.faces??[]).filter(f=>notes[f.id]?.role==="room candidate"&&(!region||f.polygon.shell.every(([x,y])=>x>=region[0]&&x<=region[2]&&y>=region[1]&&y<=region[3]))).map(f=>({id:f.id,name:notes[f.id].name||displayName(f)}));
+ const protectedIds=(scan?.faces??[]).filter(f=>(notes[f.id]?.role==="protected region candidate"||notes[f.id]?.role==="corridor candidate")&&(!region||intersects(extentOf(f.polygon.shell),region))).map(f=>f.id);
  const draftKey=JSON.stringify({source:scan?.review_id,scale,region,scope,request,rules,notes});
  const currentDraft=draft?.key===draftKey?draft.value:null;
  function selectFace(id:string){setActive(id)}
