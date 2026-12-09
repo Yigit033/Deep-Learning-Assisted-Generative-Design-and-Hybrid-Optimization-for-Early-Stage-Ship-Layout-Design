@@ -100,5 +100,77 @@
     "format": "pdf",
     "url": "https://cmioffshore.com/vessel-specs-2019/Libaran%20spec%202.pdf",
     "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "meteor_ga",
+    "format": "pdf",
+    "url": "https://www.ldf.uni-hamburg.de/meteor/meteor-dokumente/meteor-generalplan.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "merian_ga",
+    "format": "pdf",
+    "url": "https://www.ldf.uni-hamburg.de/en/merian/technisches/dokumente-tech-merian/generalplan-merian.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "discovery_umt",
+    "format": "pdf",
+    "url": "https://pppl.umt.edu.my/wp-content/uploads/2022/09/RV-Discovery.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "laurence_gould",
+    "format": "pdf",
+    "url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_01_02.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hos_warrior",
+    "format": "pdf",
+    "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warrior_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hos_warland",
+    "format": "pdf",
+    "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Warland_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hos_achiever",
+    "format": "pdf",
+    "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Achiever_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hos_savage",
+    "format": "pdf",
+    "url": "https://hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Savage_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hos_brass_ring",
+    "format": "pdf",
+    "url": "https://video.hornbeckoffshore.com/public/uploads/fleet_docs/general_arrangement_drawings/HOS_Brass_Ring_General_Arrangement.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "hyak",
+    "format": "pdf",
+    "url": "https://wsdot.wa.gov/sites/default/files/2026-11/WSF_v2_12_Hyak_8201-700-100-05_A.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sanco_sword",
+    "format": "pdf",
+    "url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/69273adc5c52f814965f1cac/1764178652647/MV%2BSanco%2BSword.pdf",
+    "license": "unverified; no redistribution or training admission"
+  },
+  {
+    "id": "sanco_swift",
+    "format": "pdf",
+    "url": "https://static1.squarespace.com/static/643806bb22d75e083f527094/t/643fd3a94fefeb58419ec234/1747392395507/MV%2BSanco%2BSwift%2BTechnical%2BSpecification.pdf",
+    "license": "unverified; no redistribution or training admission"
   }
 ]
