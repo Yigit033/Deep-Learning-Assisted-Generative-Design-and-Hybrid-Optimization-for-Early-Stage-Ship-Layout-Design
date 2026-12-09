@@ -2,13 +2,15 @@
 
 Run with python -m ship_layout.studio_service. Not an internet-facing server.
 """
-import argparse,copy,hashlib,json,math,os,re,secrets,subprocess,sys,threading,time,uuid
+import argparse,copy,hashlib,json,logging,math,os,re,secrets,subprocess,sys,threading,time,uuid
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit
 from .concept_project import compile_project,VERSION,NETWORK_VERSION
 from .design_intelligence import DEFAULT,preferences
 from .suite import canonical_hash
+from .workspace_lock import WorkspaceLock
 
 API="studio-api-v1"
 MAX_BODY=512*1024
@@ -90,17 +92,36 @@ def corridor_union(raw):
     except (ValueError,TypeError,KeyError,OverflowError,AttributeError,GEOSException) as e:
         _fail(422,"INVALID_SEGMENTS",str(e)[:350])
 
+LOG_BYTES=2*1024*1024
+LOG_BACKUPS=5
+
+def _service_logger(root):
+    """Rotating service log in <workspace>/logs/studio.log, one logger per Studio instance."""
+    (root/"logs").mkdir(exist_ok=True)
+    log=logging.getLogger(f"ship_layout.studio.{uuid.uuid4().hex}")
+    log.setLevel(logging.INFO);log.propagate=False
+    handler=RotatingFileHandler(root/"logs"/"studio.log",maxBytes=LOG_BYTES,backupCount=LOG_BACKUPS,encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    log.addHandler(handler)
+    return log
+
+def _close_logger(log):
+    for handler in list(log.handlers):
+        log.removeHandler(handler);handler.close()
+
+def _tail(stderr,limit=2000):
+    if not stderr:return "(empty)"
+    return stderr[-limit:].decode("utf-8","replace")
+
 class Studio:
     """One worker at a time; immutable requests; atomic job records and published bundles."""
     def __init__(self,root,models=None,oda_exe=None):
         self.oda_exe=Path(oda_exe).resolve(strict=True) if oda_exe is not None else None
         if self.oda_exe is not None and not self.oda_exe.is_file():raise ValueError("Configured ODA converter is not a file")
         self.root=Path(root).resolve();self.root.mkdir(parents=True,exist_ok=True)
-        self.lockpath=self.root/".studio.lock"
-        try:
-            fd=os.open(self.lockpath,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
-        except FileExistsError:raise RuntimeError("workspace locked; use another workspace or recover stale lock after checking the old process")
-        with os.fdopen(fd,"w") as f:f.write(str(os.getpid()))
+        self._lock=WorkspaceLock(self.root/".studio.lock")
+        self._lock.acquire()
+        self.log=_service_logger(self.root)
         self.guard=threading.RLock();self.active=None;self.cancel_event=None;self.thread=None;self.closed=False
         self.models=Path(models).resolve() if models is not None else None
         self.cad_gate=threading.BoundedSemaphore(1)
@@ -123,7 +144,10 @@ class Studio:
                     state.update(state="INTERRUPTED",finished_at=time.time(),error="Previous studio process stopped before publication.")
                     atomic_json(p,state)
         except BaseException:
-            self.lockpath.unlink(missing_ok=True);raise
+            self.log.exception("Studio failed to start")
+            _close_logger(self.log);self._lock.release();raise
+        self.log.info("Studio started: pid=%s workspace=%s network_models=%s dwg_converter=%s",
+                      os.getpid(),self.root,"configured" if self.models else "none","configured" if self.oda_exe else "none")
 
     def _job(self,jid):
         if not JOB_ID.fullmatch(jid):_fail(404,"NOT_FOUND","Job not found.")
@@ -216,6 +240,7 @@ class Studio:
                     "files":sorted(manifest["file_sha256"])}
             outcome="SUCCEEDED";error=None
         except Exception as exc:
+            self.log.exception("Job %s failed result validation",d.name)
             with (d/"worker.log").open("a",encoding="utf-8") as f:f.write("\nStudio validation: "+repr(exc)+"\n")
         finally:
             if proc is not None and proc.poll() is None:self._stop(proc)
@@ -251,7 +276,9 @@ class Studio:
             if self.cancel_event is not None:self.cancel_event.set()
             t=self.thread
         if t is not None:t.join()
-        self.lockpath.unlink(missing_ok=True)
+        self.log.info("Studio stopped")
+        _close_logger(self.log)
+        self._lock.release()
 
 class StudioHTTP(ThreadingHTTPServer):
     daemon_threads=True
@@ -263,7 +290,9 @@ class StudioHTTP(ThreadingHTTPServer):
 class Handler(BaseHTTPRequestHandler):
     server_version="ShipStudio/1"
     timeout=30
-    def log_message(self,fmt,*args):pass
+    def log_message(self,fmt,*args):
+        # Request line, status and size only: never bodies, files or tokens.
+        self.server.studio.log.info("%s %s",self.address_string(),fmt%args)
 
     def send_bytes(self,status,data,mime,filename=None):
         self.send_response(status);self.send_header("Content-Type",mime)
@@ -333,11 +362,20 @@ class Handler(BaseHTTPRequestHandler):
                 if not re.fullmatch(b"AC10[0-9]{2}",magic):_fail(422,"CAD_INVALID","Unrecognized DWG header.")
                 dxf=Path(tmp)/"converted.dxf"
                 try:convert_once(self.server.studio.oda_exe,src,dxf)
-                except subprocess.TimeoutExpired:_fail(422,"DWG_TIMEOUT","DWG conversion timed out.")
-                except (OSError,ValueError,subprocess.CalledProcessError):_fail(422,"DWG_CONVERSION","Local DWG conversion failed. Check the installed converter and drawing.")
+                except subprocess.TimeoutExpired:
+                    self.server.studio.log.warning("DWG conversion timed out")
+                    _fail(422,"DWG_TIMEOUT","DWG conversion timed out.")
+                except (OSError,ValueError,subprocess.CalledProcessError) as exc:
+                    self.server.studio.log.warning("DWG conversion failed: %r; stderr tail:\n%s",exc,_tail(getattr(exc,"stderr",None)))
+                    _fail(422,"DWG_CONVERSION","Local DWG conversion failed. Check the installed converter and drawing.")
             module="ship_layout.gap_review" if review else "ship_layout.cad_import"
-            try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-            except subprocess.TimeoutExpired:_fail(422,"CAD_TIMEOUT","CAD inspection timed out; isolate one deck.")
+            log=self.server.studio.log
+            try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+            except subprocess.TimeoutExpired:
+                log.warning("CAD inspection timed out: worker=%s bytes=%d",module,n)
+                _fail(422,"CAD_TIMEOUT","CAD inspection timed out; isolate one deck.")
+            if r.returncode!=0:
+                log.warning("CAD inspection worker %s exited with %d; stderr tail:\n%s",module,r.returncode,_tail(r.stderr))
             limit=32*1024*1024 if review else 8*1024*1024
             if not out.is_file() or out.stat().st_size>limit:_fail(422,"CAD_INVALID","CAD inspection failed.")
             v=strict_json(out.read_bytes())
@@ -413,6 +451,7 @@ class Handler(BaseHTTPRequestHandler):
             self.json(e.status,{"error":{"code":e.code,"message":e.args[0]}})
         except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError,TimeoutError):pass
         except Exception:
+            self.server.studio.log.exception("Unhandled error: %s %s",self.command,urlsplit(self.path).path)
             self._discard_unread_body()
             self.json(500,{"error":{"code":"INTERNAL_ERROR","message":"Local service error."}})
 

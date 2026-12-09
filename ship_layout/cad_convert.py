@@ -15,7 +15,7 @@ def convert_once(executable,source,dest):
         src=inp/("drawing"+source.suffix.lower());shutil.copyfile(source,src)
         # ODA positional interface: directories, version, type, recurse, audit, filter.
         subprocess.run([str(exe),str(inp),str(out),"ACAD2018",dest.suffix[1:].upper(),"0","0",src.name],
-                       check=True,timeout=120,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,shell=False)
+                       check=True,timeout=120,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,shell=False)
         result=out/("drawing"+dest.suffix.lower())
         if not result.is_file() or not 0<result.stat().st_size<=MAX_BYTES:raise ValueError("Converter did not produce expected bounded output")
         if dest.suffix.lower()==".dwg" and result.read_bytes()[:6]!=b"AC1032":raise ValueError("Expected R2018 DWG header")

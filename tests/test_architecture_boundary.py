@@ -39,7 +39,7 @@ PRODUCT_ALLOWLIST = frozenset({
     "gap_review", "gap_evidence", "gap_rules", "gap_locks", "gap_partial",
     "gap_revision", "gap_multi",
     # application service and model installer
-    "studio_service", "studio_models",
+    "studio_service", "studio_models", "workspace_lock",
 })
 
 
