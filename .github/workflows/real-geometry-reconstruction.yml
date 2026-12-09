@@ -1,0 +1,26 @@
+name: Real vessel geometry reconstruction
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'research/extract_real_geometry.py'
+      - 'research/real_geometry_views.json'
+      - '.github/workflows/real-geometry-reconstruction.yml'
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyMuPDF==1.26.7 shapely==2.1.2
+      - run: python research/extract_real_geometry.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-geometry-reconstruction-report
+          path: real_geometry_report.json
+          retention-days: 7

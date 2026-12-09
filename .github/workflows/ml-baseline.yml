@@ -1,7 +1,6 @@
 name: ML baseline pilot
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read

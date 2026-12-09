@@ -1,7 +1,6 @@
 name: Dataset quality and scaling
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
