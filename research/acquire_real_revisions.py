@@ -8,11 +8,13 @@ def clean(s):return re.sub(r"\s+"," ",s.casefold()).strip()
 def main():
     cfg=json.loads((ROOT/"real_revision_acquisition.json").read_text())
     prev=json.loads((ROOT/"real_vessel_source_evidence.json").read_text())
-    old_urls={r["url"] for r in prev["results"]}
-    old_ids={r["id"] for r in prev["results"]}
     rows=cfg["sources"]
-    assert len({r["id"] for r in rows})==len(rows)
-    assert not any(r["url"] in old_urls or r["id"] in old_ids for r in rows)
+    current={r["id"]:r["url"] for r in rows}
+    assert len(current)==len(rows) and len(set(current.values()))==len(rows)
+    for old in prev["results"]:
+        if old["id"] in current:assert old["url"]==current[old["id"]]
+        elif old["url"] in current.values():raise ValueError("source URL conflicts with prior ID")
+    prior=[r for r in prev["results"] if r["id"] not in current]
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:out=list(pool.map(inspect,rows))
     for r in out:print("REVISION_SOURCE "+json.dumps(r,separators=(",",":")),flush=True)
     target=next(r for r in out if r["id"]=="ogs_explora_spec")
@@ -28,7 +30,7 @@ def main():
                 hits=[i+1 for i,p in enumerate(pages) if clean(r["needle"]) in p]
                 clauses.append({"id":r["id"],"source_id":r["source_id"],"source_sha256":target["sha256"],"page_hits":hits,"text_verified":bool(hits)})
         except Exception as e:print("CLAUSE_ERROR "+str(e)[:200],flush=True)
-    old_hashes={r["sha256"] for r in prev["results"] if r.get("sha256")}
+    old_hashes={r["sha256"] for r in prior if r.get("sha256")}
     new_hashes={r["sha256"] for r in out if r.get("sha256")}
     summary={"prior_unique":len(old_hashes),"new_links":len(rows),"successful_links":sum(bool(r.get("sha256")) for r in out),"new_unique":len(new_hashes-old_hashes),"cumulative_unique":len(old_hashes|new_hashes),"clauses_text_verified":sum(r["text_verified"] for r in clauses),"complete_revision_pairs":0,"approved_geometry":0,"synthetic_generated":0,"training_admissions":0}
     result={"summary":summary,"results":out,"clauses":clauses}

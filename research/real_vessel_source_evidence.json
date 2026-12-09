@@ -1,5 +1,5 @@
 {
-  "version": "real-only-source-evidence-v6",
+  "version": "real-only-source-evidence-v7",
   "acquisition_run": 48235643139,
   "native_cad_run": 48234078377,
   "approved_decks": 0,
@@ -5418,6 +5418,3634 @@
       "training_eligible": false,
       "optimization_eligible": false,
       "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "id": "ogs_explora_spec",
+      "vessel": "ogs_explora",
+      "url": "https://www.ogs.it/sites/default/files/technical_specification_.pdf",
+      "kind": "actual_refit_requirements",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ogs.it/sites/default/files/technical_specification_.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.4400024414062,
+          "height_pt": 841.6799926757812,
+          "path_count": 412,
+          "primitive_counts": {
+            "l": 7440,
+            "c": 1,
+            "re": 9,
+            "qu": 33
+          },
+          "word_count": 39,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 2,
+          "width_pt": 595.4400024414062,
+          "height_pt": 841.6799926757812,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 13
+          },
+          "word_count": 9,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 595.4400024414062,
+          "height_pt": 841.6799926757812,
+          "path_count": 162,
+          "primitive_counts": {
+            "re": 162
+          },
+          "word_count": 34,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 595.4400024414062,
+          "height_pt": 841.6799926757812,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 13
+          },
+          "word_count": 180,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 244,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 21,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 7,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 327,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 8,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 345,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 9,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 376,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 10,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 258,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 11,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 325,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 12,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 454,
+          "primitive_counts": {
+            "re": 454
+          },
+          "word_count": 252,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 13,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 312,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 14,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 170,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 15,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 124,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 16,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 348,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 17,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 56,
+          "primitive_counts": {
+            "re": 56
+          },
+          "word_count": 142,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 18,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 409,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 19,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 351,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 20,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 5,
+          "primitive_counts": {
+            "re": 5
+          },
+          "word_count": 369,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 21,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 378,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 22,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 6,
+          "primitive_counts": {
+            "re": 6
+          },
+          "word_count": 294,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 23,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 7,
+          "primitive_counts": {
+            "re": 7
+          },
+          "word_count": 196,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 24,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 361,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 25,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 5,
+          "primitive_counts": {
+            "re": 5
+          },
+          "word_count": 266,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 26,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 304,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 27,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 206,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 28,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 196,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 29,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 307,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 30,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 309,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 31,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 267,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 32,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 51,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 33,
+          "width_pt": 595.3200073242188,
+          "height_pt": 841.9199829101562,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 310,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 650186,
+      "sha256": "0861ef03798b543650be4839fd1e13033d44681b9dad116b333a9ef93b888e9f"
+    },
+    {
+      "id": "ogs_explora_brochure",
+      "vessel": "ogs_explora",
+      "url": "https://www.ogs.it/sites/default/files/brochure_explora_en.pdf",
+      "kind": "operator_ga_and_specs",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.ogs.it/sites/default/files/brochure_explora_en.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 595.2760009765625,
+          "height_pt": 841.8900146484375,
+          "path_count": 27,
+          "primitive_counts": {
+            "l": 68,
+            "re": 2,
+            "c": 91
+          },
+          "word_count": 459,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 595.2760009765625,
+          "height_pt": 841.8900146484375,
+          "path_count": 27,
+          "primitive_counts": {
+            "l": 69,
+            "c": 91,
+            "re": 1
+          },
+          "word_count": 410,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 595.2760009765625,
+          "height_pt": 841.8900146484375,
+          "path_count": 60754,
+          "primitive_counts": {
+            "l": 207506,
+            "qu": 6900,
+            "c": 155,
+            "re": 18
+          },
+          "word_count": 199,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 14589861,
+      "sha256": "aee76ba1dc0c4c461190737626d50f94464be0bf112dd4513f48a8c6e9982159"
+    },
+    {
+      "id": "rcrv_smr2003",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/rcsmr_version1_0.pdf",
+      "kind": "historical_mission_requirements",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/rcsmr_version1_0.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 611,
+          "height_pt": 791,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 130,
+          "embedded_image_count": 7
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 398,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 57,
+          "primitive_counts": {
+            "re": 57
+          },
+          "word_count": 272,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 566,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 475,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 68,
+          "primitive_counts": {
+            "re": 68
+          },
+          "word_count": 478,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 58,
+          "primitive_counts": {
+            "re": 58
+          },
+          "word_count": 300,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 9,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 6,
+          "primitive_counts": {
+            "re": 6
+          },
+          "word_count": 525,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 321,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 312,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 461,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 464,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 503,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 481,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 16,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 445,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 17,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 18,
+          "primitive_counts": {
+            "re": 18
+          },
+          "word_count": 528,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 18,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 549,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 19,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 541,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 20,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 526,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 21,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 502,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 22,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 529,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 23,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 533,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 24,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 550,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 25,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 487,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 26,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 25,
+          "primitive_counts": {
+            "re": 25
+          },
+          "word_count": 434,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 27,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 26,
+          "primitive_counts": {
+            "re": 26
+          },
+          "word_count": 406,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 28,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 477,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 29,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 448,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 30,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 430,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 31,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 472,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 32,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 17,
+          "primitive_counts": {
+            "re": 17
+          },
+          "word_count": 505,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 33,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 26,
+          "primitive_counts": {
+            "re": 26
+          },
+          "word_count": 418,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 34,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 140,
+          "primitive_counts": {
+            "re": 140
+          },
+          "word_count": 356,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 35,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 140,
+          "primitive_counts": {
+            "re": 140
+          },
+          "word_count": 290,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 36,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 140,
+          "primitive_counts": {
+            "re": 140
+          },
+          "word_count": 257,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 37,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 446,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 38,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 374,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 39,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 100,
+          "primitive_counts": {
+            "re": 100
+          },
+          "word_count": 337,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 40,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 218,
+          "primitive_counts": {
+            "re": 218
+          },
+          "word_count": 246,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 41,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 128,
+          "primitive_counts": {
+            "re": 128
+          },
+          "word_count": 256,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 42,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 166,
+          "primitive_counts": {
+            "re": 166
+          },
+          "word_count": 325,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 2297119,
+      "sha256": "9373435ea48b92f211e1aa33b5a03f4b504a0c5fed4e919e035b996608c2a46c"
+    },
+    {
+      "id": "rcrv_priorities2004",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/Regional_SMR_Priorities.pdf",
+      "kind": "historical_requirements_priorities",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/Regional_SMR_Priorities.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 66,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 413,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 417,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 402,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 434,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 368,
+          "primitive_counts": {
+            "l": 1508
+          },
+          "word_count": 150,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 185,
+          "primitive_counts": {
+            "l": 755
+          },
+          "word_count": 284,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 472,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 9,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 324,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 359,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 201,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 178,
+          "primitive_counts": {
+            "re": 178
+          },
+          "word_count": 191,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 94,
+          "primitive_counts": {
+            "re": 94
+          },
+          "word_count": 258,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 76,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 37,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 16,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 228,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 17,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 110,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 18,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 30,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 19,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 28,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 329209,
+      "sha256": "95d65751376b7f9d0646e6c5aaa2f38b5d62c7a781a4c3826f7694d2da6a1fb3"
+    },
+    {
+      "id": "rcrv_review2010",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/FICRCRVmemo%26tables_final.pdf",
+      "kind": "historical_design_review",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/FICRCRVmemo%26tables_final.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 611.280029296875,
+          "height_pt": 781.9199829101562,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 98,
+          "primitive_counts": {
+            "re": 98
+          },
+          "word_count": 490,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 43,
+          "primitive_counts": {
+            "re": 43
+          },
+          "word_count": 384,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 385,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 393,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 79,
+          "primitive_counts": {
+            "re": 79
+          },
+          "word_count": 453,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 424,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 65,
+          "primitive_counts": {
+            "re": 65
+          },
+          "word_count": 393,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 9,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 448,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 65,
+          "primitive_counts": {
+            "re": 65
+          },
+          "word_count": 355,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 109,
+          "primitive_counts": {
+            "re": 109
+          },
+          "word_count": 409,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 429,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 98,
+          "primitive_counts": {
+            "re": 98
+          },
+          "word_count": 424,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 76,
+          "primitive_counts": {
+            "re": 76
+          },
+          "word_count": 404,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 137,
+          "primitive_counts": {
+            "re": 137
+          },
+          "word_count": 166,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 2738154,
+      "sha256": "0a8d5895f7e2537dc0f0ae12bf664cca4dccc77c5ba01a1313338edfcf7d83e6"
+    },
+    {
+      "id": "rcrv_glosten_ga",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/RCRV_GlostenGeneralArrangement.pdf",
+      "kind": "historical_real_project_design_not_as_built",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/RCRV_GlostenGeneralArrangement.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 15876,
+          "primitive_counts": {
+            "l": 36839,
+            "qu": 43,
+            "c": 550,
+            "re": 54
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 13274,
+          "primitive_counts": {
+            "l": 32775,
+            "c": 366,
+            "qu": 39,
+            "re": 106
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 16365,
+          "primitive_counts": {
+            "l": 37686,
+            "c": 470,
+            "qu": 39,
+            "re": 70
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 20832,
+          "primitive_counts": {
+            "l": 55104,
+            "c": 735,
+            "re": 171,
+            "qu": 190
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 14013,
+          "primitive_counts": {
+            "l": 32206,
+            "c": 322,
+            "qu": 46,
+            "re": 25
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 12981,
+          "primitive_counts": {
+            "l": 33856,
+            "c": 358,
+            "re": 84,
+            "qu": 31
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 7,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 15909,
+          "primitive_counts": {
+            "l": 38786,
+            "c": 518,
+            "qu": 78,
+            "re": 165
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 8,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 11685,
+          "primitive_counts": {
+            "l": 26497,
+            "c": 195,
+            "qu": 18,
+            "re": 21
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 848601,
+      "sha256": "66cdf00197e69a539f2e7b755d64b87da42c5c6969bd81ef53c026861f1faf13"
+    },
+    {
+      "id": "rcrv_update2017",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/201710rvt_ap28.pdf",
+      "kind": "historical_project_update",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/201710rvt_ap28.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 720,
+          "height_pt": 540,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 113
+          },
+          "word_count": 11,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 2,
+          "width_pt": 720,
+          "height_pt": 540,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 113
+          },
+          "word_count": 74,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 3,
+          "width_pt": 720,
+          "height_pt": 540,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 113
+          },
+          "word_count": 42,
+          "embedded_image_count": 4
+        },
+        {
+          "page": 4,
+          "width_pt": 720,
+          "height_pt": 540,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 1,
+            "l": 114
+          },
+          "word_count": 29,
+          "embedded_image_count": 24
+        },
+        {
+          "page": 5,
+          "width_pt": 720,
+          "height_pt": 540,
+          "path_count": 21,
+          "primitive_counts": {
+            "re": 2,
+            "l": 272
+          },
+          "word_count": 225,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 647529,
+      "sha256": "369361b43e1aec996b5c7ea3f99dcd13f99425e70e01a7cffa25525654c5b2f5"
+    },
+    {
+      "id": "rcrv_update2019",
+      "vessel": "rcrv",
+      "url": "https://www.unols.org/sites/default/files/201910rvt_ap22.pdf",
+      "kind": "historical_project_update",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/201910rvt_ap22.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 3,
+          "primitive_counts": {
+            "l": 2,
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 13
+        },
+        {
+          "page": 2,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 9,
+          "embedded_image_count": 19
+        },
+        {
+          "page": 3,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 6,
+          "primitive_counts": {
+            "l": 90,
+            "re": 7,
+            "c": 319
+          },
+          "word_count": 11,
+          "embedded_image_count": 24
+        },
+        {
+          "page": 4,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 83,
+          "embedded_image_count": 11
+        },
+        {
+          "page": 5,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 17481,
+          "primitive_counts": {
+            "l": 126754,
+            "qu": 108
+          },
+          "word_count": 123,
+          "embedded_image_count": 12
+        },
+        {
+          "page": 6,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 107,
+          "embedded_image_count": 13
+        },
+        {
+          "page": 7,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 125,
+          "embedded_image_count": 12
+        },
+        {
+          "page": 8,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 210,
+          "embedded_image_count": 10
+        },
+        {
+          "page": 9,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 74,
+          "embedded_image_count": 12
+        },
+        {
+          "page": 10,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 69,
+          "embedded_image_count": 11
+        },
+        {
+          "page": 11,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 1,
+          "embedded_image_count": 12
+        },
+        {
+          "page": 12,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 63,
+          "embedded_image_count": 11
+        },
+        {
+          "page": 13,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 1,
+          "embedded_image_count": 12
+        },
+        {
+          "page": 14,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 2,
+          "primitive_counts": {
+            "l": 2
+          },
+          "word_count": 5,
+          "embedded_image_count": 11
+        },
+        {
+          "page": 15,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 6,
+          "primitive_counts": {
+            "l": 42
+          },
+          "word_count": 6,
+          "embedded_image_count": 10
+        },
+        {
+          "page": 16,
+          "width_pt": 720,
+          "height_pt": 405,
+          "path_count": 3,
+          "primitive_counts": {
+            "l": 2,
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 11
+        }
+      ],
+      "bytes": 10231269,
+      "sha256": "0847e17b65c035cdad57c9292d45499807951df9b1746a040b7050ea9c6d57bc"
+    },
+    {
+      "id": "revelle_handbook2023",
+      "vessel": "revelle",
+      "url": "https://scripps.ucsd.edu/system/files/2023-06/RogerRevelle.ShipHandbook.2023-05-22.pdf",
+      "kind": "operator_program_and_systems",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://scripps.ucsd.edu/system/files/2023-06/RogerRevelle.ShipHandbook.2023-05-22.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 31,
+          "primitive_counts": {
+            "re": 31
+          },
+          "word_count": 352,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 38,
+          "primitive_counts": {
+            "re": 38
+          },
+          "word_count": 416,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 39,
+          "primitive_counts": {
+            "re": 39
+          },
+          "word_count": 422,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 234,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 311,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 33,
+          "primitive_counts": {
+            "re": 33
+          },
+          "word_count": 328,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 339,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 363,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 9,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 341,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 347,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 33,
+          "primitive_counts": {
+            "re": 33
+          },
+          "word_count": 335,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 38,
+          "primitive_counts": {
+            "re": 38
+          },
+          "word_count": 443,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 386,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 308,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 409,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 16,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 409,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 17,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 31,
+          "primitive_counts": {
+            "re": 31
+          },
+          "word_count": 324,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 18,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 365,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 19,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 394,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 20,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 324,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 21,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 35,
+          "primitive_counts": {
+            "re": 35
+          },
+          "word_count": 335,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 22,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 341,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 23,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 365,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 24,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 393,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 25,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 454,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 26,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 34,
+          "primitive_counts": {
+            "re": 34
+          },
+          "word_count": 326,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 27,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 28,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 327,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 29,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 422,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 30,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 37,
+          "primitive_counts": {
+            "re": 37
+          },
+          "word_count": 417,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 31,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 420,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 32,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 34,
+          "primitive_counts": {
+            "re": 34
+          },
+          "word_count": 361,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 33,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 36,
+          "primitive_counts": {
+            "re": 36
+          },
+          "word_count": 362,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 34,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 14
+          },
+          "word_count": 57,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 363113,
+      "sha256": "b8aac24742718082a49ca444dcdcf9e0388776cf6510e569d1ee3431704527e6"
+    },
+    {
+      "id": "kaleetan_toc",
+      "vessel": "kaleetan",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-05/WSFXE3734_Vol2_002_ContractDwgsTOC.pdf",
+      "kind": "contract_drawing_index",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-05/WSFXE3734_Vol2_002_ContractDwgsTOC.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 33,
+          "primitive_counts": {
+            "re": 58
+          },
+          "word_count": 93,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 41,
+          "primitive_counts": {
+            "re": 75
+          },
+          "word_count": 135,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 42,
+          "primitive_counts": {
+            "re": 71
+          },
+          "word_count": 129,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 272157,
+      "sha256": "7f4cc8b4ca42a444ab8113e27375ccec6fa92ec03403c76a99bb452e79a953bb"
+    },
+    {
+      "id": "kaleetan_addendum1",
+      "vessel": "kaleetan",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-06/XE3734_AddendumNo1.pdf",
+      "kind": "actual_contract_change",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-06/XE3734_AddendumNo1.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 125,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 5,
+          "primitive_counts": {
+            "re": 5
+          },
+          "word_count": 250,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 41,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 106,
+          "primitive_counts": {
+            "re": 106
+          },
+          "word_count": 101,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 138,
+          "primitive_counts": {
+            "re": 138
+          },
+          "word_count": 135,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 131,
+          "primitive_counts": {
+            "re": 131
+          },
+          "word_count": 144,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 14223,
+          "primitive_counts": {
+            "l": 60931,
+            "qu": 318,
+            "c": 393
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 11626,
+          "primitive_counts": {
+            "l": 23911,
+            "c": 1323,
+            "qu": 86
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 9,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 4603,
+          "primitive_counts": {
+            "l": 14598,
+            "c": 124,
+            "qu": 130
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 6027,
+          "primitive_counts": {
+            "l": 18560,
+            "c": 230,
+            "qu": 187
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 7184,
+          "primitive_counts": {
+            "l": 16030,
+            "c": 497,
+            "qu": 83
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 3156,
+          "primitive_counts": {
+            "l": 12153,
+            "c": 92,
+            "qu": 114
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 5709,
+          "primitive_counts": {
+            "l": 18006,
+            "c": 243,
+            "qu": 174
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 6719,
+          "primitive_counts": {
+            "l": 16293,
+            "c": 450,
+            "qu": 103
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 3148,
+          "primitive_counts": {
+            "l": 11447,
+            "c": 94,
+            "qu": 96
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 16,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 2451,
+          "primitive_counts": {
+            "l": 10371,
+            "c": 15,
+            "qu": 76
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 2066892,
+      "sha256": "cb7fa8a3737caf087cc51e9c0e8b9c245b867edd079f8b662506f20d151fa2ff"
+    },
+    {
+      "id": "kaleetan_addendum2",
+      "vessel": "kaleetan",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-06/WSFXE3734_AddendumNo2.pdf",
+      "kind": "actual_contract_change",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-06/WSFXE3734_AddendumNo2.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 128,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 276,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 303,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 40,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 178,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 262,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 32,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 47,
+          "primitive_counts": {
+            "re": 6,
+            "l": 3261
+          },
+          "word_count": 26,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 9,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 258,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 238,
+          "primitive_counts": {
+            "re": 238
+          },
+          "word_count": 198,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 224,
+          "primitive_counts": {
+            "re": 224
+          },
+          "word_count": 174,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 12,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 140,
+          "primitive_counts": {
+            "re": 140
+          },
+          "word_count": 112,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 13,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 127,
+          "primitive_counts": {
+            "re": 127
+          },
+          "word_count": 330,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 14,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 196,
+          "primitive_counts": {
+            "re": 196
+          },
+          "word_count": 244,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 15,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 215,
+          "primitive_counts": {
+            "re": 215
+          },
+          "word_count": 250,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 16,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 140,
+          "primitive_counts": {
+            "re": 140
+          },
+          "word_count": 121,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 17,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 225,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 18,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 25,
+          "primitive_counts": {
+            "re": 25
+          },
+          "word_count": 179,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 19,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 112,
+          "primitive_counts": {
+            "re": 112
+          },
+          "word_count": 101,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 20,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 144,
+          "primitive_counts": {
+            "re": 144
+          },
+          "word_count": 135,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 21,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 147,
+          "primitive_counts": {
+            "re": 147
+          },
+          "word_count": 152,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 22,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 7,
+            "l": 18,
+            "c": 4
+          },
+          "word_count": 37,
+          "embedded_image_count": 5
+        },
+        {
+          "page": 23,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 3,
+            "l": 1934,
+            "c": 54
+          },
+          "word_count": 114,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 24,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 815,
+          "primitive_counts": {
+            "l": 3166,
+            "re": 8,
+            "qu": 88,
+            "c": 69
+          },
+          "word_count": 138,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 25,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 621,
+          "primitive_counts": {
+            "l": 1515,
+            "re": 8,
+            "qu": 31,
+            "c": 55
+          },
+          "word_count": 154,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 26,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 778,
+          "primitive_counts": {
+            "l": 2972,
+            "re": 8,
+            "qu": 76,
+            "c": 74
+          },
+          "word_count": 161,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 27,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 590,
+          "primitive_counts": {
+            "l": 1455,
+            "re": 8,
+            "qu": 31,
+            "c": 60
+          },
+          "word_count": 181,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 28,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 75,
+          "primitive_counts": {
+            "re": 74,
+            "l": 3
+          },
+          "word_count": 162,
+          "embedded_image_count": 2
+        }
+      ],
+      "bytes": 1517922,
+      "sha256": "c5862abd6026c608e9bf49339805015910663a2e0d80f7571bb7e10b4d34a13d"
+    },
+    {
+      "id": "kaleetan_addendum3",
+      "vessel": "kaleetan",
+      "url": "https://wsdot.wa.gov/sites/default/files/2026-06/WSFXE3734_AddendumNo3_0.pdf",
+      "kind": "actual_contract_change",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://wsdot.wa.gov/sites/default/files/2026-06/WSFXE3734_AddendumNo3_0.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 3
+          },
+          "word_count": 124,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 165,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 51,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 112,
+          "primitive_counts": {
+            "re": 112
+          },
+          "word_count": 101,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 144,
+          "primitive_counts": {
+            "re": 144
+          },
+          "word_count": 135,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 180,
+          "primitive_counts": {
+            "re": 180
+          },
+          "word_count": 182,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 1137.5999755859375,
+          "height_pt": 685.4400024414062,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 8,
+          "width_pt": 1137.5999755859375,
+          "height_pt": 685.4400024414062,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 9,
+          "width_pt": 1137.5999755859375,
+          "height_pt": 685.4400024414062,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 10,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3219,
+          "primitive_counts": {
+            "l": 16640,
+            "c": 152
+          },
+          "word_count": 162,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 11,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 3053,
+          "primitive_counts": {
+            "l": 25893,
+            "c": 152,
+            "qu": 2
+          },
+          "word_count": 166,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 1533201,
+      "sha256": "03ea1975ee121a6c3228274771cd20b67ceb435577fdc6b7e1ddd233cffe3996"
+    },
+    {
+      "id": "atlantic_swab2017",
+      "vessel": "atlantic_explorer",
+      "url": "https://www.unols.org/sites/default/files/Atlantic%20Explorer%2010%3A17%20-%20SWAB%20878.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/Atlantic%20Explorer%2010%3A17%20-%20SWAB%20878.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.000244140625,
+          "height_pt": 792.0004272460938,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 11,
+            "c": 42
+          },
+          "word_count": 54,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612.000244140625,
+          "height_pt": 792.0004272460938,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 284,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.000244140625,
+          "height_pt": 792.0004272460938,
+          "path_count": 11,
+          "primitive_counts": {
+            "re": 11
+          },
+          "word_count": 250,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.000244140625,
+          "height_pt": 792.0004272460938,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 368,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 8,
+          "primitive_counts": {
+            "l": 6,
+            "re": 4
+          },
+          "word_count": 35,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 2,
+            "l": 4
+          },
+          "word_count": 20,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 853531,
+      "sha256": "726c266c81e9c45eef01f124fd64597b76598b5b2d2e99d9440c954ff34ef792"
+    },
+    {
+      "id": "atlantic_swab2023",
+      "vessel": "atlantic_explorer",
+      "url": "https://www.unols.org/sites/default/files/2023-03/1053atlanticexplorer0223.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/2023-03/1053atlanticexplorer0223.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 180,
+          "primitive_counts": {
+            "re": 41,
+            "l": 1166,
+            "c": 960
+          },
+          "word_count": 47,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 355,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 295,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 13135,
+          "primitive_counts": {
+            "l": 39338,
+            "c": 671,
+            "qu": 24,
+            "re": 44
+          },
+          "word_count": 39,
+          "embedded_image_count": 110
+        },
+        {
+          "page": 6,
+          "width_pt": 613.02001953125,
+          "height_pt": 793.02001953125,
+          "path_count": 5,
+          "primitive_counts": {
+            "l": 28,
+            "re": 1
+          },
+          "word_count": 20,
+          "embedded_image_count": 3
+        }
+      ],
+      "bytes": 598375,
+      "sha256": "bfdd764c97cbea5f532b7d6dc91e7fbeaaf604fdb796eaf908efbca05c2ae5b4"
+    },
+    {
+      "id": "atlantic_swab2024",
+      "vessel": "atlantic_explorer",
+      "url": "https://www.unols.org/sites/default/files/2024-10/1102AtlanticExplorer1024.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/2024-10/1102AtlanticExplorer1024.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 180,
+          "primitive_counts": {
+            "re": 41,
+            "l": 1166,
+            "c": 960
+          },
+          "word_count": 45,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 11,
+          "primitive_counts": {
+            "re": 11
+          },
+          "word_count": 366,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 9,
+          "primitive_counts": {
+            "re": 9
+          },
+          "word_count": 306,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 1224,
+          "height_pt": 792,
+          "path_count": 13135,
+          "primitive_counts": {
+            "l": 39338,
+            "c": 671,
+            "qu": 24,
+            "re": 44
+          },
+          "word_count": 37,
+          "embedded_image_count": 110
+        },
+        {
+          "page": 6,
+          "width_pt": 613.02001953125,
+          "height_pt": 793.02001953125,
+          "path_count": 5,
+          "primitive_counts": {
+            "l": 28,
+            "re": 1
+          },
+          "word_count": 23,
+          "embedded_image_count": 3
+        }
+      ],
+      "bytes": 654956,
+      "sha256": "c1799607544791d75c80875f6535c0307623346d83638d2e6327884baec65523"
+    },
+    {
+      "id": "kilo_swab2019",
+      "vessel": "kilo_moana",
+      "url": "https://www.unols.org/sites/default/files/950KiloMoana0619.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/950KiloMoana0619.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792.000244140625,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 11,
+            "c": 42
+          },
+          "word_count": 53,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792.000244140625,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 284,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792.000244140625,
+          "path_count": 12,
+          "primitive_counts": {
+            "re": 12
+          },
+          "word_count": 318,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792.000244140625,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 13
+          },
+          "word_count": 436,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 537,
+          "height_pt": 717,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 47,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 8,
+            "l": 9
+          },
+          "word_count": 18,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 330170,
+      "sha256": "e0c6046eca6b95de0bf28d2dc408cd832ffa4dc4dcb90638bcd05d503187164c"
+    },
+    {
+      "id": "kilo_swab2024",
+      "vessel": "kilo_moana",
+      "url": "https://www.unols.org/sites/default/files/2024-05/SWAB%201092%20Kilo%20Moana.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/2024-05/SWAB%201092%20Kilo%20Moana.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 1,
+            "l": 11,
+            "c": 42
+          },
+          "word_count": 41,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 11,
+          "primitive_counts": {
+            "re": 11
+          },
+          "word_count": 353,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 12,
+          "primitive_counts": {
+            "re": 12
+          },
+          "word_count": 416,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 537,
+          "height_pt": 717,
+          "path_count": 7,
+          "primitive_counts": {
+            "re": 5,
+            "l": 4
+          },
+          "word_count": 52,
+          "embedded_image_count": 2
+        }
+      ],
+      "bytes": 353607,
+      "sha256": "756eec8cc15f1e610b29fe5a7c96bdcd90b01402c3ddcf29237c8cd466835e15"
+    },
+    {
+      "id": "blue_heron_swab2016",
+      "vessel": "blue_heron",
+      "url": "https://www.unols.org/sites/default/files/Blue%20Heron%208%3A16-SWAB%20826.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/Blue%20Heron%208%3A16-SWAB%20826.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 29,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 284,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 14
+          },
+          "word_count": 286,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 13,
+          "primitive_counts": {
+            "re": 13
+          },
+          "word_count": 220,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 22,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 6,
+          "primitive_counts": {
+            "re": 4,
+            "l": 3
+          },
+          "word_count": 25,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 7,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 14,
+          "embedded_image_count": 6
+        },
+        {
+          "page": 8,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 15,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 2252210,
+      "sha256": "ebddc7520fe61bcccd28c3f729fcd8040927c4b7b3fdc11b827ec41b4e2c5283"
+    },
+    {
+      "id": "pelican_swab2023",
+      "vessel": "pelican",
+      "url": "https://www.unols.org/sites/default/files/2023-05/1060pelican0523.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/2023-05/1060pelican0523.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612.0003051757812,
+          "height_pt": 792.000244140625,
+          "path_count": 181,
+          "primitive_counts": {
+            "re": 42,
+            "l": 1166,
+            "c": 960
+          },
+          "word_count": 44,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612.0003051757812,
+          "height_pt": 792.000244140625,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612.0003051757812,
+          "height_pt": 792.000244140625,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 324,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612.0003051757812,
+          "height_pt": 792.000244140625,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 293,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 777,
+          "height_pt": 612,
+          "path_count": 12,
+          "primitive_counts": {
+            "re": 7,
+            "l": 17
+          },
+          "word_count": 31,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 612.9600219726562,
+          "height_pt": 792.9600219726562,
+          "path_count": 5,
+          "primitive_counts": {
+            "l": 28,
+            "re": 1
+          },
+          "word_count": 22,
+          "embedded_image_count": 3
+        }
+      ],
+      "bytes": 518872,
+      "sha256": "2c47d955ada0d74445095a1a96de9b493b2db34bf387fc7cd4ba80924c8dde7b"
+    },
+    {
+      "id": "pelican_swab2025",
+      "vessel": "pelican",
+      "url": "https://www.unols.org/sites/default/files/2025-09/1127Pelican0925.pdf",
+      "kind": "dated_sampling_plan_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.unols.org/sites/default/files/2025-09/1127Pelican0925.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 181,
+          "primitive_counts": {
+            "re": 42,
+            "l": 1166,
+            "c": 960
+          },
+          "word_count": 35,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 4,
+          "primitive_counts": {
+            "re": 4
+          },
+          "word_count": 304,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 10,
+          "primitive_counts": {
+            "re": 10
+          },
+          "word_count": 326,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 612,
+          "height_pt": 792,
+          "path_count": 2,
+          "primitive_counts": {
+            "re": 2
+          },
+          "word_count": 114,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 777,
+          "height_pt": 612,
+          "path_count": 14,
+          "primitive_counts": {
+            "re": 7,
+            "l": 11
+          },
+          "word_count": 31,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 301210,
+      "sha256": "9756bbd0747b5152424219d45eb81c367a6ad44629e89791fb5256c22d29d547"
+    },
+    {
+      "id": "sikuliaq_ga",
+      "vessel": "sikuliaq",
+      "url": "https://drive.google.com/uc?export=download&id=1ragDekyjXkPdG637O_vmsxdZQs-Cu-Ky",
+      "kind": "operator_planning_drawing",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://drive.usercontent.google.com/download?id=1ragDekyjXkPdG637O_vmsxdZQs-Cu-Ky&export=download",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1060,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 2,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1122,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 684,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 4,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 51,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 5,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 47,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 6,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 28,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 7,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 233,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 8,
+          "width_pt": 2880,
+          "height_pt": 1224,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 143,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 9517734,
+      "sha256": "65dd4a553ad48f8d63965e21954c85365f0133207e157ce4e758f68b597f5df8"
+    },
+    {
+      "id": "sikuliaq_survey",
+      "vessel": "sikuliaq",
+      "url": "https://drive.google.com/uc?export=download&id=1tyI-KHWHeLzdoOeLH1efDZE7LmSXVpHM",
+      "kind": "operator_coordinate_survey_candidate",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "failed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://drive.usercontent.google.com/download?id=1tyI-KHWHeLzdoOeLH1efDZE7LmSXVpHM&export=download",
+      "error": "ValueError: page limit"
     }
   ],
   "indexes": [
@@ -5840,6 +9468,7 @@
   },
   "incremental_acquisition_runs": [
     48240286621,
-    48241914538
+    48241914538,
+    48262366674
   ]
 }
