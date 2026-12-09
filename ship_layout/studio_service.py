@@ -294,8 +294,11 @@ class Handler(BaseHTTPRequestHandler):
     def inspect_cad(self,review=False):
         gate=self.server.studio.cad_gate
         if not gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD inspection is active.")
-        try:return self._inspect_cad(review)
+        try:value=self._inspect_cad(review)
         finally:gate.release()
+        # Release the CAD slot before publishing a successful response, so a
+        # sequential client can immediately begin another inspection.
+        return self.json(200,value)
 
     def _inspect_cad(self,review=False):
         from tempfile import TemporaryDirectory
@@ -335,7 +338,7 @@ class Handler(BaseHTTPRequestHandler):
             if review:
                 if v.get("sha256")!=hashlib.sha256(dxf.read_bytes()).hexdigest():_fail(422,"CAD_INVALID","Inspection source digest mismatch.")
                 v.update(original_sha256=original_digest,original_format=kind,conversion_used=kind=="dwg")
-            return self.json(200,v)
+            return v
 
     def dispatch(self,post):
         try:

@@ -5,6 +5,10 @@ on:
       - 'scripts/**'
       - 'Start-Studio.cmd'
       - 'ship_layout/studio_models.py'
+      - 'ship_layout/studio_service.py'
+      - 'ship_layout/gap_review.py'
+      - 'frontend/**'
+      - 'tests/test_studio_gap_review.py'
       - 'tests/test_studio_release.py'
       - '.github/workflows/studio-release.yml'
   workflow_dispatch:
