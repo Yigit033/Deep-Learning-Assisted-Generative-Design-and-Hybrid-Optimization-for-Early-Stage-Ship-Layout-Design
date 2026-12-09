@@ -96,5 +96,12 @@
     "pattern": "\\.pdf$",
     "kind": "vessel_drawing_candidate",
     "max": 18
+  },
+  {
+    "id": "investigator",
+    "url": "https://www.csiro.au/en/about/facilities-collections/MNF/Research-vessel-Equipment-Data/RV-Investigator/Deck-plans",
+    "pattern": "RVI-deck-plan.*\\.pdf$",
+    "kind": "topology_only_planning_drawing",
+    "max": 10
   }
 ]
