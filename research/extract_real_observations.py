@@ -23,7 +23,7 @@ def source_paths(page,crop):
         p=p*page.rotation_matrix;return (p.x,p.y)
     def add(points,ref,is_curve=False):
         ln=LineString(points)
-        if ln.length<.10 or not crop.intersects(pymupdf.Rect(*ln.bounds)):return
+        if ln.length<.10:return
         if not all(crop.contains(pymupdf.Point(*v)) for v in points):return
         lines.append(ln)
         (curves if is_curve else raw_lines).append((ref,ln))
