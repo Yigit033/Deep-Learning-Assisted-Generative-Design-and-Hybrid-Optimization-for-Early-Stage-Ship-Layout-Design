@@ -1,0 +1,843 @@
+{
+  "schema": "real-only-source-observation-v1",
+  "synthetic_generated": 0,
+  "training_admissions": 0,
+  "aurora": {
+    "id": "aurora",
+    "source_sha256": "e29da4aac0bb1532e7c243997dbc4a426b16f25934fe303810996db970b783c2",
+    "views": [
+      {
+        "id": "below_main",
+        "source_line_count": 25443,
+        "source_curve_count": 1287,
+        "closed_faces_by_grid": [
+          121,
+          124,
+          125
+        ],
+        "rooms": [
+          {
+            "label": "6,4 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 6.4,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "e857a51ff05a4e981a7b89cd1570ea5728b39a9f50c1b62843d8a8f741bf5e64",
+            "area_m2_working": 3.871764458765418,
+            "min_iou": 0.9927174912061476,
+            "perimeter_m_working": 20.805104177280462,
+            "interior_rings": 2,
+            "vertices": 250,
+            "area_relative_error": -0.3950368033179035
+          },
+          {
+            "label": "4,5 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 4.5,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "e91825683733539e966e8565cb7f4881ffb4656592a0b24d791582294eb4e06b",
+            "area_m2_working": 6.0901829609876375,
+            "min_iou": 0.6128025913886319,
+            "perimeter_m_working": 38.19793189272683,
+            "interior_rings": 6,
+            "vertices": 289,
+            "area_relative_error": 0.353373991330586
+          },
+          {
+            "label": "6,5 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 6.5,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "e91825683733539e966e8565cb7f4881ffb4656592a0b24d791582294eb4e06b",
+            "area_m2_working": 6.0901829609876375,
+            "min_iou": 0.6128025913886319,
+            "perimeter_m_working": 38.19793189272683,
+            "interior_rings": 6,
+            "vertices": 289,
+            "area_relative_error": -0.06304877523267116
+          },
+          {
+            "label": "7,9 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 7.9,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "ae5fd46e4da8952ffb9aef655520764ec7896a73c6c7ba223a466c9c0fe1c5bd",
+            "area_m2_working": 5.040427991604945,
+            "min_iou": 0.9801946884119692,
+            "perimeter_m_working": 23.466059823718783,
+            "interior_rings": 2,
+            "vertices": 109,
+            "area_relative_error": -0.36197114030317157
+          },
+          {
+            "label": "6,9 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 6.9,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "16241655a690867022d1ed197a68e4b20a28755b66be5cf2a192ff1e90f41971",
+            "area_m2_working": 1.4913908841975352,
+            "min_iou": 0.9902626462973814,
+            "perimeter_m_working": 9.878079549822107,
+            "interior_rings": 0,
+            "vertices": 81,
+            "area_relative_error": -0.7838563935945602
+          },
+          {
+            "label": "4,6 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 4.6,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "cd1cd7163348b46278ff66739e1060d0fdd0ee00edf32c52bca284c0794910cf",
+            "area_m2_working": 2.567780607160501,
+            "min_iou": 0.9884117522950691,
+            "perimeter_m_working": 17.40763273161967,
+            "interior_rings": 2,
+            "vertices": 49,
+            "area_relative_error": -0.4417868245303258
+          },
+          {
+            "label": "3,2 m²",
+            "text_hits": 1,
+            "approved": false,
+            "printed_area_m2": 3.2,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "36c97364aa324ef39ed7bbd42d9f3fbab57586f3f783e94392cd9721528c5cf6",
+            "area_m2_working": 1.7338157279012252,
+            "min_iou": 0.21273420055182174,
+            "perimeter_m_working": 10.907814839357863,
+            "interior_rings": 1,
+            "vertices": 21,
+            "area_relative_error": -0.4581825850308672
+          }
+        ],
+        "door_symbol_candidates": []
+      },
+      {
+        "id": "below_tanktop",
+        "source_line_count": 275,
+        "source_curve_count": 112,
+        "closed_faces_by_grid": [
+          16,
+          17,
+          16
+        ],
+        "rooms": [
+          {
+            "label": "Fuel Oil tank PS",
+            "text_hits": 1,
+            "approved": false,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "5d7ab40ef27c152ba9e0d76d4f7884196ac3444379250da02d5602dcae73367c",
+            "area_m2_working": 6.4887166123457085,
+            "min_iou": 0.9940360280068666,
+            "perimeter_m_working": 12.592755555555565,
+            "interior_rings": 0,
+            "vertices": 4
+          },
+          {
+            "label": "Fuel Oil tank SB",
+            "text_hits": 1,
+            "approved": false,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "384e210f2fb1ec239f1898e3b9a58f9eab29251934f71cbde461b50baa89c2c6",
+            "area_m2_working": 6.488716612345668,
+            "min_iou": 0.995100620996281,
+            "perimeter_m_working": 12.592755555555549,
+            "interior_rings": 0,
+            "vertices": 4
+          },
+          {
+            "label": "F.W. Tank PS",
+            "text_hits": 1,
+            "approved": false,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "e451c9c3e88c10e7a912c94b532aae888e3fd4303f8c41c334e61690b32b5232",
+            "area_m2_working": 3.748984935308646,
+            "min_iou": 0.14049249143975975,
+            "perimeter_m_working": 7.8988939372198566,
+            "interior_rings": 0,
+            "vertices": 32
+          },
+          {
+            "label": "F.W. Tank SB",
+            "text_hits": 1,
+            "approved": false,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "2a81c9cfe51fffb94c50aaa81e93ee0369b01f24916f11a1a4bf542f21d74ddb",
+            "area_m2_working": 3.749578323209879,
+            "min_iou": 0.14050212599289014,
+            "perimeter_m_working": 7.89910465631381,
+            "interior_rings": 0,
+            "vertices": 33
+          },
+          {
+            "label": "Sewage Buffer Tank",
+            "text_hits": 1,
+            "approved": false,
+            "matches": [
+              1,
+              1,
+              1
+            ],
+            "face_hash": "63d3334ff48088a223620e9f5ec7ea95c4c3f1f276b45e7c60d499d9ac3eda6a",
+            "area_m2_working": 17.662915689629596,
+            "min_iou": 0.9970866324809439,
+            "perimeter_m_working": 20.03559769366304,
+            "interior_rings": 0,
+            "vertices": 100
+          }
+        ],
+        "door_symbol_candidates": []
+      }
+    ]
+  },
+  "gould": {
+    "id": "laurence_gould",
+    "source_sha256": "2d81bc7577d09542598b506486d895d8324a0f6f042c8ccefd824c6f775b4625",
+    "labels": [
+      {
+        "label": "Wet Lab",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Hydro Lab",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Dry Lab",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Electronics Lab",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Aquarium Room",
+        "exact_search_hits": 2
+      },
+      {
+        "label": "Environmental Room",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Changing Room",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Laundry",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Galley",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Mess",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Gymnasium",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Lounge",
+        "exact_search_hits": 1
+      },
+      {
+        "label": "Curtain/Portable Wall",
+        "exact_search_hits": 1
+      }
+    ],
+    "verified_portals": 0,
+    "training_eligible": false
+  },
+  "new_sources": [
+    {
+      "id": "gould_guide",
+      "url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 1,
+            "l": 2
+          },
+          "word_count": 27,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 254,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 96,
+          "primitive_counts": {
+            "re": 11,
+            "l": 85
+          },
+          "word_count": 240,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 85,
+          "primitive_counts": {
+            "re": 7,
+            "l": 78
+          },
+          "word_count": 442,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 88,
+          "primitive_counts": {
+            "re": 8,
+            "l": 80
+          },
+          "word_count": 353,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 40,
+          "primitive_counts": {
+            "re": 3,
+            "l": 37
+          },
+          "word_count": 149,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 9,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 10,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 11,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 12,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 13,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 14,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 15,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 16,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 17,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 18,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 19,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 20,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 21,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 22,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 429656,
+      "sha256": "d1b5ef2946180daf6d216f10ebad565d8bc08ba45096af0f3faf15e9febd7326"
+    },
+    {
+      "id": "gould_science",
+      "url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_ShipScienceSystems.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_ShipScienceSystems.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 102,
+          "primitive_counts": {
+            "re": 102
+          },
+          "word_count": 239,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 88,
+          "primitive_counts": {
+            "re": 88
+          },
+          "word_count": 441,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 91,
+          "primitive_counts": {
+            "re": 91
+          },
+          "word_count": 352,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 43,
+          "primitive_counts": {
+            "re": 43
+          },
+          "word_count": 148,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 43696,
+      "sha256": "e5bfc4ba5f5adedeaae9cc54a6a7da4d332849dde33867388caf74ebebaf9e93"
+    },
+    {
+      "id": "armstrong_profile",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/02/SAR0001_decks_for_web_DCI_AGOR_AGOR-2_A027-04_1_F_dwg801-01_F_sh1-7_GA1_241304.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/02/SAR0001_decks_for_web_DCI_AGOR_AGOR-2_A027-04_1_F_dwg801-01_F_sh1-7_GA1_241304.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 1584,
+          "path_count": 233925,
+          "primitive_counts": {
+            "l": 425174,
+            "re": 872,
+            "qu": 899
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 1145461,
+      "sha256": "4dfda43daa632ab26dd968c85d4e5d6fb19f7c4df39afd6e4831833037cfea3f"
+    },
+    {
+      "id": "armstrong_lab",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/02/Lab_Layouts_241324.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/02/Lab_Layouts_241324.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 480.39300537109375,
+          "path_count": 24033,
+          "primitive_counts": {
+            "l": 65036,
+            "qu": 5,
+            "re": 57
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 626.6749267578125,
+          "path_count": 28012,
+          "primitive_counts": {
+            "re": 134,
+            "l": 68776,
+            "qu": 2
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 14051,
+          "primitive_counts": {
+            "l": 49802,
+            "re": 82
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 9192,
+          "primitive_counts": {
+            "l": 30276,
+            "re": 61,
+            "qu": 5
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 6923,
+          "primitive_counts": {
+            "l": 22930,
+            "re": 25
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 611964,
+      "sha256": "ef475c4e1d5c8ae8661ebe04c466cf4ed06e2f82be79a1f8d72108ee57571bb4"
+    }
+  ],
+  "runs": {
+    "initial": 48239972518,
+    "corrected": 48240286621
+  },
+  "gould_published_facts": {
+    "source_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_ShipScienceSystems.pdf",
+    "source_sha256": "e5bfc4ba5f5adedeaae9cc54a6a7da4d332849dde33867388caf74ebebaf9e93",
+    "area_source_page": 4,
+    "area_unit": "ft2",
+    "area_observations": [
+      {
+        "name": "Wet Lab",
+        "area_ft2": 425,
+        "area_m2": 39.483792
+      },
+      {
+        "name": "Hydro Lab",
+        "area_ft2": 526,
+        "area_m2": 48.86699904
+      },
+      {
+        "name": "Dry Lab",
+        "area_ft2": 356,
+        "area_m2": 33.073482240000004
+      },
+      {
+        "name": "Electronics/Computer Lab",
+        "area_ft2": 460,
+        "area_m2": 42.7353984
+      },
+      {
+        "name": "Aquarium Room",
+        "area_ft2": 270,
+        "area_m2": 25.0838208
+      },
+      {
+        "name": "Environmental Room",
+        "area_ft2": 48,
+        "area_m2": 4.4593459200000005
+      },
+      {
+        "name": "Microscope Room",
+        "area_ft2": 25,
+        "area_m2": 2.322576
+      },
+      {
+        "name": "Science Workshop",
+        "area_ft2": 380,
+        "area_m2": 35.3031552
+      },
+      {
+        "name": "Changing (Mud) Room",
+        "area_ft2": 58,
+        "area_m2": 5.388376320000001
+      },
+      {
+        "name": "Baltic Room/Scientific Changing Room",
+        "area_ft2": 427,
+        "area_m2": 39.66959808
+      },
+      {
+        "name": "Lounge/Library",
+        "area_ft2": 670,
+        "area_m2": 62.2450368
+      },
+      {
+        "name": "Gymnasium",
+        "area_ft2": 196,
+        "area_m2": 18.20899584
+      },
+      {
+        "name": "Sauna/Jacuzzi",
+        "area_ft2": 144,
+        "area_m2": 13.378037760000002
+      }
+    ],
+    "service_source_page": 2,
+    "seawater_supplies": [
+      "Aquarium Room",
+      "Wet Lab",
+      "Hydro Lab"
+    ],
+    "basis": "operator PDF text, screenshot unavailable; no polygon or access label inferred",
+    "training_eligible": false
+  },
+  "local_gunnerus_observation_package": {
+    "geometry_features": 29,
+    "geometry_nodes": 28,
+    "rooms": 10,
+    "protected": 17,
+    "circulation": 1,
+    "room_pairs": 45,
+    "symbol_hypotheses": 16,
+    "stable_named_pairs": 12,
+    "mapped_area_observations": 6,
+    "all_access_labels_unknown": true,
+    "source_bound_noncommercial": true,
+    "working_room_union_m2": 98.54906810626234,
+    "working_envelope_m2": 180.51172970680773,
+    "training_admitted": 0
+  },
+  "summary": {
+    "source_links": 115,
+    "successes": 106,
+    "unique_contents": 101,
+    "unique_pdf_pages": 227,
+    "added_files": 4,
+    "new_independent_vessels": 0,
+    "area_observations_across_six_vessels": 37,
+    "source_system_relationships": 3,
+    "training_admitted": 0,
+    "synthetic_generated": 0
+  }
+}

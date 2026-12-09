@@ -1,5 +1,5 @@
 {
-  "version": "real-only-source-evidence-v4",
+  "version": "real-only-source-evidence-v5",
   "acquisition_run": 48235643139,
   "native_cad_run": 48234078377,
   "approved_decks": 0,
@@ -4242,6 +4242,431 @@
       ],
       "bytes": 7940082,
       "sha256": "7e305dacc4543ced42cd731c2e56926bd912d3e7691ed775348988420bafc68b"
+    },
+    {
+      "id": "gould_guide",
+      "url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.usap.gov/vesselScienceAndOperations/documents/LMG_Guide.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 3,
+          "primitive_counts": {
+            "re": 1,
+            "l": 2
+          },
+          "word_count": 27,
+          "embedded_image_count": 3
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 254,
+          "embedded_image_count": 2
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 96,
+          "primitive_counts": {
+            "re": 11,
+            "l": 85
+          },
+          "word_count": 240,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 85,
+          "primitive_counts": {
+            "re": 7,
+            "l": 78
+          },
+          "word_count": 442,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 6,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 88,
+          "primitive_counts": {
+            "re": 8,
+            "l": 80
+          },
+          "word_count": 353,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 7,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 40,
+          "primitive_counts": {
+            "re": 3,
+            "l": 37
+          },
+          "word_count": 149,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 8,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 9,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 10,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 11,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 12,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 13,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 14,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 15,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 16,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 17,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 18,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 19,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 20,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 1,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 21,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 1,
+          "primitive_counts": {
+            "re": 1
+          },
+          "word_count": 0,
+          "embedded_image_count": 1
+        },
+        {
+          "page": 22,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 0,
+          "primitive_counts": {},
+          "word_count": 1,
+          "embedded_image_count": 1
+        }
+      ],
+      "bytes": 429656,
+      "sha256": "d1b5ef2946180daf6d216f10ebad565d8bc08ba45096af0f3faf15e9febd7326"
+    },
+    {
+      "id": "gould_science",
+      "url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_ShipScienceSystems.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.usap.gov/USAPgov/vesselScienceAndOperations/documents/LMG_ShipScienceSystems.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 102,
+          "primitive_counts": {
+            "re": 102
+          },
+          "word_count": 239,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 88,
+          "primitive_counts": {
+            "re": 88
+          },
+          "word_count": 441,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 91,
+          "primitive_counts": {
+            "re": 91
+          },
+          "word_count": 352,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 43,
+          "primitive_counts": {
+            "re": 43
+          },
+          "word_count": 148,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 43696,
+      "sha256": "e5bfc4ba5f5adedeaae9cc54a6a7da4d332849dde33867388caf74ebebaf9e93"
+    },
+    {
+      "id": "armstrong_profile",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/02/SAR0001_decks_for_web_DCI_AGOR_AGOR-2_A027-04_1_F_dwg801-01_F_sh1-7_GA1_241304.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/02/SAR0001_decks_for_web_DCI_AGOR_AGOR-2_A027-04_1_F_dwg801-01_F_sh1-7_GA1_241304.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 1584,
+          "path_count": 233925,
+          "primitive_counts": {
+            "l": 425174,
+            "re": 872,
+            "qu": 899
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 1145461,
+      "sha256": "4dfda43daa632ab26dd968c85d4e5d6fb19f7c4df39afd6e4831833037cfea3f"
+    },
+    {
+      "id": "armstrong_lab",
+      "url": "https://www.whoi.edu/wp-content/uploads/2019/02/Lab_Layouts_241324.pdf",
+      "format": "pdf",
+      "license": "unverified; no redistribution or training admission",
+      "acquisition": "pdf_parsed",
+      "training_eligible": false,
+      "optimization_eligible": false,
+      "http_status": 200,
+      "resolved_url": "https://www.whoi.edu/wp-content/uploads/2019/02/Lab_Layouts_241324.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "width_pt": 1224,
+          "height_pt": 480.39300537109375,
+          "path_count": 24033,
+          "primitive_counts": {
+            "l": 65036,
+            "qu": 5,
+            "re": 57
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 2,
+          "width_pt": 1224,
+          "height_pt": 626.6749267578125,
+          "path_count": 28012,
+          "primitive_counts": {
+            "re": 134,
+            "l": 68776,
+            "qu": 2
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 3,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 14051,
+          "primitive_counts": {
+            "l": 49802,
+            "re": 82
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 4,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 9192,
+          "primitive_counts": {
+            "l": 30276,
+            "re": 61,
+            "qu": 5
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        },
+        {
+          "page": 5,
+          "width_pt": 792,
+          "height_pt": 612,
+          "path_count": 6923,
+          "primitive_counts": {
+            "l": 22930,
+            "re": 25
+          },
+          "word_count": 0,
+          "embedded_image_count": 0
+        }
+      ],
+      "bytes": 611964,
+      "sha256": "ef475c4e1d5c8ae8661ebe04c466cf4ed06e2f82be79a1f8d72108ee57571bb4"
     }
   ],
   "indexes": [
@@ -4661,5 +5086,8 @@
       "approved_portals": 0,
       "physical_scale_verified": false
     }
-  }
+  },
+  "incremental_acquisition_runs": [
+    48240286621
+  ]
 }
