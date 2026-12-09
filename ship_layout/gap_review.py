@@ -22,27 +22,16 @@ def deck_candidates(labels,records):
         if title.fullmatch(s):
             found.append({"id":t["handle"],"title":t["text"],"xy":t["xy"],"z":t["z"],"status":"TITLE_HYPOTHESIS"})
     if not records:return found
-    # A title is an anchor only. Where titles form a clear row or column,
-    # midpoint bands suggest a view; otherwise use a local focus window.
-    bounds=[g.bounds for _,g in records]
-    x0=min(b[0] for b in bounds);y0=min(b[1] for b in bounds)
-    x1=max(b[2] for b in bounds);y1=max(b[3] for b in bounds)
+    # Use robust central record centers for navigation scale, avoiding remote
+    # sheet artifacts. A title may be in a profile; never propose deck extents.
+    centers=[((g.bounds[0]+g.bounds[2])/2,(g.bounds[1]+g.bounds[3])/2) for _,g in records]
+    xs=sorted(x for x,_ in centers);ys=sorted(y for _,y in centers)
+    lo=int((len(centers)-1)*.02);hi=math.ceil((len(centers)-1)*.98)
+    w=max(xs[hi]-xs[lo],1e-6)*.65
+    h=max(ys[hi]-ys[lo],1e-6)*.24
     for t in found:
-        x,y=t["xy"]; peers=[v for v in found if v is not t and abs(v["z"]-t["z"])<1e-6]
-        xs=[x]+[v["xy"][0] for v in peers];ys=[y]+[v["xy"][1] for v in peers]
-        sx=max(xs)-min(xs);sy=max(ys)-min(ys)
-        w=max((x1-x0)*.25,1e-6);h=max((y1-y0)*.25,1e-6)
-        if peers and sy>3*max(sx,1e-9) and len(set(ys))==len(ys):
-            lo=max((v for v in ys if v<y),default=None);hi=min((v for v in ys if v>y),default=None)
-            b=[min(x0,x),min(y-h/2,y0) if lo is None else (lo+y)/2,max(x1,x),max(y+h/2,y1) if hi is None else (hi+y)/2]
-            method="title_column_midpoints"
-        elif peers and sx>3*max(sy,1e-9) and len(set(xs))==len(xs):
-            lo=max((v for v in xs if v<x),default=None);hi=min((v for v in xs if v>x),default=None)
-            b=[min(x-w/2,x0) if lo is None else (lo+x)/2,min(y0,y),max(x+w/2,x1) if hi is None else (hi+x)/2,max(y1,y)]
-            method="title_row_midpoints"
-        else:
-            b=[x-w/2,y-h/2,x+w/2,y+h/2];method="title_local_focus"
-        t.update(focus_bounds=b,focus_method=method)
+        x,y=t["xy"]
+        t.update(focus_bounds=[x-w/2,y-h/2,x+w/2,y+h/2],focus_method="title_anchor_navigation",region_verified=False)
     return found
 
 def review(path):
@@ -82,7 +71,7 @@ def review(path):
         "diagnostics":diagnostics,"preview_truncated":len(preview)<len(faces) or len(labels)<len(all_labels),
         "source_linework_complete":len(lines)==len(records),"face_preview_count":len(preview),
         "engineering_approved":False,"optimization_eligible":False,"training_eligible":False,
-        "scope":"Modelspace only; all accepted collector linework, not all CAD entities. Curves flattened; blocks and unsupported entities may be omitted. Exact layer/elevation polygonization. Deck titles and focus bands are unverified navigation hypotheses. No wall/room/portal classification; unknown geometry is not free space."}
+        "scope":"Modelspace only; all accepted collector linework, not all CAD entities. Curves flattened; blocks and unsupported entities may be omitted. Exact layer/elevation polygonization. Deck titles are text anchors; focus windows are navigation only, never deck boundaries. No wall/room/portal classification; unknown geometry is not free space."}
     # Strict JSON and a bounded response. Do not publish incomplete evidence as full geometry.
     payload=json.dumps(result,allow_nan=False,separators=(",",":")).encode()
     if len(payload)>MAX_REVIEW_BYTES:raise ValueError("GAP review output limit exceeded; export one deck with fewer layers")

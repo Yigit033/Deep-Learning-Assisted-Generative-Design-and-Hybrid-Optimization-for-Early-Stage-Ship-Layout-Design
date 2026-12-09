@@ -6,7 +6,7 @@ type Line={id:string;layer:string;xy:Point[]};
 type Face={id:string;polygon:Polygon;bounds:Bounds};
 type Label={handle:string;text:string;xy:Point};
 type Camera={x:number;y:number;s:number};
-type Props={visible:boolean;lines:Line[];faces:Face[];labels:Label[];showLines:boolean;showFaces:boolean;showLabels:boolean;active:string;onSelect:(id:string)=>void;focus:Bounds|null;region:Bounds|null;onRegion:(b:Bounds)=>void;scale:number|null;sourceKey:string};
+type Props={visible:boolean;lines:Line[];faces:Face[];labels:Label[];showLines:boolean;showFaces:boolean;showLabels:boolean;active:string;onSelect:(id:string)=>void;focus:Bounds|null;region:Bounds|null;onRegion:(b:Bounds)=>void;scale:number|null;sourceKey:string;titleAnchor?:{xy:Point;title:string};fitRequest:number};
 export function extentOf(points:Point[]):Bounds{
  let x=Infinity,y=Infinity,X=-Infinity,Y=-Infinity;
  for(const p of points){x=Math.min(x,p[0]);y=Math.min(y,p[1]);X=Math.max(X,p[0]);Y=Math.max(Y,p[1])}
@@ -14,19 +14,43 @@ export function extentOf(points:Point[]):Bounds{
 }
 export function intersects(a:Bounds,b:Bounds){return a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1]}
 function merged(boxes:Bounds[]):Bounds{return boxes.length?extentOf(boxes.flatMap(b=>[[b[0],b[1]],[b[2],b[3]]] as Point[])):[0,0,1,1]}
+// Optional robust display fit, not a geometric crop or admission. All records remain in the scene.
+function contentBounds(lines:Line[],fallback:Bounds):Bounds{
+ const points=lines.flatMap(l=>l.xy);
+ if(points.length<100)return fallback;
+ const xs=points.map(q=>q[0]).sort((a,b)=>a-b),ys=points.map(q=>q[1]).sort((a,b)=>a-b);
+ const lo=Math.floor((points.length-1)*.01),hi=Math.ceil((points.length-1)*.99);
+ const b:Bounds=[xs[lo],ys[lo],xs[hi],ys[hi]];
+ return b[2]>b[0]&&b[3]>b[1]?b:fallback;
+}
 function fit(b:Bounds,w:number,h:number):Camera{return {x:(b[0]+b[2])/2,y:(b[1]+b[3])/2,s:Math.max(1e-12,Math.min(w/Math.max(b[2]-b[0],1e-9),h/Math.max(b[3]-b[1],1e-9))*.9)}}
 export function CadViewport(p:Props){
- const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null),drag=useRef<{x:number;y:number;camera:Camera;start:Point;kind:string}|null>(null);
+ const canvas=useRef<HTMLCanvasElement>(null),host=useRef<HTMLDivElement>(null),viewport=useRef<HTMLDivElement>(null),drag=useRef<{x:number;y:number;camera:Camera;start:Point;kind:string}|null>(null);
  const [size,setSize]=useState({w:1,h:1,dpr:1}),[camera,setCamera]=useState<Camera>({x:0,y:0,s:1}),[tool,setTool]=useState<"pan"|"select"|"measure"|"region">("pan"),[cursor,setCursor]=useState<Point>([0,0]),[measure,setMeasure]=useState<Point[]>([]),[rubber,setRubber]=useState<Bounds|null>(null);
  const indexed=useMemo(()=>p.lines.map(l=>({...l,bounds:extentOf(l.xy)})),[p.lines]);
  const all=useMemo(()=>merged([...indexed.map(l=>l.bounds),...p.faces.map(f=>f.bounds),...p.labels.map(l=>extentOf([l.xy]))]),[indexed,p.faces,p.labels]);
+ const dense=useMemo(()=>contentBounds(p.lines,all),[p.lines,all]);
+ const fitRef=useRef(all);fitRef.current=all;
  const first=useRef("");
  useLayoutEffect(()=>{const node=host.current;if(!node)return;const r=new ResizeObserver(()=>{const b=node.getBoundingClientRect();if(b.width>0&&b.height>0)setSize({w:b.width,h:b.height,dpr:Math.min(window.devicePixelRatio||1,2)})});r.observe(node);return()=>r.disconnect()},[]);
- useEffect(()=>{if(!p.visible||size.w<=1||size.h<=1)return;setCamera(fit(p.focus??all,size.w,size.h));if(first.current!==p.sourceKey){first.current=p.sourceKey;setMeasure([]);setRubber(null)}},[p.sourceKey,p.focus,all,size.w,size.h,p.visible]);
+ useEffect(()=>{if(!p.visible||size.w<=1||size.h<=1)return;setCamera(fit(p.focus??fitRef.current,size.w,size.h));if(first.current!==p.sourceKey){first.current=p.sourceKey;setMeasure([]);setRubber(null)}},[p.sourceKey,p.focus,p.fitRequest,size.w,size.h,p.visible]);
  const screen=(q:Point,c=camera):Point=>[(q[0]-c.x)*c.s+size.w/2,(c.y-q[1])*c.s+size.h/2];
  const world=(x:number,y:number,c=camera):Point=>[c.x+(x-size.w/2)/c.s,c.y-(y-size.h/2)/c.s];
  function zoom(f:number,x=size.w/2,y=size.h/2){setCamera(c=>{const s=Math.max(1e-12,Math.min(1e9,c.s*f));const q=world(x,y,c);return {s,x:q[0]-(x-size.w/2)/s,y:q[1]+(y-size.h/2)/s}})}
- useEffect(()=>{const el=canvas.current;if(!el)return;const listener=(e:WheelEvent)=>{e.preventDefault();const r=el.getBoundingClientRect();const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?size.h:1);zoom(Math.exp(-Math.max(-.4,Math.min(.4,delta*.0015))),e.clientX-r.left,e.clientY-r.top)};el.addEventListener("wheel",listener,{passive:false});return()=>el.removeEventListener("wheel",listener)},[size]);
+ // Own wheel input across the entire CAD viewport, including toolbar/empty space.
+ // Outside this viewport the browser keeps its normal scrolling behavior.
+ useLayoutEffect(()=>{
+   const el=viewport.current;if(!el||!p.visible)return;
+   const listener=(e:WheelEvent)=>{
+     e.preventDefault();e.stopPropagation();
+     const r=canvas.current?.getBoundingClientRect();if(!r||!Number.isFinite(e.deltaY)||!e.deltaY)return;
+     const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+     const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?size.h:1);
+     zoom(Math.exp(-Math.max(-.4,Math.min(.4,delta*.0015))),inside?e.clientX-r.left:size.w/2,inside?e.clientY-r.top:size.h/2);
+   };
+   el.addEventListener("wheel",listener,{passive:false,capture:true});
+   return()=>el.removeEventListener("wheel",listener,true);
+ },[size,p.visible]);
  useEffect(()=>{
   if(!p.visible)return;const el=canvas.current,ctx=el?.getContext("2d");if(!el||!ctx)return;
   const id=requestAnimationFrame(()=>{
@@ -36,14 +60,23 @@ export function CadViewport(p:Props){
    if(p.showLines){ctx.strokeStyle="#a4bacb";ctx.lineWidth=.8;ctx.beginPath();for(const l of indexed){if(!intersects(l.bounds,visible))continue;l.xy.forEach((q,i)=>{const [x,y]=screen(q);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)})}ctx.stroke()}
    for(const f of p.faces){if((!p.showFaces&&f.id!==p.active)||!intersects(f.bounds,visible))continue;ctx.beginPath();ring(f.polygon.shell);for(const r of f.polygon.holes)ring(r);ctx.fillStyle=f.id===p.active?"rgba(75,177,222,.32)":"rgba(86,156,138,.10)";ctx.fill("evenodd");ctx.strokeStyle=f.id===p.active?"#81d7ff":"#65a697";ctx.lineWidth=f.id===p.active?2:.6;ctx.stroke()}
    if(p.showLabels){ctx.font="11px system-ui";ctx.fillStyle="#e6bb81";let count=0;for(const l of p.labels){const [x,y]=screen(l.xy);if(x<0||x>w||y<0||y>h)continue;ctx.fillRect(x-1,y-1,3,3);if(count++<150&&camera.s>fit(all,w,h).s*1.7)ctx.fillText(l.text.slice(0,48),x+4,y-4)}}
+   if(p.region){
+     const [x,y]=screen([p.region[0],p.region[3]]),[X,Y]=screen([p.region[2],p.region[1]]);
+     ctx.beginPath();ctx.rect(0,0,w,h);ctx.rect(x,y,X-x,Y-y);ctx.fillStyle="rgba(8,16,24,.55)";ctx.fill("evenodd");
+   }
+   if(p.titleAnchor){
+     const [x,y]=screen(p.titleAnchor.xy);
+     ctx.strokeStyle="#f1c477";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.stroke();
+     ctx.font="12px system-ui";ctx.fillStyle="#f1c477";ctx.fillText(p.titleAnchor.title+" · text anchor",x+11,y-10);
+   }
    for(const r of [p.region,rubber])if(r){const [x,y]=screen([r[0],r[3]]),[X,Y]=screen([r[2],r[1]]);ctx.strokeStyle="#e2b86f";ctx.setLineDash([6,4]);ctx.strokeRect(x,y,X-x,Y-y);ctx.setLineDash([])}
    if(measure.length){const [x,y]=screen(measure[0]);ctx.fillStyle="#f1d38c";ctx.fillRect(x-3,y-3,6,6);if(measure.length===2){const [X,Y]=screen(measure[1]);ctx.strokeStyle="#f1d38c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke();ctx.fillRect(X-3,Y-3,6,6)}}
   });return()=>cancelAnimationFrame(id)
  },[p,indexed,camera,size,measure,rubber,all]);
  function local(e:ReactPointer<HTMLCanvasElement>):Point{const r=e.currentTarget.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
- function down(e:ReactPointer<HTMLCanvasElement>){if(e.button!==0&&e.button!==1)return;const [x,y]=local(e),q=world(x,y);if(tool==="measure"&&e.button===0){setMeasure(m=>m.length===1?[m[0],q]:[q]);return}drag.current={x,y,camera,start:q,kind:e.button===1?"pan":tool};e.currentTarget.setPointerCapture(e.pointerId)}
+ function down(e:ReactPointer<HTMLCanvasElement>){if(e.button!==0&&e.button!==1)return;e.preventDefault();const [x,y]=local(e),q=world(x,y);if(tool==="measure"&&e.button===0){setMeasure(m=>m.length===1?[m[0],q]:[q]);return}drag.current={x,y,camera,start:q,kind:e.button===1?"pan":tool};e.currentTarget.setPointerCapture(e.pointerId)}
  function move(e:ReactPointer<HTMLCanvasElement>){const [x,y]=local(e),q=world(x,y);setCursor(q);const d=drag.current;if(!d)return;if(d.kind==="pan")setCamera({...d.camera,x:d.camera.x-(x-d.x)/d.camera.s,y:d.camera.y+(y-d.y)/d.camera.s});if(d.kind==="region")setRubber(extentOf([d.start,q]))}
  function up(e:ReactPointer<HTMLCanvasElement>){const d=drag.current;drag.current=null;if(!d)return;const [x,y]=local(e),q=world(x,y);if(d.kind==="region"&&Math.abs(x-d.x)>5&&Math.abs(y-d.y)>5)p.onRegion(extentOf([d.start,q]));if(d.kind==="select"&&Math.hypot(x-d.x,y-d.y)<5){const inside=(r:Point[])=>{let hit=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>q[1])!==(b[1]>q[1])&&q[0]<(b[0]-a[0])*(q[1]-a[1])/(b[1]-a[1])+a[0])hit=!hit}return hit};const hits=p.faces.filter(f=>intersects(f.bounds,[q[0],q[1],q[0],q[1]])&&inside(f.polygon.shell)&&!f.polygon.holes.some(inside)).sort((a,b)=>(a.bounds[2]-a.bounds[0])*(a.bounds[3]-a.bounds[1])-(b.bounds[2]-b.bounds[0])*(b.bounds[3]-b.bounds[1]));p.onSelect(hits[0]?.id??"")}setRubber(null)}
  const distance=measure.length===2?Math.hypot(measure[1][0]-measure[0][0],measure[1][1]-measure[0][1]):null;
- return <><div className="canvasbar"><div><b>SOURCE CAD / MODELSPACE</b><small>Supported source entities · native coordinates</small></div><div className="flex flex-wrap gap-1">{(["pan","select","measure","region"] as const).map(t=><button key={t} aria-pressed={tool===t} className={tool===t?"pressed":""} onClick={()=>{setTool(t);setRubber(null);if(t==="measure")setMeasure([])}}>{t[0].toUpperCase()+t.slice(1)}</button>)}<button aria-label="GAP zoom in" onClick={()=>zoom(1.25)}>+</button><button aria-label="GAP zoom out" onClick={()=>zoom(.8)}>−</button><button onClick={()=>setCamera(fit(p.focus??all,size.w,size.h))}>Fit</button></div></div><div className="gap-canvas-host" ref={host}><canvas ref={canvas} aria-label="GAP source preview" width={Math.max(1,Math.round(size.w*size.dpr))} height={Math.max(1,Math.round(size.h*size.dpr))} className={"gap-canvas "+tool} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{drag.current=null;setRubber(null)}}/></div><div className="canvasfoot"><span>X {cursor[0].toFixed(2)} · Y {cursor[1].toFixed(2)} native</span><span>{distance===null?(tool==="measure"?"Pick two points (no snapping)":tool==="region"?"Drag a rectangle to focus":"Wheel zoom · drag to pan"):"Distance: "+(p.scale===null?distance.toFixed(3)+" native":(distance*p.scale).toFixed(3)+" m (working)")}</span>{measure.length>0&&<button onClick={()=>setMeasure([])}>Clear measure</button>}</div></>
+ return <div ref={viewport} className="cad-viewport" data-camera-scale={camera.s}><div className="canvasbar"><div><b>SOURCE CAD / MODELSPACE</b><small>Supported source entities · native coordinates</small></div><div className="flex flex-wrap gap-1">{(["pan","select","measure","region"] as const).map(t=><button key={t} aria-pressed={tool===t} className={tool===t?"pressed":""} onClick={()=>{setTool(t);setRubber(null);if(t==="measure")setMeasure([])}}>{t[0].toUpperCase()+t.slice(1)}</button>)}<button aria-label="GAP zoom in" onClick={()=>zoom(1.25)}>+</button><button aria-label="GAP zoom out" onClick={()=>zoom(.8)}>−</button><button onClick={()=>setCamera(fit(p.focus??all,size.w,size.h))}>Fit</button><button onClick={()=>setCamera(fit(all,size.w,size.h))}>Fit all</button><button title="Fit the central 98% of source coordinates; outlying geometry remains available with Fit all" onClick={()=>setCamera(fit(dense,size.w,size.h))}>Fit content</button></div></div><div className="gap-canvas-host" ref={host}><canvas ref={canvas} aria-label="GAP source preview" width={Math.max(1,Math.round(size.w*size.dpr))} height={Math.max(1,Math.round(size.h*size.dpr))} className={"gap-canvas "+tool} onMouseDown={e=>{if(e.button===1)e.preventDefault()}} onAuxClick={e=>{if(e.button===1)e.preventDefault()}} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={()=>{drag.current=null;setRubber(null)}}/></div><div className="canvasfoot"><span>X {cursor[0].toFixed(2)} · Y {cursor[1].toFixed(2)} native</span><span>{distance===null?(tool==="measure"?"Pick two points (no snapping)":tool==="region"?"Drag a rectangle to focus":"Wheel zoom · drag to pan"):"Distance: "+(p.scale===null?distance.toFixed(3)+" native":(distance*p.scale).toFixed(3)+" m (working)")}</span>{measure.length>0&&<button onClick={()=>setMeasure([])}>Clear measure</button>}</div></div>
 }

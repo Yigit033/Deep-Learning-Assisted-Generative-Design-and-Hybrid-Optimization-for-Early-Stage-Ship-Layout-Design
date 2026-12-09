@@ -35,12 +35,16 @@ class GapReviewTests(unittest.TestCase):
             m.add_text("1-DECK",dxfattribs={"insert":(0,0)})
             m.add_text("A DECK",dxfattribs={"insert":(0,10000)})
             m.add_text("DECK STORE",dxfattribs={"insert":(0,5000)})
+            m.add_text("1-DECK",dxfattribs={"insert":(15000,5000)})
+            m.add_line((1000000,1000000,1e-8),(1000001,1000000,1e-8),dxfattribs={"layer":"REMOTE"})
             d.saveas(p)
             with patch("ship_layout.gap_review.MAX_PREVIEW_FACES",0):r=review(p)
             self.assertEqual(len(r["lines"]),r["linework_count"])
             self.assertEqual(len(r["faces"]),0);self.assertTrue(r["preview_truncated"])
             self.assertEqual({v["title"] for v in r["deck_candidates"]},{"1-DECK","A DECK"})
-            self.assertTrue(all(v["status"]=="TITLE_HYPOTHESIS" and v["focus_method"]=="title_column_midpoints" for v in r["deck_candidates"]))
+            self.assertEqual(len(r["deck_candidates"]),3)
+            self.assertEqual(len({v["id"] for v in r["deck_candidates"]}),3)
+            self.assertTrue(all(v["status"]=="TITLE_HYPOTHESIS" and v["focus_method"]=="title_anchor_navigation" and not v["region_verified"] for v in r["deck_candidates"]))
             self.assertFalse(r["optimization_eligible"])
 
     def test_http_dwg_configuration_and_provenance(self):
