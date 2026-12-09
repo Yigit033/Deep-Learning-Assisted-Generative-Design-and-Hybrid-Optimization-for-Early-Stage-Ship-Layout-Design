@@ -89,8 +89,8 @@ def search(scan,p):
     frontier=[];seen=set();best_max=math.inf
     for item in feasible:
         cost,peak,excess,ds,gs,rows=item
-        key=(round(cost,10),round(peak,10))
-        if key in seen or peak>=best_max-EPS:continue
+        key=(cost,peak)
+        if key in seen or peak>=best_max:continue
         seen.add(key);best_max=peak;frontier.append(item)
     base={"schema":"gap-multi-draft-v1","source_sha256":scan["original_sha256"],"inspection_dxf_sha256":scan["sha256"],"review_id":scan["review_id"],"request":p,"coordinate_origin_native":origin,"meters_per_unit":scale,"grid_combinations":count,"tested_combinations":tested,"feasible_combinations":len(feasible),"pareto_count":len(frontier),"engineering_approved":False,"optimization_eligible":False,"training_eligible":False,"scale_verified":False,"not_evaluated":["physical wall construction/mobility","physical portals and escape","fire integrity","equipment/utilities","strength/stability","unknown or omitted geometry","class/statutory compliance"],"before":[{"id":i,"metrics":metrics(g),"polygon":native(g,scale,origin)} for i,g in zip(ids,original)]}
     alternatives=[]

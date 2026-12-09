@@ -39,3 +39,5 @@ One target, two or three donors, unique straight partitions; nonnegative target 
 
 ## Source line locks and multi-room DXF
 User-selected original collector line IDs, evidence, role and declared protection distance become source-bound line or buffered guards. Every shift checks the swept partition geometry against these guards. Door/route/structure/equipment labels are declarations only, not recognition or physical compliance. Both pair and multi-room engines reject missing/duplicate/wrong-plane/out-of-scope references. Preview highlights locked visible lines. Other unclassified objects remain unresolved. Multi-room alternatives now include separate local-metric before/draft DXF overlays with round-trip check and hashes; no complete GA source modification. 
+
+Windows/real-CAD QA now probes the current GAP review path as well as the old concept importer on the pinned public Gunnerus source. Only aggregate counts and SHA-256 are written; no training data or real revision is manufactured. Added a browser regression fixture for declared source line locks and multi-room search/export. The fixture is not engineering evidence.
