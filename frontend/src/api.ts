@@ -29,3 +29,5 @@ export async function reviewGap<T>(file:File,format:"dwg"|"dxf"):Promise<T>{
 export const checkGapRules=<T>(body:unknown)=>call<T>("cad/conditional-rules",body);
 
 export const partitionDraft=<T>(body:unknown)=>call<T>("cad/partition-draft",body);
+
+export const multiPartitionDraft=<T>(body:unknown)=>call<T>("cad/multi-partition-draft",body);

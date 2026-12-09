@@ -359,6 +359,16 @@ class Handler(BaseHTTPRequestHandler):
             if post and path=="/api/v1/cad/inspect":return self.inspect_cad()
             if post and path=="/api/v1/cad/gap-review":return self.inspect_cad(review=True)
             if not post and path=="/api/v1/cad/capabilities":return self.json(200,{"dwg_configured":s.oda_exe is not None,"max_bytes":64*1024*1024,"review_only":True})
+            if post and path=="/api/v1/cad/multi-partition-draft":
+                from .gap_multi import search
+                from shapely.errors import GEOSException
+                payload=self.body()
+                if not s.cad_gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD operation is active.")
+                try:
+                    try:v=search(s.gap_snapshot,payload)
+                    except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:_fail(422,"REVISION_INPUT_INVALID",str(e)[:350])
+                finally:s.cad_gate.release()
+                return self.json(200,v)
             if post and path=="/api/v1/cad/partition-draft":
                 from .gap_revision import revise
                 from shapely.errors import GEOSException

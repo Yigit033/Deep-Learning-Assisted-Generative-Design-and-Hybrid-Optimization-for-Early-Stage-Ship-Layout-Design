@@ -79,3 +79,5 @@ Stage 1 exit: ten topics, sixteen requirements and sixteen planned acceptance te
 R07/R08/R09/R10 have a narrowly scoped conditional two-rectangle draft path, not engineering acceptance. Independently verified scale, physical wall mobility, all locked entities, portals, class applicability and complete CAD revision remain unresolved. No new training data.
 
 Partial straight partition support extends the conditional R07 draft only: a unique facing overlap is required, with exact polygon geometry and explicit gap. No physical portal validation, full locked-object inventory, or multi-room acceptance implied.
+
+Multi-room conditional search is restricted to independent, noninteracting straight interfaces, up to three donors. It does not establish full ship GA optimization or R07/R12 acceptance. No new synthetic training data.
