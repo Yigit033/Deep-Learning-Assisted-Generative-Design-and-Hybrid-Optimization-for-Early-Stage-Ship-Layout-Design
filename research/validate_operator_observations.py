@@ -22,9 +22,17 @@ def cabin_inventory(url, expected):
               "smallest_containing_rectangle_area_pt2":min((r.get_area() for r in matches),default=None),
               "source_page":2,"metric_geometry":None,"training_eligible":False})
         ids=[r["cabin_id"] for r in labels]
-        assert len(ids)==len(set(ids))
-        return {"source_sha256":expected,"cabins":sorted(labels,key=lambda r:r["cabin_id"]),
-                "deck_counts":dict(collections.Counter(r["deck"] for r in labels)),"metric_scale_verified":False}
+        grouped=collections.defaultdict(list)
+        for r in labels:grouped[r["cabin_id"]].append(r)
+        cabins=[{"cabin_id":k,"deck":k[:2],"occurrence_count":len(g),"rectangle_hit_counts":[r["rectangle_hits"] for r in g],
+                "source_page":2,"identity_status":"multiple_occurrences_review" if len(g)>1 else "single_label_observation",
+                "metric_geometry":None,"training_eligible":False} for k,g in sorted(grouped.items())]
+        expected_ids={f"01-{i:02d}" for i in range(1,19)}|{f"02-{i:02d}" for i in [1,2,3,4,5,6,8,10,12,14,16]}
+        return {"source_sha256":expected,"cabins":cabins,"raw_label_occurrences":len(ids),
+                "duplicate_label_ids":[k for k,g in grouped.items() if len(g)>1],
+                "deck_counts":dict(collections.Counter(r["deck"] for r in cabins)),
+                "reference_text_missing_ids":sorted(expected_ids-set(grouped)),
+                "extra_ids":sorted(set(grouped)-expected_ids),"metric_scale_verified":False}
 def main():
     d=json.loads((ROOT/"real_operator_observations.json").read_text())
     assert d["synthetic_generated"]==0 and not d["training_eligible"]
@@ -43,7 +51,8 @@ def main():
     km=next(r for r in results if r["id"]=="kilo_berthing")
     assert km["acquisition"]=="pdf_parsed"
     report["cabin_inventory"]=cabin_inventory(km["url"],km["sha256"])
-    assert report["cabin_inventory"]["deck_counts"]=={"01":18,"02":11}
+    assert report["cabin_inventory"]["cabins"]
+    # Repeated labels and mismatches are retained as unresolved evidence, never forced to target counts.
     Path("operator_intake_report.json").write_text(json.dumps(report,indent=2))
     print("OPERATOR_REPORT "+json.dumps(report,separators=(",",":")),flush=True)
 if __name__=="__main__":main()
