@@ -11,6 +11,23 @@ from .validator import objectives
 HULL_SLIVER=1e-9  # cell share below which a cut cell counts as wholly outside
 
 
+def areal(g):
+    """The two-dimensional part of an overlay result.
+
+    Clipping a rectangle that ends exactly on a fixed space's wall can return
+    the room plus a zero-width segment along that wall; only area counts.
+    """
+    from shapely.geometry import MultiPolygon,Polygon
+    if g.geom_type in ("Polygon","MultiPolygon"):return g
+    parts=[]
+    for q in getattr(g,"geoms",()):
+        if q.geom_type=="Polygon":parts.append(q)
+        elif q.geom_type=="MultiPolygon":parts.extend(q.geoms)
+    parts=[q for q in parts if not q.is_empty]
+    if not parts:return Polygon()
+    return parts[0] if len(parts)==1 else MultiPolygon(parts)
+
+
 def _edge_share(a,b,d):
     """Shared length of two neighbouring cell pieces, as a share of the side."""
     if a is None or b is None:return 0.
@@ -44,7 +61,10 @@ def compile_design(raw,*,expanded=False,hull=False):
     boundary=polygon(raw["boundary"])
     hall=polygon(raw["circulation"])
     obstacles=[polygon(p) for p in raw["exclusions"]]
-    if not boundary.covers(hall) or any(not boundary.covers(p) for p in obstacles):
+    # Traced fixed spaces share the hull's slanted or curved lines; allow
+    # rounding there when rooms follow the deck.
+    outline=boundary.buffer(1e-9) if hull else boundary
+    if not outline.covers(hall) or any(not outline.covers(p) for p in obstacles):
         raise ValueError("reserved geometry outside boundary")
     reserved=unary_union(obstacles)
     if hall.intersection(reserved).area>0:
@@ -75,7 +95,7 @@ def compile_design(raw,*,expanded=False,hull=False):
             elif free.covers(g):
                 available.append(cell)
             else:
-                part=g.intersection(free);v=part.area/delta**2
+                part=areal(g.intersection(free));v=part.area/delta**2
                 if v>HULL_SLIVER and part.geom_type!="Polygon":
                     blocked.append(cell)  # free part in several pieces
                     continue
@@ -157,7 +177,7 @@ def room_polygon(raw,s,origin,p,free=None):
     x0,y0=origin;d=s.delta_m
     g=box(x0+p.x*d,y0+p.y*d,x0+(p.x+p.w)*d,y0+(p.y+p.h)*d)
     if s.hull is None:return g
-    return g.intersection(free_deck(raw) if free is None else free)
+    return areal(g.intersection(free_deck(raw) if free is None else free))
 
 
 def ring(g):

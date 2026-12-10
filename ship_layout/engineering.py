@@ -5,7 +5,7 @@ are assumed; no door hardware, escape-route or structural certification.
 """
 from dataclasses import dataclass
 from math import isfinite
-from .metric_bridge import compile_design,validate_metric,room_polygon,free_deck
+from .metric_bridge import compile_design,validate_metric,room_polygon,free_deck,areal
 from .metric_geometry import polygon
 from .model import distances
 from .search import _domain
@@ -177,7 +177,7 @@ def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False,hull=Fa
         free=free_deck(raw)
         def piece(x,y):
             g=rectangle(ox+x*d,oy+y*d,d,d)
-            return g if s.hull.cell((x,y))>=1 else g.intersection(free)
+            return g if s.hull.cell((x,y))>=1 else areal(g.intersection(free))
     else:
         def piece(x,y):
             return rectangle(ox+x*d,oy+y*d,d,d)

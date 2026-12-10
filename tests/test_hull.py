@@ -214,6 +214,21 @@ class HullGeometryTests(unittest.TestCase):
             else:
                 self.assertLess(min(fills), 0.95)
 
+    def test_fixed_space_on_grid_lines_with_a_collinear_vertex(self):
+        """Clipping a rectangle that ends on such a wall can return the room
+        plus a zero-width segment; the audit must see just the room."""
+        from ship_layout.concept_project import compile_project
+        from ship_layout.search import _domain
+        project = hull_project([("A", 2.6, SHAPES)])
+        project["design"]["exclusions"] = [_ring([(4, 0.5), (4, 1.5), (4, 2.5), (5, 2.5), (5, 0.5)])]
+        c = compile_project(project)
+        admitted = [p for p, _, _ in _domain(c.scenario, c.scenario.rooms[0]) if c.accepts(p)]
+        overhang = [p for p in admitted if p.x * 0.5 < 5 and (p.x + p.w) * 0.5 > 4 and p.y * 0.5 - 3 < 2.5]
+        self.assertTrue(overhang)
+        for p in admitted:
+            row = c.validate((p,))["rooms"][0]
+            self.assertEqual(row["polygon_m"][0], row["polygon_m"][-1])
+
     def test_zones_follow_the_deck_part_of_cut_cells(self):
         from ship_layout.concept_project import compile_project
         from ship_layout.search import _domain
