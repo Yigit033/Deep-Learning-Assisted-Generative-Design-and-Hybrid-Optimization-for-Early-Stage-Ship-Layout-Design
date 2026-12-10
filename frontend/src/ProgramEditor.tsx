@@ -15,7 +15,7 @@ function RoomForm({project,id,disabled,onSave,onDelete}:{project:Project;id:stri
     <fieldset disabled={disabled}>
       <label>Room ID<input value={draft.id} onChange={e=>field("id",e.target.value)}/></label>
       <div className="fields"><label>Minimum area (m²)<input type="number" min="0" step="any" value={draft.area} onChange={e=>field("area",e.target.value)}/></label>
-      <label>Functional zone<select value={draft.zone} onChange={e=>field("zone",e.target.value)}><option value="">Unrestricted</option>{Object.keys(project.requirements.zones).sort().map(z=><option key={z}>{z}</option>)}</select></label>
+      <label>Functional zone<select aria-label="Functional zone" value={draft.zone} onChange={e=>field("zone",e.target.value)}><option value="">Unrestricted</option>{Object.keys(project.requirements.zones).sort().map(z=><option key={z}>{z}</option>)}</select></label>
       <label>Minimum side (m)<input type="number" step="any" value={draft.side} onChange={e=>field("side",e.target.value)}/></label>
       <label>Minimum wall contact (m)<input type="number" step="any" value={draft.contact} onChange={e=>field("contact",e.target.value)}/></label></div>
       <label>Maximum corridor path (m)<input type="number" step="any" value={draft.path} onChange={e=>field("path",e.target.value)}/></label>
@@ -33,7 +33,7 @@ function PairForm({project,pair,disabled,commit}:{project:Project;pair:Pair;disa
   return <section className="programform" aria-label="Relationship requirements"><div className="eyebrow">PAIR INSPECTOR</div><h2>{pair.join(" ↔ ")}</h2>
     <fieldset disabled={disabled}><label>Relationship weight<input type="number" min="0" step="1" value={weight} onChange={e=>setWeight(e.target.value)}/></label>
     <p className="muted">0 = no weighted distance preference. Higher integers give a larger contribution to the weighted corridor-path objective.</p>
-    <label>Adjacency constraint<select value={adj} onChange={e=>setAdj(e.target.value as Adjacency)}><option value="none">Unrestricted</option><option value="required">Required shared wall</option><option value="forbidden">Forbidden shared wall</option></select></label>
+    <label>Adjacency constraint<select aria-label="Adjacency constraint" value={adj} onChange={e=>setAdj(e.target.value as Adjacency)}><option value="none">Unrestricted</option><option value="required">Required shared wall</option><option value="forbidden">Forbidden shared wall</option></select></label>
     <p className="muted">A hard shared-wall constraint is independent of the soft distance weight. Contact does not imply a direct door.</p>
     {v.conflict&&<p className="danger">Imported pair contains contradictory constraints. Apply a single rule to resolve it.</p>}
     {error&&<p className="danger" role="alert">{error}</p>}
