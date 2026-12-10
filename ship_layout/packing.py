@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from time import perf_counter
 
 from .advanced import compatible
+from .engineering import EPS, contact_run
 from .search import _domain
 from .model import Placement, distances
 from .validator import objectives, violations
@@ -60,20 +61,25 @@ class Packer:
                      "workers": workers or _workers(), "build_s": 0.0}
         self.status = None  # set when the model cannot be built
 
-        # 1. distinct rectangles, each with its admissible doors. ``accepts`` is a
-        # rectangle condition AND a door-path condition; evaluate the rectangle
-        # part once per rectangle and the cheap path part per door. Equivalent
-        # filter; every reported layout is still fully validated in ``run``.
+        # 1. distinct rectangles, each with its admissible doors. ``accepts``
+        # combines rectangle conditions (minimum side, zone) with door
+        # conditions (corridor path, and the contiguous corridor contact of the
+        # wall the door is on, which differs between doors of one rectangle).
+        # Door conditions are checked for every door; once a door passes them,
+        # ``accepts`` depends on the rectangle only and is cached per rectangle.
+        # Every reported layout is still fully validated in ``run``.
         rects = self.rects = {}
         d_m = s.delta_m
         for r in s.rooms:
-            max_path = c.spec["rooms"][r.id]["max_corridor_path_m"] + 1e-9
+            rule = c.spec["rooms"][r.id]
+            max_path = rule["max_corridor_path_m"] + EPS
+            min_contact = rule["min_contact_m"] - EPS
             by_rect, verdict = {}, {}
             for p, mask, border in _domain(s, r):
                 if perf_counter() >= deadline:
                     self._stop("TIME_LIMIT", t0)
                     return
-                if c.nearest[p.access] * d_m > max_path:
+                if c.nearest[p.access] * d_m > max_path or contact_run(s, p) < min_contact:
                     continue
                 key = (p.x, p.y, p.w, p.h)
                 ok = verdict.get(key)
