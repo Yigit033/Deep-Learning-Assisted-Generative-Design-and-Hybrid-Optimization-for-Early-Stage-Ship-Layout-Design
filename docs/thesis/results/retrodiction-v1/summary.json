@@ -1,0 +1,1743 @@
+{
+  "version": "retrodiction-v1",
+  "source": {
+    "vessel": "R/V Gunnerus",
+    "owner": "NTNU",
+    "license": "CC BY-NC 4.0",
+    "url": "https://raw.githubusercontent.com/shiplab/gunnerus/16dec166a19ec117e75a6ac2a108a2309b4c294c/polarkonsult/GA%20Gunnerus%20Rev1.dxf",
+    "sha256": "c443cb5f4ba8cbc4aeacd9b0bd53aa6ce3e36ee9c0b79f025512fd33ebac1bd5"
+  },
+  "deck": "1-DECK forward block",
+  "review_s": 34.22,
+  "detections": [
+    {
+      "id": "DryLab",
+      "label": "E496460BAFD67D6D",
+      "method": "enclosed_region",
+      "area_m2": 10.56,
+      "printed_area_m2": 12.0,
+      "min_support": 0.667,
+      "source_lines": 4
+    },
+    {
+      "id": "DataRoom",
+      "label": "E496460BAFD67F4A",
+      "method": "enclosed_region",
+      "area_m2": 13.59,
+      "printed_area_m2": 11.7,
+      "min_support": 0.889,
+      "source_lines": 5
+    },
+    {
+      "id": "Master",
+      "label": "E496460BAFD67ED9",
+      "method": "enclosed_region",
+      "area_m2": 10.482,
+      "printed_area_m2": 10.5,
+      "min_support": 0.222,
+      "source_lines": 4
+    },
+    {
+      "id": "MasterWC",
+      "label": "E496460BAFD67E8D",
+      "method": "enclosed_region",
+      "area_m2": 2.044,
+      "printed_area_m2": 2.0,
+      "min_support": 1.0,
+      "source_lines": 4
+    },
+    {
+      "id": "Cabin1",
+      "label": "E496460BAFD67E37",
+      "method": "enclosed_region",
+      "area_m2": 8.688,
+      "printed_area_m2": 8.5,
+      "min_support": 0.111,
+      "source_lines": 4
+    }
+  ],
+  "builds": [
+    {
+      "area_tolerance": 0.0,
+      "status": "NOT_REPRESENTABLE",
+      "reason": "the traced rooms (45.4 m2) do not fit the 41.5 m2 of whole grid cells in the envelope (45.7 m2): rectangular rooms cannot use curved or slanted space. Set area_tolerance to at least 0.10, use a finer grid, or trace fewer rooms"
+    },
+    {
+      "area_tolerance": 0.1,
+      "status": "BUILT",
+      "project_sha256": "9fd8704fc6db8406c8ea9f5003941af8b7fda4fe0f5b436831aa00d5c968e9ee",
+      "program_fill_ratio": 0.9838,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 40.827
+      },
+      "warnings": [
+        "program fills 98% of the usable grid area; expect few or no feasible layouts (raise area_tolerance or use a finer grid)"
+      ]
+    },
+    {
+      "area_tolerance": 0.2,
+      "status": "BUILT",
+      "project_sha256": "bd3cfa0a266ac8fbd7c7b63d29b395b8524374f656b40077cc563fdaebd4e867",
+      "program_fill_ratio": 0.8745,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 36.291
+      },
+      "warnings": []
+    },
+    {
+      "area_tolerance": 0.25,
+      "status": "BUILT",
+      "project_sha256": "b7b10b6435a09d2afc0071b38bb6bcad1cd1b5da9247928c06df256655319449",
+      "program_fill_ratio": 0.8198,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 34.023
+      },
+      "warnings": []
+    },
+    {
+      "area_tolerance": 0.3,
+      "status": "BUILT",
+      "project_sha256": "bb508043d9fcf40ca4a463749ecf0dc924808a935cf7fda7ddd5743eade8d7b3",
+      "program_fill_ratio": 0.7652,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 31.755
+      },
+      "warnings": []
+    },
+    {
+      "area_tolerance": 0.35,
+      "status": "BUILT",
+      "project_sha256": "5e88cd86128a4daabedf105153bc67f6b766bee360c4f1cdb6a3cdaebabaf456",
+      "program_fill_ratio": 0.7105,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 29.486
+      },
+      "warnings": []
+    },
+    {
+      "area_tolerance": 0.4,
+      "status": "BUILT",
+      "project_sha256": "3b56a3f19619e203851f717f877fda058304acd70f2ae234a14be754b98c16b1",
+      "program_fill_ratio": 0.6559,
+      "areas_m2": {
+        "traced_rooms": 45.364,
+        "envelope": 45.727,
+        "wall_strips_absorbed": 0.364,
+        "usable_grid": 41.5,
+        "lost_to_grid": 4.227,
+        "program_minimum": 27.218
+      },
+      "warnings": []
+    }
+  ],
+  "takeoff_report": {
+    "schema": "deck-takeoff-report-v1",
+    "source_sha256": "c443cb5f4ba8cbc4aeacd9b0bd53aa6ce3e36ee9c0b79f025512fd33ebac1bd5",
+    "deck": "1-DECK forward block",
+    "scale": {
+      "meters_per_unit": 0.001,
+      "basis": "Drawing in millimetres (INSUNITS unset); detected room areas checked against the printed areas",
+      "printed_area_check": {
+        "rooms": 4,
+        "median_traced_to_printed": 1.0121,
+        "max_relative_difference": 0.1615
+      }
+    },
+    "origin_native": [
+      24223.089172258467,
+      22500.0
+    ],
+    "grid": {
+      "delta_m": 0.25,
+      "width": 40,
+      "height": 41,
+      "cells": 1640
+    },
+    "areas_m2": {
+      "traced_rooms": 45.364,
+      "envelope": 45.727,
+      "wall_strips_absorbed": 0.364,
+      "usable_grid": 41.5,
+      "lost_to_grid": 4.227,
+      "program_minimum": 40.827
+    },
+    "program_fill_ratio": 0.9838,
+    "corridors": [
+      {
+        "id": "Corridor",
+        "traced_m": [
+          2.7249,
+          4.769,
+          7.1999,
+          5.669
+        ],
+        "snapped_m": [
+          2.5,
+          4.75,
+          7.25,
+          5.75
+        ],
+        "max_shift_m": 0.2249
+      },
+      {
+        "id": "StairFoot",
+        "traced_m": [
+          2.7249,
+          5.669,
+          4.2499,
+          6.619
+        ],
+        "snapped_m": [
+          2.5,
+          5.75,
+          4.25,
+          6.75
+        ],
+        "max_shift_m": 0.2249
+      },
+      {
+        "id": "Alcove",
+        "traced_m": [
+          6.4749,
+          5.669,
+          7.1999,
+          6.669
+        ],
+        "snapped_m": [
+          6.25,
+          5.75,
+          7.25,
+          6.75
+        ],
+        "max_shift_m": 0.2249
+      },
+      {
+        "id": "Landing",
+        "traced_m": [
+          6.0269,
+          3.83,
+          6.7769,
+          4.769
+        ],
+        "snapped_m": [
+          6.0,
+          3.75,
+          7.0,
+          4.75
+        ],
+        "max_shift_m": 0.2231
+      }
+    ],
+    "access": [
+      {
+        "id": "ExitAft",
+        "name": "Door to the aft lobby",
+        "xy_m": [
+          2.875,
+          5.125
+        ],
+        "shift_m": 0.1065
+      },
+      {
+        "id": "ExitUp",
+        "name": "Stair up",
+        "xy_m": [
+          3.375,
+          6.125
+        ],
+        "shift_m": 0.1049
+      },
+      {
+        "id": "ExitDown",
+        "name": "Stair down",
+        "xy_m": [
+          6.375,
+          4.375
+        ],
+        "shift_m": 0.0781
+      }
+    ],
+    "rooms": [
+      {
+        "id": "DryLab",
+        "name": "Dry lab",
+        "merged": [],
+        "traced_area_m2": 10.56,
+        "printed_area_m2": 12.0,
+        "program_min_area_m2": 9.504,
+        "allowed_shapes": 16,
+        "as_built_m": "omitted: derived from the CC BY-NC drawing; regenerate with the command in RETRODICTION.md",
+        "as_built_centroid_m": [
+          1.9,
+          8.2694
+        ]
+      },
+      {
+        "id": "DataRoom",
+        "name": "Data room",
+        "merged": [],
+        "traced_area_m2": 13.59,
+        "printed_area_m2": 11.7,
+        "program_min_area_m2": 12.2307,
+        "allowed_shapes": 16,
+        "as_built_m": "omitted: derived from the CC BY-NC drawing; regenerate with the command in RETRODICTION.md",
+        "as_built_centroid_m": [
+          5.7351,
+          8.2499
+        ]
+      },
+      {
+        "id": "Master",
+        "name": "Master cabin",
+        "merged": [
+          "MasterWC"
+        ],
+        "traced_area_m2": 12.526,
+        "printed_area_m2": 12.5,
+        "program_min_area_m2": 11.2737,
+        "allowed_shapes": 16,
+        "as_built_m": "omitted: derived from the CC BY-NC drawing; regenerate with the command in RETRODICTION.md",
+        "as_built_centroid_m": [
+          4.3183,
+          2.7227
+        ]
+      },
+      {
+        "id": "Cabin1",
+        "name": "1-person cabin",
+        "merged": [],
+        "traced_area_m2": 8.688,
+        "printed_area_m2": 8.5,
+        "program_min_area_m2": 7.819,
+        "allowed_shapes": 16,
+        "as_built_m": "omitted: derived from the CC BY-NC drawing; regenerate with the command in RETRODICTION.md",
+        "as_built_centroid_m": [
+          7.6174,
+          2.5322
+        ]
+      }
+    ],
+    "relations_from_as_built": 2,
+    "source_vertex_check": {
+      "traced_vertices": 51,
+      "on_source_vertices": 33,
+      "tolerance_m": 0.005
+    },
+    "warnings": [
+      "program fills 98% of the usable grid area; expect few or no feasible layouts (raise area_tolerance or use a finer grid)"
+    ],
+    "settings": {
+      "delta_m": 0.25,
+      "wall_gap_m": 0.3,
+      "min_side_m": 1.5,
+      "min_door_m": 0.6,
+      "corridor_min_width_m": 0.7,
+      "area_tolerance": 0.1,
+      "area_slack": 0.3,
+      "max_aspect": 3.0,
+      "max_corridor_path_m": 100.0
+    },
+    "engineering_approved": false,
+    "scope": "Re-planning study of the traced rooms inside the traced envelope. Geometry is the designer's tracing of one reviewed drawing; walls, doors, fire, escape, stability and class rules are not evaluated."
+  },
+  "runs": [
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 10.7,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.218,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.749,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.034,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.004,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 7.41,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.268,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.787,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.945,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 7.46,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.289,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.798,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.913,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.4,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.275,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.728,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 15.997,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.44,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.293,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.8,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 15.908,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.1,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.238,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 2.818,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 15.944,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 7.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.266,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.734,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 7.44,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.264,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.736,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 7.41,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.36,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.64,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.001,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.45,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.256,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 12.165,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 6.58,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.4,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.252,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 11.99,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 6.759,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.2,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "NO_FEASIBLE_FOUND_WITHIN_BUDGET",
+      "designs": 0,
+      "first_feasible_s": null,
+      "hypervolume": 0.0,
+      "wall_s": 21.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "INFEASIBLE",
+          "elapsed_s": 2.29,
+          "designs": 0
+        },
+        {
+          "method": "local",
+          "status": "COMPLETE",
+          "elapsed_s": 13.04,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 5.67,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "NO_SEED",
+          "elapsed_s": 0.0,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": null,
+      "best_adjacencies_kept": null
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.4029933999991044,
+      "hypervolume": 0.6351090933212805,
+      "wall_s": 10.38,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.188,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.818,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.994,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.7255,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 1,
+      "first_feasible_s": 2.413105600004201,
+      "hypervolume": 0.6132836831110542,
+      "wall_s": 10.37,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.269,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.732,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 1
+        }
+      ],
+      "best_mean_iou": 0.1718,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.3730641000001924,
+      "hypervolume": 0.6390307413128976,
+      "wall_s": 10.37,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.226,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.779,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.997,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.7447,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.5271738000010373,
+      "hypervolume": 0.6387384166346234,
+      "wall_s": 30.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.351,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.655,
+          "designs": 4
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.995,
+          "designs": 2
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.999,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.7447,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 2,
+      "first_feasible_s": 2.366647999995621,
+      "hypervolume": 0.6402202778883365,
+      "wall_s": 30.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.212,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.794,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.995,
+          "designs": 3
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.999,
+          "designs": 2
+        }
+      ],
+      "best_mean_iou": 0.7447,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.25,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 2,
+      "first_feasible_s": 2.4786020000028657,
+      "hypervolume": 0.6390824602944384,
+      "wall_s": 30.38,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.281,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.727,
+          "designs": 3
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.995,
+          "designs": 3
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.997,
+          "designs": 2
+        }
+      ],
+      "best_mean_iou": 0.7447,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.6692680999985896,
+      "hypervolume": 0.7281650330214454,
+      "wall_s": 10.37,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.82,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.182,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.998,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.6921,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 6,
+      "first_feasible_s": 2.483821599991643,
+      "hypervolume": 0.6765697273060483,
+      "wall_s": 10.47,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.588,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.414,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.999,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.0,
+          "designs": 6
+        }
+      ],
+      "best_mean_iou": 0.7045,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.650395100004971,
+      "hypervolume": 0.6934885802240106,
+      "wall_s": 10.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.857,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.149,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.995,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.0,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.7056,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 1,
+      "first_feasible_s": 2.679057500005001,
+      "hypervolume": 0.7111359961862873,
+      "wall_s": 30.37,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.757,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.247,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.007,
+          "designs": 1
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.989,
+          "designs": 1
+        }
+      ],
+      "best_mean_iou": 0.1237,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 2,
+      "first_feasible_s": 2.572139399999287,
+      "hypervolume": 0.7383514237336157,
+      "wall_s": 30.29,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.636,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.365,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.005,
+          "designs": 2
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.995,
+          "designs": 2
+        }
+      ],
+      "best_mean_iou": 0.7045,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.3,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 1,
+      "first_feasible_s": 2.552336799999466,
+      "hypervolume": 0.6969132762625615,
+      "wall_s": 30.33,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 3.655,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 14.355,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.993,
+          "designs": 2
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.998,
+          "designs": 1
+        }
+      ],
+      "best_mean_iou": 0.1138,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 1,
+      "first_feasible_s": 2.8011162000038894,
+      "hypervolume": 0.7407192536276368,
+      "wall_s": 10.37,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.283,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.719,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 0
+        }
+      ],
+      "best_mean_iou": 0.1319,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 1,
+      "first_feasible_s": 3.0992186999937985,
+      "hypervolume": 0.7179629017496756,
+      "wall_s": 10.41,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.595,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.407,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.001,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.998,
+          "designs": 1
+        }
+      ],
+      "best_mean_iou": 0.1656,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.8286950000037905,
+      "hypervolume": 0.744238393023784,
+      "wall_s": 10.44,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.259,
+          "designs": 2
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.743,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.999,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.0,
+          "designs": 4
+        }
+      ],
+      "best_mean_iou": 0.649,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 4,
+      "first_feasible_s": 2.699531400008709,
+      "hypervolume": 0.7842778793418648,
+      "wall_s": 30.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.1,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.903,
+          "designs": 2
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.001,
+          "designs": 5
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.996,
+          "designs": 3
+        }
+      ],
+      "best_mean_iou": 0.6496,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 3,
+      "first_feasible_s": 2.8010921999957645,
+      "hypervolume": 0.761669938454412,
+      "wall_s": 30.46,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.338,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.663,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.0,
+          "designs": 6
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.999,
+          "designs": 3
+        }
+      ],
+      "best_mean_iou": 0.6492,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.35,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 3,
+      "first_feasible_s": 2.761973599990597,
+      "hypervolume": 0.7578292419121632,
+      "wall_s": 30.38,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.204,
+          "designs": 2
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.802,
+          "designs": 2
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 2
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.995,
+          "designs": 3
+        }
+      ],
+      "best_mean_iou": 0.6492,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 10.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 5,
+      "first_feasible_s": 2.7283696999948006,
+      "hypervolume": 0.7075404026435146,
+      "wall_s": 10.43,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.387,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.614,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 0.999,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.005,
+          "designs": 5
+        }
+      ],
+      "best_mean_iou": 0.3256,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 10.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 5,
+      "first_feasible_s": 2.830883700007689,
+      "hypervolume": 0.7570984302164777,
+      "wall_s": 10.42,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.427,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.575,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 5
+        }
+      ],
+      "best_mean_iou": 0.3544,
+      "best_adjacencies_kept": 1
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 10.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 2,
+      "first_feasible_s": 2.7860572999925353,
+      "hypervolume": 0.7736170231903416,
+      "wall_s": 10.39,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.426,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.575,
+          "designs": 0
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 1.0,
+          "designs": 0
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.999,
+          "designs": 2
+        }
+      ],
+      "best_mean_iou": 0.1605,
+      "best_adjacencies_kept": 0
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 30.0,
+      "seed": 11,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 8,
+      "first_feasible_s": 2.643742200001725,
+      "hypervolume": 0.825961129812395,
+      "wall_s": 30.44,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.38,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.627,
+          "designs": 2
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 2.993,
+          "designs": 5
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 9.0,
+          "designs": 8
+        }
+      ],
+      "best_mean_iou": 0.6268,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 30.0,
+      "seed": 29,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 8,
+      "first_feasible_s": 2.6732504999963567,
+      "hypervolume": 0.830186345739143,
+      "wall_s": 30.42,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.284,
+          "designs": 1
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.721,
+          "designs": 2
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.003,
+          "designs": 7
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.992,
+          "designs": 8
+        }
+      ],
+      "best_mean_iou": 0.3224,
+      "best_adjacencies_kept": 2
+    },
+    {
+      "area_tolerance": 0.4,
+      "budget_s": 30.0,
+      "seed": 47,
+      "status": "FEASIBLE_ALTERNATIVES",
+      "designs": 5,
+      "first_feasible_s": 2.918853000010131,
+      "hypervolume": 0.8244050630634278,
+      "wall_s": 30.42,
+      "phases": [
+        {
+          "method": "pack",
+          "status": "DESIGN_LIMIT",
+          "elapsed_s": 4.86,
+          "designs": 2
+        },
+        {
+          "method": "local",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 13.142,
+          "designs": 1
+        },
+        {
+          "method": "nsga2",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 3.01,
+          "designs": 5
+        },
+        {
+          "method": "repair",
+          "status": "TIME_LIMIT",
+          "elapsed_s": 8.989,
+          "designs": 5
+        }
+      ],
+      "best_mean_iou": 0.5929,
+      "best_adjacencies_kept": 2
+    }
+  ],
+  "environment": {
+    "python": "3.12.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "redaction": "Room outlines (as_built_m) removed after the run; every other field is as written by ship_layout/retrodiction.py."
+}
