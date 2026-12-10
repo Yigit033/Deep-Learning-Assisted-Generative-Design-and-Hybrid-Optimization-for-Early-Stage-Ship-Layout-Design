@@ -3,7 +3,7 @@ test("preference settings and real metric 2D/3D results from the submitted job",
  await page.goto("/studio/");
  await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
  await page.getByLabel("Template",{exact:true}).selectOption("concept10");await page.getByRole("button",{name:"Load",exact:true}).click();
- await expect(page.getByRole("heading",{name:"concept-project-10"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"concept-project-10",exact:true})).toBeVisible();
  await page.getByRole("button",{name:"Reserve first",exact:true}).click();
  await page.getByLabel("Shortlist size",{exact:true}).fill("3");
  await page.getByLabel("Search seconds").fill("8");
