@@ -48,6 +48,17 @@ Validation in the browser is advisory. The Python engine re-validates every subm
 
 **Existing GA review.** Open a DXF (or a DWG, with `-OdaExe`) of up to 64 MiB. Studio parses it in an isolated subprocess and shows the linework with layer and elevation filters, candidate faces, text evidence and measurement. You can annotate rooms, protect source lines, record conditional numeric rules and draft bounded two- or three-room partition shifts, each with an export overlay. Everything here is a review aid. None of it is an engineering approval, and none of it feeds the concept solver.
 
+**Deck takeoff: existing GA → new concept project.** The takeoff strip under the drawing turns one traced deck into a concept project the solver can re-plan.
+
+1. Declare the working scale (metres per drawing unit) in the review inspector, and hide furniture, text and dimension layers: room detection reads the visible layers only.
+2. **Room:** click inside a room. Studio detects its outline from the surrounding walls. Door openings and door symbols (arcs, small blocks) are bridged, and curved walls are followed. The proposal shows the area, the weakest wall support and the printed area inside it, if the drawing states one. Name it and accept it, or discard it. **Add selected face as room** takes a reviewed face instead.
+3. **Corridor** and **Fixed space:** drag rectangles: corridors wall face to wall face, fixed spaces over stairs, lifts, shafts and machinery. **Access:** click where circulation enters the deck. **Outline:** drag the deck outline, or use the review region or a selected face.
+4. En-suite parts (a WC inside a cabin) can be marked *Part of* their room; they are merged into one program entry.
+5. Set the grid (1, 0.5, 0.25, 0.125 or 0.0625 m) and the area tolerance, then **Build concept project**. The server re-reads its own copy of the reviewed drawing, checks the takeoff's drawing hash, snaps corridors outward to the grid, absorbs wall strips between traced spaces, makes everything else on the deck an exclusion and takes room relations from the as-built neighbours.
+6. Read the approximation report: traced against printed areas, traced vertices that lie on source vertices, area lost to grid cells cut by curved or skewed lines, and how much of the usable grid the program fills. Then **Open in concept editor**. The project opens with a provenance banner, and you validate and generate as usual.
+
+The solver places rectangles. A room traced along a curved hull keeps its traced area less the area tolerance, so a tolerance of 0.05–0.30 is normal on real decks. If the rooms do not fit, the error names the smallest tolerance that would. **Download takeoff** saves the tracing and its report for review, and **Restore takeoff** reloads it on the same drawing (the SHA-256 must match). The result is a concept study of the traced deck. It is not an approved arrangement: walls, doors, fire, escape, stability and class rules are not evaluated.
+
 ## AI models (optional, experimental)
 
 AI guidance uses frozen, hash-pinned checkpoints that this project produced. Classical search is the default and remains the strongest measured control, so treat AI mode as experimental.
@@ -91,6 +102,7 @@ results/studio/
 | Search budget | 1–120 s of search. Compile, model loading and export are not counted. The job watchdog allows budget + 180 s |
 | Request body | 512 KiB of strict JSON. Duplicate keys and non-finite numbers are rejected |
 | CAD upload | 64 MiB. Inspection 40 s, existing-GA review 60 s. 200k entities and 600 candidates |
+| Deck takeoff | Up to 96 traced rooms (32 after en-suite merging), 64 corridor rectangles, 400 fixed spaces, 16 access points. Grid 1, 0.5, 0.25, 0.125 or 0.0625 m. Rooms are detected within 30 m of the click |
 | Downloads | Only files listed in a succeeded job's manifest, hash-checked on every request, up to 32 MiB |
 
 ## Security model

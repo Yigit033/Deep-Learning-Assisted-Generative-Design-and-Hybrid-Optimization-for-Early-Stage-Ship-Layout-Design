@@ -2,7 +2,7 @@
 
 ```
             ┌──────────── frontend/ (React 19, TypeScript, Tailwind, Three.js) ────────────┐
-            │ geometry editor · program matrix · jobs · 2D/3D results · explorer · GA review │
+            │ geometry editor · program matrix · jobs · 2D/3D results · GA review · takeoff │
             └───────────────────────────────┬──────────────────────────────────────────────┘
                                             │ same-origin HTTP, loopback only
 ┌───────────────────────────────────────────┴───────────────────────────────────────────┐
@@ -27,7 +27,7 @@
 | **Classical search** | `search`, `advanced`, `packing`, `neighborhood`, `hybrid`, `adaptive_policy` | Reference enumeration for tiny cases, CP-SAT and NSGA-II comparators, exact CP-SAT feasibility packing over room rectangles, bounded Pareto destroy-and-repair, and a shared exact-search controller with interchangeable soft-ordering policies. |
 | **Learned guidance** | `tabular_features`, `engineering_features`, `network_features`, `metric_rankers`, `metric_graph_model`, `network_rankers`, `network_model`, `frozen_models`, `learning_data`, `expert` | Outcome-free features, hash-pinned frozen checkpoints and `weights_only` loading. Models only reorder candidates under a per-call time limit; when a call expires, ordering falls back to classical. They never prune or validate. |
 | **Concept pipeline** | `concept_project`, `concept_export`, `design_intelligence` | Versioned project input, time-sliced multi-start portfolio over one strictly timed Pareto archive, audit, assessment, diverse shortlist, and staged atomic publication with a SHA-256 manifest. |
-| **CAD** | `cad_import`, `cad_convert`, `cad_linework`, `cad_text`, `gap_*` | Conservative DXF extraction, optional ODA conversion with roundtrip parity, linework face reconstruction, text evidence, and existing-GA review with conditional partition drafts. |
+| **CAD** | `cad_import`, `cad_convert`, `cad_linework`, `cad_text`, `gap_*`, `takeoff` | Conservative DXF extraction, optional ODA conversion with roundtrip parity, linework face reconstruction, text evidence, existing-GA review with conditional partition drafts, and deck takeoff from a reviewed drawing to a concept project. |
 | **Application** | `studio_service`, `studio_models`, `workspace_lock` | Local HTTP service, job supervision, verified model installer, crash-safe workspace ownership. |
 | **Research** | `dataset*`, `metric_dataset*`, `metric_training`, `metric_rank_learning`, `network_data`, `network_training`, `ml_baseline`, `graph_learning`, `final_validation`, `engineering_comparison`, `engineering_feature_audit`, `rankers` | Data generation, training and frozen evaluation for the thesis. Never imported by the product. |
 
@@ -56,6 +56,15 @@ States are `QUEUED`, `RUNNING`, `CANCELLING`, `SUCCEEDED`, `FAILED`, `CANCELLED`
 Each phase starts from a fresh state and seed and writes to one shared archive with a strict deadline; time a phase leaves unused flows to the next. Compile, imports (including the first CP-SAT import), model load, audit and export are timed separately and are not part of the budget.
 
 **Exact packing** (`packing.py`). The full CP model in `advanced` branches on every (rectangle, door) pair. Doors only affect the objective and the maximum-path filter, so the packing phase collapses each room to its admissible rectangles, solves pure feasibility (no-overlap plus required and forbidden adjacency) with CP-SAT, assigns doors by coordinate descent on the weighted path objective, and repeats with a no-good cut for up to three structurally different seeds. Every layout passes the independent validator and the full engineering audit before it is reported. `legacy`, `repair` and `nsga2` are kept byte-for-byte so frozen thesis evaluations stay reproducible.
+
+## Deck takeoff
+
+[`takeoff.py`](../ship_layout/takeoff.py) is the bridge from an existing drawing to the solver. Its input is a `deck-takeoff-v1` document in native drawing units: outline, corridor rectangles, fixed spaces, room outlines with optional printed areas and `part_of`, access points, scale and settings. Its output is a `concept-project-v2` plus an approximation report.
+
+- **Room proposal** (`propose_room`). Parallel rays from the click in four directions give a wall rectangle; each side is the median first hit, so one door opening does not move it, and the share of agreeing rays is its support. The outline then follows the walls. Each wall segment is buffered by half a door width (vectorised, then unioned), the free component containing the click is taken, grown back and closed to fill door notches, and it is clipped to the rectangle on well-supported sides. A leak guard falls back to the rectangle when the region escapes through a gap. Arcs, circles, ellipses and block inserts no larger than 1.5 door widths are door and fitting symbols and are ignored.
+- **Project build** (`build_project`). It validates the schema strictly and checks the drawing hash against the server's own review. The working region is the traced bounds plus one cell, clipped to the outline. Traced spaces may share walls but never overlap. Corridors are snapped outward to the grid, so the corridor absorbs its walls, and thin overlaps created by snapping are trimmed so the rectangles abut. The envelope is the closing of rooms and corridors by the wall gap, minus circulation and fixed spaces; everything else becomes an exclusion. Each top-level room gets `traced area × (1 − tolerance)` as its minimum and the admissible rectangles near its traced proportions. Relations are the as-built neighbours. The engine's own `compile_project` is the final check.
+- **Exact grids only.** The grid must be 1, 0.5, 0.25, 0.125 or 0.0625 m, both here and in `/api/v1/validate`. Cell edges are then exact in binary floating point, so the solver's cells and the independent validator's continuous geometry agree to the bit. With 0.15 m they differ by about 1e-16 m, and the audit correctly stops the run.
+- **Service.** `POST /api/v1/cad/takeoff/propose` and `/api/v1/cad/takeoff/project` work only against the server's current review snapshot (`409 REVIEW_EXPIRED` otherwise). They share the CAD slot with inspection, and they return `422 TAKEOFF_INVALID` with a designer-facing reason.
 
 ## Service security model
 

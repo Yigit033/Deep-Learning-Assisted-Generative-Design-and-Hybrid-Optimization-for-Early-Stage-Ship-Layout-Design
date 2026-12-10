@@ -1,6 +1,20 @@
 # Changelog
 
-## v0.44.0 (unreleased)
+## v0.45.0 (unreleased)
+
+### Product
+- **Deck takeoff: from an existing GA to a concept project.** In the existing-GA review, one click inside a room detects its outline from the surrounding walls. Door openings and door symbols are bridged, curved hull lining is followed, and the proposal is checked against any printed area. Corridors, fixed spaces, access points and the deck outline are traced by hand. Studio then builds a `concept-project-v2` from the tracing, with an approximation report: traced against printed areas, traced vertices on source vertices, area lost to the grid and program fill. The project opens in the concept editor with a provenance banner. Takeoffs can be saved and restored on the same drawing.
+- New endpoints `POST /api/v1/cad/takeoff/propose` and `/api/v1/cad/takeoff/project`. They work only on the server's own review of the drawing, and the takeoff must carry that drawing's SHA-256.
+- **Exact grids only.** A concept project's grid must now be 1, 0.5, 0.25, 0.125 or 0.0625 m (`422 INVALID_GRID` otherwise). Other values, such as 0.15 m, made the solver's cells and the independent validator differ by about 1e-16 m, and the audit stopped the run after the search had been paid for.
+- The CAD viewport has a pick tool and draws the traced spaces over the source linework.
+
+### Fixed
+- **Robust strategy: door contact in the packing phase.** The exact packing phase judged each room rectangle by its first door, but the corridor contact a door needs depends on the wall it is on. Rectangles could therefore keep doors facing too short a corridor run. The audit then stopped the job, so no invalid design was ever published. Rectangles whose first door failed were also dropped, so a packing could be reported infeasible when it was not. Every door is now checked. A regression test pins the domain to exactly the admissible rectangle and door pairs. The bug was found on the Gunnerus retrodiction, whose corridor is broken up by stairs and an alcove. The packing domains of all 60 difficulty-threshold instances are unchanged, so those results stand.
+
+### Thesis
+- Retrodiction on a real vessel (`ship_layout/retrodiction.py`, write-up in `docs/thesis/RETRODICTION.md`). The forward block of R/V Gunnerus 1-DECK is traced from NTNU's published GA, its rooms are detected at their own labels, and the engine re-plans them. The drawing (CC BY-NC 4.0) is fetched at run time and checked by SHA-256; it is never stored in this repository.
+
+## v0.44.0
 
 ### Product
 - **Robust strategy (new default).** An exact CP-SAT packing phase now runs first. It solves tightly packed programmes, where every bay is full and any room may go in any bay, on which randomised search found nothing within its budget. On ordinary programmes it finishes well under a second and hands over to constructive search, NSGA-II and Pareto repair. `legacy`, `repair` and `nsga2` are unchanged.
