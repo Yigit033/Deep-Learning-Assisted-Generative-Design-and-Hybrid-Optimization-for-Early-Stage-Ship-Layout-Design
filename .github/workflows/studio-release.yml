@@ -1,4 +1,4 @@
-name: Studio release candidate Windows and real CAD QA
+name: Studio Windows release
 on:
   push:
     paths:
@@ -16,7 +16,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-2025
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       OMP_NUM_THREADS: "1"
       OPENBLAS_NUM_THREADS: "1"
@@ -37,33 +37,36 @@ jobs:
         working-directory: frontend
       - run: npm.cmd run build
         working-directory: frontend
-      - run: python scripts/package_studio.py --output results/Ship-Design-Studio-v0.43-Windows.zip
-      - name: Smoke packaged Windows launcher
+      - name: Build portable package with bundled runtime
         shell: pwsh
         run: |
-          Expand-Archive -Path results/Ship-Design-Studio-v0.43-Windows.zip -DestinationPath "$env:RUNNER_TEMP/studio-package"
+          $v = python -c "import ship_layout; print(ship_layout.__version__)"
+          "STUDIO_VERSION=$v" >> $env:GITHUB_ENV
+          python scripts/package_studio.py --output "results/Ship-Layout-Studio-$v-Windows.zip" --runtime
+      - name: Launcher smoke (bundled runtime, no -Python, no setup)
+        shell: pwsh
+        run: |
           $root = "$env:RUNNER_TEMP/studio-package"
-          $py = (Get-Command python).Source
-          $argsForProcess = @('-NoProfile','-File',"`"$root/scripts/Start-Studio.ps1`"",'-Python',"`"$py`"",'-Port','8766','-NoBrowser')
-          $proc = Start-Process powershell.exe -ArgumentList $argsForProcess -PassThru
+          Expand-Archive -Path "results/Ship-Layout-Studio-$env:STUDIO_VERSION-Windows.zip" -DestinationPath $root
+          $proc = Start-Process powershell.exe -ArgumentList @('-NoProfile','-File',"`"$root/scripts/Start-Studio.ps1`"",'-Port','8766','-NoBrowser') -PassThru
           try {
             $ready = $false
-            for ($i=0;$i -lt 40;$i++) {
+            for ($i=0;$i -lt 60;$i++) {
               if ($proc.HasExited) { throw "Launcher exited" }
               try {
                 $h=Invoke-RestMethod http://127.0.0.1:8766/api/v1/health -TimeoutSec 2
-                if ($h.frontend_built -and $h.version -eq '0.43.0') { $ready=$true;break }
+                if ($h.frontend_built -and $h.version -eq $env:STUDIO_VERSION) { $ready=$true;break }
               } catch {}
               Start-Sleep -Seconds 1
             }
-            if (-not $ready) { throw "Packaged service not ready" }
-            $page=Invoke-WebRequest http://127.0.0.1:8766/studio/
-            if ($page.StatusCode -ne 200 -or $page.Content -notmatch '/studio/assets/') { throw "Packaged frontend missing" }
-            Write-Host "WINDOWS_PACKAGE_SMOKE_PASS"
+            if (-not $ready) { throw "Packaged launcher not ready" }
+            Write-Host "WINDOWS_LAUNCHER_SMOKE_PASS"
           } finally {
             if (-not $proc.HasExited) { taskkill /PID $proc.Id /T /F }
           }
+      - name: End-to-end job on the packaged runtime
+        run: python scripts/smoke_studio.py --root "${{ runner.temp }}/studio-package" --port 8767
       - uses: actions/upload-artifact@v4
         with:
-          name: Ship-Design-Studio-Windows-release-candidate
-          path: results/Ship-Design-Studio-v0.43-Windows.zip
+          name: Ship-Layout-Studio-${{ env.STUDIO_VERSION }}-Windows
+          path: results/Ship-Layout-Studio-${{ env.STUDIO_VERSION }}-Windows.zip

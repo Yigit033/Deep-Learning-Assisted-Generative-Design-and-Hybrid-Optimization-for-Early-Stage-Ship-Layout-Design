@@ -15,6 +15,9 @@ function Invoke-Checked([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Program failed with exit code $LASTEXITCODE" }
 }
+$Bundled = Join-Path $Root "runtime\python.exe"
+$Runtime = (-not $Python) -and (Test-Path -LiteralPath $Bundled)
+if ($Runtime) { $Python = $Bundled }
 if (-not $Python) {
     $Python = Join-Path $Root ".venv\Scripts\python.exe"
     if (-not (Test-Path -LiteralPath $Python)) {
@@ -23,12 +26,18 @@ if (-not $Python) {
     }
 }
 $Python = (Resolve-Path -LiteralPath $Python).Path
-if ($Setup) {
+if ($Setup -and $Runtime) {
+    Write-Host "This package includes its own Python runtime with all dependencies; no setup is needed."
+} elseif ($Setup) {
     Invoke-Checked $Python @("-m","pip","install","-r","requirements-optimization.txt","-r","requirements-real-data.txt","-c","constraints.txt")
     if ($Models) {
         Invoke-Checked $Python @("-m","pip","install","torch==2.6.0","--index-url","https://download.pytorch.org/whl/cpu")
         Invoke-Checked $Python @("-m","pip","install","-r","requirements-gnn.txt","-c","constraints.txt")
     }
+}
+if ($Models -and $Runtime) {
+    & $Python -c "import torch, torch_geometric" 2>$null
+    if ($LASTEXITCODE -ne 0) { throw "This is the classical edition. AI guidance needs the AI edition of Ship Layout Studio." }
 }
 if ($Build -or -not (Test-Path "frontend/dist/index.html")) {
     Push-Location frontend
@@ -37,6 +46,7 @@ if ($Build -or -not (Test-Path "frontend/dist/index.html")) {
         Invoke-Checked "npm.cmd" @("run","build")
     } finally { Pop-Location }
 }
+$Version = (& $Python -c "import ship_layout; print(ship_layout.__version__)").Trim()
 if (-not $Workspace) { $Workspace = Join-Path $Root "results/studio" }
 $Url = "http://127.0.0.1:$Port/studio/"
 $ArgsForServer = @("-m","ship_layout.studio_service","--port","$Port","--workspace",$Workspace)
@@ -53,7 +63,7 @@ if (-not $NoBrowser) {
             } catch {}
             Start-Sleep -Seconds 1
         }
-    } -ArgumentList $Url,$Port,"0.43.0"
+    } -ArgumentList $Url,$Port,$Version
 }
 Write-Host "Studio: $Url (Ctrl+C stops the local engine)"
 Invoke-Checked $Python $ArgsForServer
