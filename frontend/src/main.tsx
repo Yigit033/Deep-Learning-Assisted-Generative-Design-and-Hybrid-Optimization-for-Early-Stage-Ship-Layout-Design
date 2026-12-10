@@ -9,6 +9,7 @@ import "./style.css";
 import {ProgramEditor} from "./ProgramEditor";
 import {CadImport} from "./CadImport";
 import {GapReview} from "./GapReview";
+import type {TakeoffReport} from "./GapTakeoff";
 import {GenerationSettings} from "./GenerationSettings";
 import {ResultWorkspace} from "./ResultWorkspace";
 import {StudioBoundary} from "./StudioBoundary";
@@ -38,13 +39,14 @@ function App(){
   const [jobs,setJobs]=useState<Job[]>([]),[jobId,setJobId]=useState<string|null>(null);
   const [prefs,setPrefs]=useState<Preferences>(()=>structuredClone(DEFAULT));
   const [pollError,setPollError]=useState(false);
+  const [takeoffOrigin,setTakeoffOrigin]=useState<TakeoffReport|null>(null);
   const actionGate=useRef(false);
   const [coordinates,setCoordinates]=useState(""),[rectangle,setRectangle]=useState(["0","0","2","2"]),[newZone,setNewZone]=useState("zone-new");
   const svg=useRef<SVGSVGElement>(null),pan=useRef<{x:number;y:number;v:View}|null>(null);
   const job=jobs.find(j=>j.id===jobId),active=jobs.some(j=>!terminal.has(j.state));
   const notify=(s:string,e=false)=>{setMessage(s);setError(e)};
   const invalidate=()=>setSummary(null);
-  function load(p:Project){setProject(checkProject(p));setHistory([]);setFuture([]);select(initialRef);setView(fit(p));setStrategy("robust");setAi(false);invalidate()}
+  function load(p:Project){setTakeoffOrigin(null);setProject(checkProject(p));setHistory([]);setFuture([]);select(initialRef);setView(fit(p));setStrategy("robust");setAi(false);invalidate()}
   function commit(p:Project,next:Ref=selection){if(project)setHistory(h=>[...h.slice(-39),project]);setFuture([]);setProject(p);select(next);invalidate()}
   function undo(){if(!project||!history.length)return;setFuture(f=>[project,...f]);setProject(history[history.length-1]);setHistory(h=>h.slice(0,-1));select(initialRef);invalidate()}
   function redo(){if(!project||!future.length)return;setHistory(h=>[...h,project]);setProject(future[0]);setFuture(f=>f.slice(1));select(initialRef);invalidate()}
@@ -107,9 +109,10 @@ function App(){
   const scale=view[2]/650,origin=project?bounds(project.design.boundary.shell):[0,0,0,0],d=project?.design.delta_m||.5;
   return <div className="shell">
     <header className="top"><div className="brand"><span className="mark">SD</span><div><b>SHIP DESIGN STUDIO</b><small>Engineering workspace / {mode==="concept"?"Concept geometry":"Existing vessel"}</small></div></div><div className="flex items-center gap-3"><span className="pill">{connected&&!pollError?"LOCAL ENGINE":"OFFLINE"}</span><span className="pill" title={aiAvailable?"Frozen network models available; enable Experimental AI for compatible jobs.":"Start the service with verified network checkpoints to enable AI."}>{connected&&!pollError?(aiAvailable?"AI AVAILABLE":"CLASSICAL ONLY"):"AI UNKNOWN"}</span>{mode==="concept"?<><button disabled={!project||pending} onClick={()=>project&&download(project)}>Save JSON</button><button className="primary" disabled={!connected||pollError||pending||!project} onClick={()=>action(async()=>{setSummary(await api.validate(req()));notify("Engineering input validated.")})}>Validate geometry</button></>:<span className="pill">REVIEW ONLY</span>}</div></header>
-    <div className="modebar" role="group" aria-label="Studio working mode"><button className={mode==="concept"?"pressed":""} aria-pressed={mode==="concept"} disabled={pending} onClick={()=>setMode("concept")}>Concept design</button><button className={mode==="gap"?"pressed":""} aria-pressed={mode==="gap"} disabled={pending||!connected} onClick={()=>setMode("gap")}>Existing GAP</button><span className="muted">{mode==="concept"?"Create new concept arrangements":"Inspect original CAD · no solver admission"}</span></div>
-    <div className="mode-content" hidden={mode!=="gap"}><GapReview disabled={pending||!connected} visible={mode==="gap"}/></div>
+    <div className="modebar" role="group" aria-label="Studio working mode"><button className={mode==="concept"?"pressed":""} aria-pressed={mode==="concept"} disabled={pending} onClick={()=>setMode("concept")}>Concept design</button><button className={mode==="gap"?"pressed":""} aria-pressed={mode==="gap"} disabled={pending||!connected} onClick={()=>setMode("gap")}>Existing GAP</button><span className="muted">{mode==="concept"?"Create new concept arrangements":"Inspect original CAD · trace a deck into a new concept project"}</span></div>
+    <div className="mode-content" hidden={mode!=="gap"}><GapReview disabled={pending||!connected} visible={mode==="gap"} onProject={(p,r)=>{try{load(p);setTakeoffOrigin(r);setMode("concept");window.scrollTo({top:0});notify(`Concept project created from the ${r.deck} takeoff: ${r.rooms.length} rooms on a ${r.grid.delta_m} m grid. Validate before generating.`)}catch(e){notify(e instanceof Error?e.message:String(e),true)}}}/></div>
     <div className="mode-content" hidden={mode!=="concept"}>
+    {takeoffOrigin&&<div className="provenance" role="note" aria-label="Project provenance"><div><div className="eyebrow">FROM DRAWING TAKEOFF · NOT ENGINEERING-APPROVED</div><b>{takeoffOrigin.deck}</b><span> · drawing SHA-256 {takeoffOrigin.source_sha256.slice(0,12)}… · {takeoffOrigin.rooms.length} rooms · {takeoffOrigin.grid.delta_m} m grid · program fills {(takeoffOrigin.program_fill_ratio*100).toFixed(0)}% of usable grid · area tolerance {takeoffOrigin.settings.area_tolerance}</span>{takeoffOrigin.warnings.length>0&&<ul>{takeoffOrigin.warnings.map(w=><li key={w}>{w}</li>)}</ul>}<small>Rooms keep their traced areas less the declared tolerance; relations are the as-built neighbours. Walls, doors, fire, escape, stability and class rules are not evaluated.</small></div><button onClick={()=>setTakeoffOrigin(null)}>Dismiss</button></div>}
     <nav className="studio-nav" aria-label="Engineering workflow"><a href="#geometry-workspace">01 Geometry</a><a href="#cad-import">02 CAD import</a><a href="#room-program">03 Room program</a><a href="#generation">04 Generate</a>{job?.state==="SUCCEEDED"&&<a href="#computed-results">05 Results</a>}</nav>
     <div id="geometry-workspace" className="workspace">
       <aside className="sidebar"><div className="eyebrow">PROJECT</div><h2>{project?.design.id||"No project"}</h2><div className="flex gap-2"><select aria-label="Template" value={template} onChange={e=>setTemplate(e.target.value)}><option value="concept10">10-room deck</option><option value="network24">24-room network</option><option value="network32">32-room network</option></select><button disabled={pending||!connected} onClick={()=>action(async()=>{load(await api.template(template));notify("Template loaded.")})}>Load</button></div>

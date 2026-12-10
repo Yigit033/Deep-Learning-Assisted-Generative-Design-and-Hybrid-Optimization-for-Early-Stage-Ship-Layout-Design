@@ -31,3 +31,8 @@ export const checkGapRules=<T>(body:unknown)=>call<T>("cad/conditional-rules",bo
 export const partitionDraft=<T>(body:unknown)=>call<T>("cad/partition-draft",body);
 
 export const multiPartitionDraft=<T>(body:unknown)=>call<T>("cad/multi-partition-draft",body);
+
+// Deck takeoff against the server's current review (see ship_layout/takeoff.py).
+export const takeoffPropose=<T>(body:unknown)=>call<T>("cad/takeoff/propose",body);
+
+export const takeoffProject=<T>(body:unknown)=>call<T>("cad/takeoff/project",body);
