@@ -1,6 +1,17 @@
 # Changelog
 
-## Unreleased: foundation cleanup
+## v0.44.0 (unreleased)
+
+### Product
+- **Robust strategy (new default).** An exact CP-SAT packing phase now runs first. It solves tightly packed programmes, where every bay is full and any room may go in any bay, on which randomised search found nothing within its budget. On ordinary programmes it finishes well under a second and hands over to constructive search, NSGA-II and Pareto repair. `legacy`, `repair` and `nsga2` are unchanged.
+- **No-install Windows package.** The release ZIP carries a private, hash-pinned Python 3.12 with every locked dependency, so users unzip it and double-click `Start-Studio.cmd`. An AI edition with CPU PyTorch can be built with `--with-ai`.
+- **Release acceptance test.** `scripts/smoke_studio.py` runs a real job through the packaged service, from health check to DXF download; the Windows release workflow runs it on every build.
+- The packager deletes its partial output on failure.
+
+### Thesis
+- Difficulty-threshold study (`ship_layout/difficulty_study.py`, results in `docs/thesis/DIFFICULTY_THRESHOLD.md`): a frozen protocol on witness-feasible instances, frozen checkpoints and no fitting.
+
+## Foundation cleanup
 
 Engine behaviour, search algorithms, learned checkpoints and evaluation protocols are unchanged.
 

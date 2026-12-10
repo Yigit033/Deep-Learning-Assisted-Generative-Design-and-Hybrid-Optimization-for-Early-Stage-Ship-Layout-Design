@@ -4,12 +4,16 @@ Studio is a local, single-user browser application. A Python service bound to `1
 
 ## Requirements
 
-- Windows 10 or 11 with **Python 3.12**. The `py` launcher is used to create the environment.
+- Windows 10 or 11. The release package includes its own Python runtime. A source checkout needs **Python 3.12** (the `py` launcher creates the environment).
 - Node 22, only if you rebuild the frontend (`-Build`) or work from a checkout without `frontend/dist`. Release packages include the prebuilt frontend.
 - Optional: CPU PyTorch 2.6.0 and the frozen model bundle, for experimental AI guidance.
 - Optional: a licensed, locally installed [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter), for DWG files.
 
 ## Install and start
+
+**Release package:** unzip it anywhere and double-click `Start-Studio.cmd`. The bundled runtime (`runtime\`) already contains every dependency, so `-Setup` is not needed. The AI edition additionally contains CPU PyTorch; the classical edition refuses `-Models` with a clear message.
+
+**Source checkout:**
 
 ```bat
 Start-Studio.cmd -Setup                 :: create .venv, install locked classical dependencies
@@ -25,7 +29,7 @@ Start-Studio.cmd                        :: start; the browser opens once the ser
 | `-Port <n>` | Sets the loopback port. The default is 8765. |
 | `-Build` | Rebuilds the frontend with `npm ci && npm run build`. |
 | `-NoBrowser` | Starts the service without opening a browser. |
-| `-Python <exe>` | Uses an existing interpreter instead of `.venv`. |
+| `-Python <exe>` | Uses an existing interpreter instead of the bundled runtime or `.venv`. |
 
 Stop Studio with Ctrl+C or by closing its window. Closing the window kills the process without cleanup; the next start recovers by itself (see [Workspace](#workspace-and-logs)).
 
@@ -37,7 +41,7 @@ Without the launcher, use `python -m ship_layout.studio_service --workspace resu
 
 1. **Geometry.** Edit the deck outline, corridor segments, fixed exclusions, zones and access points on a metric SVG canvas. Undo and redo are available. Projects can be imported and exported as JSON, and the templates in `examples/` are a starting point.
 2. **Program.** Define rooms with minimum area, allowed rectangular shapes, zone, minimum side, wall contact and maximum corridor path. Relations go in a symmetric matrix: distance weight plus required or forbidden adjacency.
-3. **Generate.** Choose the search budget (1–120 s), seed, strategy (`legacy`, `repair` or `nsga2`) and preference weights. One job runs at a time and can be cancelled.
+3. **Generate.** Choose the search budget (1–120 s), seed, strategy and preference weights. **Robust** (default) adds an exact packing solver for tightly packed programmes; `legacy`, `repair` and `nsga2` remain available and unchanged. One job runs at a time and can be cancelled.
 4. **Results.** Every published alternative is shown from the job's verified bundle, never from the current draft. The 2D view shows exact metric geometry. The 3D view is a schematic extrusion. A Pareto explorer, same-scale comparison and preference re-ranking are available, and DXF and SVG downloads are hash-checked.
 
 Validation in the browser is advisory. The Python engine re-validates every submission, and every returned layout passes an independent audit before it is published.

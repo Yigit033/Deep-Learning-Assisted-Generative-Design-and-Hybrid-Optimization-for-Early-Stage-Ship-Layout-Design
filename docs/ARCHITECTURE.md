@@ -24,7 +24,7 @@
 | Layer | Modules | Responsibility |
 |---|---|---|
 | **Contract** | `model`, `validator`, `metrics`, `engineering`, `metric_geometry`, `metric_bridge`, `circulation_network` | Strict integer-grid scenario contract and exact objective evaluation. The validator is independent of every generator. Metric geometry is conservatively discretized, and the corridor network is checked for exact union and full-width joins. |
-| **Classical search** | `search`, `advanced`, `neighborhood`, `hybrid`, `adaptive_policy` | Reference enumeration for tiny cases, CP-SAT and NSGA-II comparators, bounded Pareto destroy-and-repair, and a shared exact-search controller with interchangeable soft-ordering policies. |
+| **Classical search** | `search`, `advanced`, `packing`, `neighborhood`, `hybrid`, `adaptive_policy` | Reference enumeration for tiny cases, CP-SAT and NSGA-II comparators, exact CP-SAT feasibility packing over room rectangles, bounded Pareto destroy-and-repair, and a shared exact-search controller with interchangeable soft-ordering policies. |
 | **Learned guidance** | `tabular_features`, `engineering_features`, `network_features`, `metric_rankers`, `metric_graph_model`, `network_rankers`, `network_model`, `frozen_models`, `learning_data`, `expert` | Outcome-free features, hash-pinned frozen checkpoints and `weights_only` loading. Models only reorder candidates under a per-call time limit; when a call expires, ordering falls back to classical. They never prune or validate. |
 | **Concept pipeline** | `concept_project`, `concept_export`, `design_intelligence` | Versioned project input, time-sliced multi-start portfolio over one strictly timed Pareto archive, audit, assessment, diverse shortlist, and staged atomic publication with a SHA-256 manifest. |
 | **CAD** | `cad_import`, `cad_convert`, `cad_linework`, `cad_text`, `gap_*` | Conservative DXF extraction, optional ODA conversion with roundtrip parity, linework face reconstruction, text evidence, and existing-GA review with conditional partition drafts. |
@@ -48,11 +48,14 @@ States are `QUEUED`, `RUNNING`, `CANCELLING`, `SUCCEEDED`, `FAILED`, `CANCELLED`
 
 | Strategy | Phases (share of the search budget) |
 |---|---|
+| `robust` (default) | exact packing up to 50% (stops after three feasible designs, typically well under a second) → constructive 10% (local search, or pairwise ranking with models) → NSGA-II 10% → Pareto repair 30%. Without a corridor network: packing 50%, constructive 20%, NSGA-II 30% |
 | `legacy`, classical | local 25%, NSGA-II 75% |
 | `legacy`, with models | local 20%, pairwise 25%, GNN 25%, NSGA-II 30% |
 | `repair` (network projects) | local 20%, NSGA-II 40%, Pareto destroy-and-repair 40%; with models, repair alternates pairwise and GNN ordering |
 
-Each phase starts from a fresh state and seed and writes to one shared archive with a strict deadline. Compile, imports, model load, audit and export are timed separately and are not part of the budget.
+Each phase starts from a fresh state and seed and writes to one shared archive with a strict deadline; time a phase leaves unused flows to the next. Compile, imports (including the first CP-SAT import), model load, audit and export are timed separately and are not part of the budget.
+
+**Exact packing** (`packing.py`). The full CP model in `advanced` branches on every (rectangle, door) pair. Doors only affect the objective and the maximum-path filter, so the packing phase collapses each room to its admissible rectangles, solves pure feasibility (no-overlap plus required and forbidden adjacency) with CP-SAT, assigns doors by coordinate descent on the weighted path objective, and repeats with a no-good cut for up to three structurally different seeds. Every layout passes the independent validator and the full engineering audit before it is reported. `legacy`, `repair` and `nsga2` are kept byte-for-byte so frozen thesis evaluations stay reproducible.
 
 ## Service security model
 
@@ -66,4 +69,5 @@ Each phase starts from a fresh state and seed and writes to one shared archive w
 
 - **Workspace ownership.** An OS file lock (`msvcrt.locking` / `fcntl.flock`) on `.studio.lock` is held for the process lifetime and released by the kernel on any exit. See [`workspace_lock.py`](../ship_layout/workspace_lock.py).
 - **Logging.** `logs/studio.log` (rotating, 2 MiB × 5) records lifecycle events, request lines, worker and converter failures with stderr tails, and unhandled tracebacks. It never records bodies, drawings or tokens.
+- **Distribution.** `scripts/package_studio.py --runtime` bundles the official embeddable CPython 3.12.10 (SHA-256 pinned) with every dependency preinstalled from the lock; its `._pth` file isolates it from any other Python on the machine. `scripts/smoke_studio.py` is the release acceptance test: it starts the packaged service and runs a real job through the HTTP API down to a DXF download.
 - **Dependencies.** Direct pins live in `requirements-*.txt`. The full transitive lock for Python 3.10–3.12 on all platforms is `constraints.txt`, and the frontend lock is `frontend/package-lock.json`.
