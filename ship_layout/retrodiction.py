@@ -14,6 +14,12 @@ room's own label in the drawing (label handles below). The circulation and
 fixed spaces are traced rectangles in drawing millimetres, read off the
 reviewed linework (see docs/thesis/RETRODICTION.md for the reading).
 
+Study v2 asks whether rooms that follow the deck (concept-project-v3: grid
+rectangles clipped by the deck outline and fixed spaces, with a minimum
+fill) close the gap v1 found, where whole rectangles could not keep the
+traced room areas. min_fill 1.0 is the whole-rectangle arm. Study v1 (whole
+rectangles, concept-project-v2) reproduces at commit 8fa93cd.
+
 Gunnerus is a compact coastal research vessel: most of its decks are reached
 through stairs and multi-use lobbies rather than corridors. The forward block
 of 1-DECK is the part whose arrangement the engine's model (rooms opening onto
@@ -28,7 +34,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
-VERSION = "retrodiction-v1"
+VERSION = "retrodiction-v2"
 SOURCE = {
     "vessel": "R/V Gunnerus", "owner": "NTNU", "license": "CC BY-NC 4.0",
     "url": ("https://raw.githubusercontent.com/shiplab/gunnerus/16dec166a19ec117e75a6ac2a108a2309b4c294c/"
@@ -70,13 +76,15 @@ DECK = {
     ],
     "settings": {"delta_m": 0.25, "wall_gap_m": 0.3, "min_side_m": 1.5, "min_door_m": 0.6,
                  "corridor_min_width_m": 0.7, "area_tolerance": 0.0, "area_slack": 0.3,
-                 "max_aspect": 3.0, "max_corridor_path_m": 100.0},
+                 "max_aspect": 3.0, "max_corridor_path_m": 100.0, "min_fill": 1.0},
 }
 BUDGETS = (10.0, 30.0)
 SEEDS = (11, 29, 47)
-# Share of each traced room area the rectangle may give up. Real rooms follow
-# the curved hull; whole rectangles on the grid cannot, so the study sweeps it.
-TOLERANCES = (0.0, 0.10, 0.20, 0.25, 0.30, 0.35, 0.40)
+# Share of each traced room area the program may give up.
+TOLERANCES = (0.0, 0.05, 0.10, 0.20, 0.25)
+# Least share of a room's rectangle on the free deck. 1.0: whole rectangles.
+# The product default is 0.7; the as-built 1-person cabin fills 0.65.
+FILLS = (1.0, 0.85, 0.7, 0.55)
 
 
 def fetch(cache):
@@ -140,13 +148,19 @@ def takeoff(review, deck=DECK):
     return t, detections
 
 
+def outline(row):
+    """A generated room in metres: its clipped outline, or its rectangle."""
+    from shapely.geometry import Polygon, box
+    if "polygon_m" in row:
+        return Polygon(row["polygon_m"])
+    return box(row["x_m"], row["y_m"], row["x_m"] + row["w_m"], row["y_m"] + row["h_m"])
+
+
 def compare(report, design, delta):
-    """Generated rectangles against the as-built outlines."""
-    from shapely.geometry import box
+    """Generated rooms against the as-built outlines."""
     from .metric_geometry import polygon
     built = {r["id"]: polygon(r["as_built_m"]) for r in report["rooms"]}
-    placed = {r["room_id"]: box(r["x_m"], r["y_m"], r["x_m"] + r["w_m"], r["y_m"] + r["h_m"])
-              for r in design["rooms"]}
+    placed = {r["room_id"]: outline(r) for r in design["rooms"]}
     iou = {k: placed[k].intersection(g).area / placed[k].union(g).area for k, g in built.items()}
     shift = {k: placed[k].centroid.distance(g.centroid) for k, g in built.items()}
 
@@ -159,10 +173,11 @@ def compare(report, design, delta):
     return {"mean_iou": sum(iou.values()) / len(iou), "iou": iou,
             "mean_centroid_shift_m": sum(shift.values()) / len(shift),
             "as_built_adjacencies": len(pairs), "adjacencies_kept": len(kept),
-            "room_area_m2": sum(g.area for g in placed.values())}
+            "room_area_m2": sum(g.area for g in placed.values()),
+            "area_ratio": {k: placed[k].area / g.area for k, g in built.items()}}
 
 
-def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, figure=None):
+def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, fills=FILLS, figure=None):
     from .concept_project import generate
     from .gap_review import review as run_review
     from .suite import canonical_hash
@@ -175,17 +190,19 @@ def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, figu
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rows, builds, projects = [], [], {}
-    top = None  # (mean IoU, tolerance, budget, seed, design id, audit) of the closest design
-    for tol in tolerances:
+    # Per arm (min_fill): (mean IoU, tolerance, budget, seed, design id, audit) of the closest design.
+    top = {}
+    for fill, tol in ((f, x) for f in fills for x in tolerances):
         t["settings"]["area_tolerance"] = tol
+        t["settings"]["min_fill"] = fill
         try:
             built = build_project(t, review=rv)
         except ValueError as e:
-            builds.append({"area_tolerance": tol, "status": "NOT_REPRESENTABLE", "reason": str(e)})
+            builds.append({"min_fill": fill, "area_tolerance": tol, "status": "NOT_REPRESENTABLE", "reason": str(e)})
             continue
         project, report = built["project"], built["report"]
-        projects[tol] = (project, report)
-        builds.append({"area_tolerance": tol, "status": "BUILT", "project_sha256": canonical_hash(project),
+        projects[fill, tol] = (project, report)
+        builds.append({"min_fill": fill, "area_tolerance": tol, "status": "BUILT", "project_sha256": canonical_hash(project),
                        "program_fill_ratio": report["program_fill_ratio"], "areas_m2": report["areas_m2"],
                        "warnings": report["warnings"]})
         for budget, seed in ((b, s) for b in budgets for s in seeds):
@@ -195,15 +212,18 @@ def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, figu
             designs = []
             for d in result["designs"]:
                 m = compare(report, d["audit"], project["design"]["delta_m"])
-                if top is None or m["mean_iou"] > top[0]:
-                    top = (m["mean_iou"], tol, budget, seed, d["id"], d["audit"])
+                if fill not in top or m["mean_iou"] > top[fill][0]:
+                    top[fill] = (m["mean_iou"], tol, budget, seed, d["id"], d["audit"])
                 designs.append({"id": d["id"], "objectives": d.get("objectives"), "mean_iou": round(m["mean_iou"], 4),
                                 "mean_centroid_shift_m": round(m["mean_centroid_shift_m"], 3),
                                 "iou_by_room": {k: round(v, 4) for k, v in sorted(m["iou"].items())},
+                                "area_to_as_built": {k: round(v, 4) for k, v in sorted(m["area_ratio"].items())},
+                                "fill_by_room": {r["room_id"]: round(r.get("fill", 1.0), 4) for r in d["audit"]["rooms"]},
                                 "adjacencies_kept": m["adjacencies_kept"], "as_built_adjacencies": m["as_built_adjacencies"],
                                 "room_area_m2": round(m["room_area_m2"], 3)})
             best = max(designs, key=lambda d: d["mean_iou"], default=None)
-            rows.append({"area_tolerance": tol, "budget_s": budget, "seed": seed, "status": result["status"], "designs": len(designs),
+            rows.append({"min_fill": fill, "area_tolerance": tol, "budget_s": budget, "seed": seed,
+                         "status": result["status"], "designs": len(designs),
                          "first_feasible_s": result["first_feasible_s"], "hypervolume": result["metrics"]["normalized_hypervolume"],
                          "wall_s": round(wall, 2),
                          # Per phase. "INFEASIBLE" from pack is CP-SAT's proof that the admissible
@@ -213,11 +233,17 @@ def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, figu
                                      "designs": ph["strict_archive_size"]} for ph in result["phases"]],
                          "best_mean_iou": best and best["mean_iou"],
                          "best_adjacencies_kept": best and best["adjacencies_kept"], "design_rows": designs})
-    first = projects[min(projects)][1] if projects else None
+    first = projects[min(projects, key=lambda k: (k[1], -k[0]))][1] if projects else None
+    if first is not None:
+        # Traced outlines derive from the CC BY-NC drawing: not written.
+        first = {**first, "rooms": [{**r, "as_built_m": None} for r in first["rooms"]]}
     summary = {
+        "redaction": "Room outlines (as_built_m) are not written; the study recomputes them from the pinned drawing.",
         "version": VERSION, "source": SOURCE, "deck": DECK["deck"], "review_s": round(review_s, 2),
         "detections": detections, "builds": builds,
-        "takeoff_report": first,  # at the smallest representable tolerance
+        "takeoff_report": first,  # at the smallest representable tolerance, whole-rectangle arm first
+        "closest": {str(f): {"mean_iou": round(v[0], 4), "area_tolerance": v[1], "budget_s": v[2], "seed": v[3], "design": v[4]}
+                    for f, v in sorted(top.items(), reverse=True)},
         "runs": [{k: v for k, v in r.items() if k != "design_rows"} for r in rows],
         "environment": {"python": sys.version.split()[0], "platform": platform.platform()},
     }
@@ -225,37 +251,42 @@ def run(cache, out, *, budgets=BUDGETS, seeds=SEEDS, tolerances=TOLERANCES, figu
     with (out / "runs.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, allow_nan=False) + "\n")
-    if figure and top is not None:
-        project, report = projects[top[1]]
-        draw(report, project, top, Path(figure))
+    if figure and top:
+        draw(projects, top, Path(figure))
     return summary
 
 
-def draw(report, project, top, path):
-    """As-built outlines next to the closest generated layout (local file; the
-    drawing is CC BY-NC, so derived figures are not stored in the repository)."""
+def draw(projects, top, path):
+    """As-built outlines next to the closest generated layout of each arm (local
+    file; the drawing is CC BY-NC, so derived figures are not stored in the
+    repository)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from .metric_geometry import polygon
-    iou, tol, budget, seed, design_id, design = top
-    fig, axes = plt.subplots(1, 2, figsize=(16, 8))
-    titles = ("As built (traced)",
-              f"Generated: {design_id}, tolerance {tol:.2f}, {budget:g} s, seed {seed}, mean IoU {iou:.3f}")
-    for ax, title in zip(axes, titles):
-        d = project["design"]
+    arms = sorted(top, reverse=True)
+    fig, axes = plt.subplots(1, len(arms) + 1, figsize=(6 * (len(arms) + 1), 6))
+    report = projects[arms[0], top[arms[0]][1]][1]
+    panels = [("As built (traced)", None, report)] + [
+        (f"min_fill {f:g}: {top[f][4]}, tolerance {top[f][1]:.2f}, mean IoU {top[f][0]:.3f}", top[f][5],
+         projects[f, top[f][1]][0]) for f in arms]
+    for ax, (title, design, src) in zip(axes, panels):
+        d = (projects[arms[0], top[arms[0]][1]][0] if design is None else src)["design"]
         for g in [polygon(d["boundary"])] + [polygon(e) for e in d["exclusions"]]:
             ax.fill(*g.exterior.xy, color="#eee", lw=0.3, ec="#999")
         ax.fill(*polygon(d["circulation"]).exterior.xy, color="#cde", ec="#69c")
-        ax.set_title(title)
+        ax.set_title(title, fontsize=9)
         ax.set_aspect("equal")
-    for r in report["rooms"]:
-        g = polygon(r["as_built_m"])
-        axes[0].fill(*g.exterior.xy, alpha=.5)
-        axes[0].text(g.centroid.x, g.centroid.y, r["name"], ha="center", fontsize=8)
-    for r in design["rooms"]:
-        axes[1].add_patch(plt.Rectangle((r["x_m"], r["y_m"]), r["w_m"], r["h_m"], alpha=.5))
-        axes[1].text(r["x_m"] + r["w_m"] / 2, r["y_m"] + r["h_m"] / 2, r["room_id"], ha="center", fontsize=8)
+        if design is None:
+            for r in report["rooms"]:
+                g = polygon(r["as_built_m"])
+                ax.fill(*g.exterior.xy, alpha=.5)
+                ax.text(g.centroid.x, g.centroid.y, r["name"], ha="center", fontsize=8)
+        else:
+            for r in design["rooms"]:
+                g = outline(r)
+                ax.fill(*g.exterior.xy, alpha=.5)
+                ax.text(g.centroid.x, g.centroid.y, r["room_id"], ha="center", fontsize=8)
     fig.savefig(path, dpi=120, bbox_inches="tight")
     plt.close(fig)
 
@@ -263,12 +294,12 @@ def draw(report, project, top, path):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--cache", required=True, help="directory for the pinned drawing (outside the repository)")
-    p.add_argument("--out", default="docs/thesis/results/retrodiction-v1")
+    p.add_argument("--out", default="docs/thesis/results/retrodiction-v2")
     p.add_argument("--figure", help="optional PNG path for the as-built vs generated figure")
     p.add_argument("--quick", action="store_true", help="one 10 s run, for a smoke test")
     a = p.parse_args()
     s = run(a.cache, a.out, budgets=(10.0,) if a.quick else BUDGETS, seeds=(11,) if a.quick else SEEDS,
-            tolerances=(0.0, 0.10) if a.quick else TOLERANCES, figure=a.figure)
+            tolerances=(0.0,) if a.quick else TOLERANCES, fills=(1.0, 0.7) if a.quick else FILLS, figure=a.figure)
     print(json.dumps({"builds": s["builds"], "runs": s["runs"]}, indent=1))
 
 
