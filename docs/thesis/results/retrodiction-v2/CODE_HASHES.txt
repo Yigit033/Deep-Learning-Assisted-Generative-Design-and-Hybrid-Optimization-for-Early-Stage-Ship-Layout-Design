@@ -1,0 +1,16 @@
+# Code identity of retrodiction-v2: SHA-256 of each file with LF line endings, as git stores it.
+# On a Windows checkout with core.autocrlf, convert CRLF to LF before hashing.
+# Run on 2026-12-11 at commit 391b0d9, sequentially, Python 3.12.6, Windows 11, 28 logical cores.
+07e46a10c82f6f9cbc046aab77b08b4fba2f5104097570d25e06866e154f636a ship_layout/retrodiction.py
+3258faa3d70621cc3222d8bd0b5471e7e91683eed3e858b0c49bac62071f14b0 ship_layout/packing.py
+0ec512909aea68ae46dbcabbfc60850bc5dfab3dfecc11361989a7bd136fd8d8 ship_layout/takeoff.py
+a7c1b9a8d6d62a3e9aeb738254121aa017cc29bc8421c0538171fdcd3c574188 ship_layout/concept_project.py
+7ba9298ac488600cf60f833ee981b87352a640919729cf82c6734cd79fe91218 ship_layout/engineering.py
+d33f0f4944516cee564185869eb60f32ca2a4024a71941f6504022441906d4c6 ship_layout/gap_review.py
+56835f3e37f5f71b9c49bae5e881fde80361a008d120371a256db282d7685118 ship_layout/cad_linework.py
+e058e03e8f96d2abb28f93419f22cfdf9c08a9c0d8b4039df68354aeea6377e6 ship_layout/metric_bridge.py
+ba7ce6b6bd4c8f88926b1e6cddb18adc2db0798e97690efcd796b78f3ce59559 ship_layout/search.py
+8b1498e42f310804bcef349e8bc46b0c4748237acd44d64e8bd353c667fd026f ship_layout/model.py
+5c745c28fd2c242f846e7fecc13dd7ccf708b39d33368939d3695ee73319514b ship_layout/validator.py
+67c56b7e4f621902b54b68fd6c446104afb55e0f6a7b577d8433cade2fdc7be1 ship_layout/circulation_network.py
+# Source drawing: c443cb5f4ba8cbc4aeacd9b0bd53aa6ce3e36ee9c0b79f025512fd33ebac1bd5 (shiplab/gunnerus @ 16dec166, polarkonsult/GA Gunnerus Rev1.dxf, CC BY-NC 4.0; not stored here)

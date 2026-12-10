@@ -1,5 +1,7 @@
 # Retrodiction on a real vessel: R/V Gunnerus, 1-DECK forward block
 
+Two studies on one deck. `retrodiction-v1` placed whole rectangles and showed that the deck needs rooms that follow the hull. `retrodiction-v2` repeats it with rooms that do; see [the follow-up](#follow-up-retrodiction-v2-rooms-that-follow-the-hull).
+
 Study `retrodiction-v1`, run on 2026-12-10 on one Windows workstation (Python 3.12.6, 28 logical cores). Runs were sequential. Raw data: [results/retrodiction-v1](results/retrodiction-v1/). Code: [`ship_layout/retrodiction.py`](../../ship_layout/retrodiction.py) (study) and [`ship_layout/takeoff.py`](../../ship_layout/takeoff.py) (product takeoff). Code identity: [CODE_HASHES.txt](results/retrodiction-v1/CODE_HASHES.txt).
 
 ## Question
@@ -75,7 +77,7 @@ Each tolerance has 6 runs (2 budgets × 3 seeds). Hypervolume is normalised with
 ## Findings
 
 1. **The takeoff works on a real drawing.** Five rooms were detected from their labels with no outline drawn by hand. Three agree with the printed areas within 2.2%. The other two expose stale area texts in the drawing itself, which is a useful by-product for a designer.
-2. **Room shape, not search, limits this deck.** 9.2% of the envelope is lost to grid cells cut by the hull. Rectangles keeping 80% or more of each traced area (tolerance 0.20 or less) are proven impossible. The deck needs rooms that follow the hull. This is a concrete requirement on the engine: hull-clipped or polygonal rooms.
+2. **Room shape, not search, limits this deck.** 9.2% of the envelope is lost to grid cells cut by the hull. Rectangles keeping 80% or more of each traced area (tolerance 0.20 or less) are proven impossible. The deck needs rooms that follow the hull. This is a concrete requirement on the engine: hull-clipped or polygonal rooms. `retrodiction-v2` tests exactly that.
 3. **Once representable, it is fast.** Every one of the 24 runs at tolerance 0.25 or more found designs. Time to the first feasible design was 2.4–3.1 s, model building included.
 4. **At the tightest feasible program, the engine re-finds the built arrangement.** At tolerance 0.25, the per-run best design reaches IoU 0.73–0.745 in 5 of 6 runs, with the as-built room order and both as-built adjacencies. Four of those runs found the identical design. As the program shrinks, the search has more freedom and drifts away from the built arrangement. The median per-run best IoU falls to 0.34 at tolerance 0.40, while the number of designs doubles. Similarity to the as-built is not an objective, and when space is tight, the designers' arrangement is among the few that exist.
 5. **The real deck found an engine bug that synthetic benchmarks had not.** The exact packing phase judged a room rectangle by its first door. Gunnerus's corridor is broken up by stair feet and an alcove, so different doors of one rectangle face different corridor runs. The bug is fixed, and a regression test pins it; see the [changelog](../../CHANGELOG.md). The packing domains of all 60 difficulty-threshold instances were checked and are unchanged.
@@ -105,4 +107,81 @@ The deck, the settings and the metrics were fixed before run 1 and did not chang
 python -m ship_layout.retrodiction --cache <directory outside the repository> --out <output directory> --figure <local.png>
 ```
 
-It downloads the pinned drawing once (about 11 minutes in total, mostly search). `--quick` runs one 10 s smoke test. The figure, as-built next to the closest generated layout, stays local because of the drawing's license.
+Study v1 reproduces at commit `8fa93cd`; the current `ship_layout.retrodiction` runs v2. At that commit the command downloads the pinned drawing once and takes about 11 minutes, mostly search. `--quick` runs one 10 s smoke test. The figure, as-built next to the closest generated layout, stays local because of the drawing's license.
+
+## Follow-up: retrodiction-v2, rooms that follow the hull
+
+Study `retrodiction-v2`, run on 2026-12-11 on the same workstation, sequentially, at commit `391b0d9`. Raw data: [results/retrodiction-v2](results/retrodiction-v2/). Code identity: [CODE_HASHES.txt](results/retrodiction-v2/CODE_HASHES.txt).
+
+### What changed in the engine
+
+A room is still a grid rectangle, but it now keeps only the part that lies on free deck. Free deck is the deck outline minus fixed spaces and holes (`concept-project-v3`). Cells cut by the outline carry their exact free share. Area, connectivity, doors and adjacency are decided from those shares on the grid and then re-checked on the clipped polygons by an independent audit. Doors still need a full grid edge on the corridor. Each room has a maximum area and a minimum fill. Minimum fill is the least share of its rectangle that must remain after clipping; 1 means whole rectangles. [ARCHITECTURE.md](../ARCHITECTURE.md) describes the model, and `tests/test_hull.py` checks the grid decisions against a brute-force continuous computation.
+
+On this deck, the takeoff's usable area rises from 41.5 m² of whole cells to 45.70 m². Only 0.026 m² is lost to the grid, against 4.23 m² in v1.
+
+### Protocol
+
+The protocol was fixed in the code before the run.
+
+- **Deck, reading, settings and metrics.** As in v1. IoU now compares the clipped polygon of each room with its traced outline.
+- **Arms.** Minimum fill 1.0, 0.85, 0.7 and 0.55 for every room. 1.0 is the rectangle baseline. The traced rooms themselves fill 100%, 99%, 92% (master cabin with WC) and 65% (1-person cabin) of their bounding rectangles.
+- **Area tolerance.** {0, 0.05, 0.10, 0.20, 0.25}. Tolerance 0.25 is where v1 first became feasible.
+- **Runs.** Budgets of 10 and 30 s, seeds 11, 29 and 47, and the `robust` strategy with no learned guidance: 6 runs per cell and 120 runs in all (2,018 s of search).
+
+### Results
+
+Each cell gives the runs with designs, the best mean IoU over all of them, and, in brackets, the median of the per-run best. "Proven infeasible" has the meaning given in v1: CP-SAT proved the packing relaxation infeasible, in at most 0.24 s.
+
+| Minimum fill | Tol. 0 | 0.05 | 0.10 | 0.20 | 0.25 |
+|---|---|---|---|---|---|
+| 1.0 (rectangles) | proven infeasible | proven infeasible | proven infeasible | proven infeasible | 6/6 · 0.748 (0.745) |
+| 0.85 | proven infeasible | proven infeasible | proven infeasible | 6/6 · 0.839 (0.828) | 6/6 · 0.781 (0.765) |
+| 0.7 | proven infeasible | proven infeasible | proven infeasible | 6/6 · **0.878** (0.819) | 6/6 · 0.812 (0.812) |
+| 0.55 | proven infeasible | 6/6 · **0.939** (0.939) | 6/6 · 0.932 (0.932) | 6/6 · 0.870 (0.830) | 6/6 · 0.824 (0.824) |
+
+Every feasible run found its first design in 0.11–0.41 s, model building included. In 44 of the 54 feasible runs, the best-IoU design keeps both as-built adjacencies. The other 10 runs:
+
+- **Six runs at fill 0.55, tolerance 0.10.** The best design (IoU 0.932) keeps one adjacency. A design at IoU 0.929 in the same runs keeps both.
+- **Four runs that settled far from the built arrangement.** Their best IoU is 0.16–0.25 and they keep no adjacency. They are seed 11 at 10 s and 30 s (fill 0.55, tolerance 0.20), seed 11 at 10 s (fill 0.85, tolerance 0.20) and seed 47 at 10 s (fill 0.85, tolerance 0.25). This is why the medians in brackets can sit below the best values: similarity to the as-built is not an objective.
+
+**Closest design per arm** (the figure stays local, as in v1):
+
+| Minimum fill | Tolerance | Run | Mean IoU | Dry lab | Data room | Master cabin | 1-person cabin | Centroid shift | Both adjacencies |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.0 | 0.25 | 30 s, seed 47 | 0.748 | 0.78 | 0.79 | 0.75 | 0.68 | 0.30 m | yes |
+| 0.85 | 0.20 | 10 s, seed 47 | 0.839 | 0.81 | 0.95 | 0.79 | 0.80 | 0.21 m | yes |
+| 0.7 | 0.20 | 10 s, seed 11 | 0.878 | 0.81 | 0.95 | 0.87 | 0.88 | 0.12 m | yes |
+| 0.55 | 0.05 | 10 s, seed 11 | **0.939** | 0.96 | 0.93 | 0.91 | 0.95 | 0.07 m | yes |
+
+At fill 0.55, all six runs found that design. In it the 1-person cabin fills 68% of its rectangle and the master cabin 65%, both clipped by the hull. Room area is 43.8 m², against 35.7 m² in the rectangle baseline.
+
+### Findings
+
+1. **The v1 result replicates.** With whole rectangles (fill 1.0), tolerance 0.20 or less is again proven impossible. Tolerance 0.25 is again the first feasible level, and the closest design is again IoU ≈ 0.75 with both adjacencies kept.
+2. **Following the hull closes most of the gap.** At fill 0.55, rooms keeping 95% of their traced area are feasible, against 75% with rectangles. The engine then re-finds the built arrangement at IoU 0.939: every room is at 0.91 or more, centroids move by 7 cm on average, and both adjacencies are kept.
+3. **The fill limit must admit the built shapes.** Fills 0.85 and 0.7 still need tolerance 0.20. Both exclude the 1-person cabin's built shape, which fills 65% of its rectangle, so the room must give up area to become more rectangular. Fill 0.55 admits it, and the required tolerance drops from 0.20 to 0.05. The takeoff report predicts this: it warns for every room whose built fill is below the chosen minimum.
+4. **Exact programs are still out of reach.** Tolerance 0 is proven infeasible in every arm. There the program fills 99.3% of the usable area, leaving 0.34 m² of slack. That this slack is too little for grid-aligned partitions to reproduce partitions off the 0.25 m grid is a hypothesis; the study did not test it.
+5. **Hull-clipped search costs nothing.** First designs arrive in under 0.5 s, faster than v1's 2.4–3.1 s.
+
+### Integrity notes
+
+- **Single run.** The full study was run once and is reported as run.
+- **Smoke test.** Before the full run, one smoke test checked the pipeline: tolerance 0, fills 1.0 and 0.7, 10 s, seed 11. Both cells were proven infeasible. The protocol did not change after it.
+- **Engine changes made on this deck before the study.** This deck exposed that the takeoff's working region (the traced bounds plus one cell) is not the hull outline. The engine was therefore generalised to clip rooms by fixed spaces as well as by the outline, and that change is tested on synthetic decks. Two other attempts on this deck were reverted before the study and never run as it, because they broke corridor snapping: rebuilding the deck from the traced envelope, and a two-pass grid origin.
+- **Activity during the run.** The study process loaded its code at start. While it ran, only the browser front end and `design_intelligence.py` changed; the study does not use the latter. One short TypeScript type check ran concurrently. Feasibility verdicts are proofs and do not depend on timing. At fill 0.55 and tolerance 0.05, every run kept exactly one design, found at 0.11–0.12 s.
+
+### Limitations
+
+All v1 limitations apply except the rectangle-versus-curve gap in IoU, which v2 removes. In addition:
+
+- Minimum fill is one value for all rooms in each arm. A designer would set it per room; the product allows that.
+- A low minimum fill admits rooms that are hard to furnish. The model has no furniture or usability check; 0.55 is acceptable here only because the built cabins are that shape.
+- Doors still need a full grid edge on the corridor. On a curved corridor wall this is a restriction.
+
+### Reproduce
+
+```bat
+python -m ship_layout.retrodiction --cache <directory outside the repository> --out <output directory> --figure <local.png>
+```
+
+About 35 minutes, mostly search. `--quick` runs tolerance 0 with fills 1.0 and 0.7 at 10 s, seed 11.
