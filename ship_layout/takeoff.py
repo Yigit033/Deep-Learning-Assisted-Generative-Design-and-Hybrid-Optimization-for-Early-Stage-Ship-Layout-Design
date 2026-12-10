@@ -18,17 +18,18 @@ source linework. Each side sits at the median first hit, so a door opening,
 which only some rays pass through, does not move a wall. A proposal reports
 its per-side ray support and the source lines it rests on; it never decides.
 
-``build_project`` converts an accepted takeoff into a concept-project-v2 that
+``build_project`` converts an accepted takeoff into a concept-project-v3 that
 the solver accepts, and reports every approximation on the way: corridor
 snapping to the grid, wall strips absorbed into the design envelope, traced
-versus printed areas, and the grid area lost at curved hull lines. What the
-solver produces from it is a re-planning study of the traced rooms inside
-the traced envelope, not an approved arrangement.
+versus printed areas, and grid area lost on the way. Rooms follow the deck:
+a room is a grid rectangle clipped by the deck outline and the reserved
+space, so rooms along a curved hull or a slanted wall keep that space. What the solver produces from it is a re-planning study of
+the traced rooms inside the traced envelope, not an approved arrangement.
 """
 import re
 from math import ceil, floor, hypot, isfinite
 
-from .engineering import RULE_VERSION
+from .engineering import HULL_RULE_VERSION
 from .metric_geometry import polygon
 
 SCHEMA = "deck-takeoff-v1"
@@ -37,6 +38,7 @@ OVERLAP_M2 = 0.01    # traced shapes may touch, not overlap
 MAX_ROOMS = 32       # engine capacity (expanded projects)
 MAX_CELLS = 6000
 MAX_SHAPES = 16
+CUT_SHAPES = 4       # of those, rectangles larger than the area slack allows, for rooms the hull cuts
 # Grid sizes whose multiples are exact in binary floating point. With a grid
 # such as 0.15 m the solver's cell arithmetic and the validator's continuous
 # geometry differ by ~1e-16 m and the audit rightly stops the run.
@@ -50,15 +52,18 @@ SETTINGS = {
     "min_door_m": 0.7,            # room wall run that must face the corridor
     "corridor_min_width_m": 0.8,  # declared clear corridor width
     "area_tolerance": 0.0,        # program area = traced area x (1 - tolerance)
-    "area_slack": 0.3,            # allowed rectangle area above the program area
-    "max_aspect": 3.0,            # longest / shortest room side
+    "area_slack": 0.3,            # allowed room area above the program area
+    "max_aspect": 3.0,            # longest / shortest side of a room's rectangle
     "max_corridor_path_m": 100.0, # corridor walk from an access point to a door
+    "min_fill": 0.7,              # least share of a room's rectangle on the deck (1 = whole rectangles)
 }
+# Saved takeoffs from before rooms followed the hull have no min_fill.
+OPTIONAL_SETTINGS = ("min_fill",)
 SETTING_RANGES = {
     "delta_m": (0.0625, 1.0), "wall_gap_m": (0.0, 1.0), "min_side_m": (0.3, 20.0),
     "min_door_m": (0.1, 5.0), "corridor_min_width_m": (0.3, 10.0),
     "area_tolerance": (0.0, 0.5), "area_slack": (0.0, 2.0), "max_aspect": (1.0, 10.0),
-    "max_corridor_path_m": (1.0, 10000.0),
+    "max_corridor_path_m": (1.0, 10000.0), "min_fill": (0.3, 1.0),
 }
 
 
@@ -115,8 +120,9 @@ def validate(takeoff):
     if not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{64}", sha):
         raise ValueError("source_sha256 must be the reviewed drawing's SHA-256")
     s = takeoff["settings"]
-    if not isinstance(s, dict) or set(s) != set(SETTINGS):
+    if not isinstance(s, dict) or not set(SETTINGS) - set(OPTIONAL_SETTINGS) <= set(s) <= set(SETTINGS):
         raise ValueError("settings need exactly: " + ", ".join(SETTINGS))
+    s = {**{k: SETTINGS[k] for k in OPTIONAL_SETTINGS}, **s}
     settings = {k: _number(s[k], k, *SETTING_RANGES[k]) for k in SETTINGS}
     if settings["delta_m"] not in GRIDS:
         raise ValueError("delta_m must be one of " + ", ".join(f"{g:g}" for g in GRIDS) + " m")
@@ -446,23 +452,54 @@ def _snap_rect(rect, delta, boundary):
     return None
 
 
-def _shapes(cells, smin, wmax, hmax, slack, aspect, target):
-    """Allowed grid rectangles for one room, closest to the as-built proportions first."""
-    top = max(cells, ceil(cells * (1 + slack) - 1e-9))
-    out = []
+def _slanted(g):
+    """Length of an area's outline that is neither horizontal nor vertical."""
+    total = 0.0
+    for ring in [r for q in _parts(g) for r in (q.exterior, *q.interiors)]:
+        pts = list(ring.coords)
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            if abs(x1 - x0) > 1e-9 and abs(y1 - y0) > 1e-9:
+                total += hypot(x1 - x0, y1 - y0)
+    return total
+
+
+def _shapes(cells, smin, wmax, hmax, slack, aspect, target, fill=1.0, cut_places=0):
+    """Allowed grid rectangles for one room.
+
+    Whole rectangles hold at most ``cells * (1 + slack)``; the smallest come
+    first, closest to the as-built proportions. A room that follows a curved
+    or slanted deck outline may use a larger rectangle, by up to 1 / fill,
+    because the outline cuts it. ``cut_places`` of the places go to such
+    rectangles, spread evenly over their area range, so a room can reach the
+    hull however much the curve takes away.
+    """
+    whole_top = max(cells, ceil(cells * (1 + slack) - 1e-9))
+    top = max(whole_top, floor(cells * (1 + slack) / fill + 1e-9)) if cut_places else whole_top
+    tw, th = target
+    whole, cut = [], []
     for w in range(smin, wmax + 1):
         for h in range(smin, hmax + 1):
             a = w * h
             if a < cells or a > top or max(w, h) > aspect * min(w, h) + 1e-9:
                 continue
-            tw, th = target
-            out.append((a, abs(w / h - tw / th) if th else 0.0, (w, h)))
-    out.sort()
-    return [s for _, _, s in out[:MAX_SHAPES]]
+            row = (a, abs(w / h - tw / th) if th else 0.0, (w, h))
+            (whole if a <= whole_top else cut).append(row)
+    whole.sort()
+    picked, rest = [], []
+    lo, span = whole_top + 1, max(1, top - whole_top)
+    for i in range(cut_places if cut else 0):
+        group = sorted((r for r in cut if lo + span * i / cut_places <= r[0] < lo + span * (i + 1) / cut_places),
+                       key=lambda r: (r[1], r[0]))
+        picked += group[:1]
+        rest += group[1:]
+    n_whole = min(len(whole), MAX_SHAPES - len(picked))
+    out = whole[:n_whole] + picked
+    out += sorted(rest, key=lambda r: (r[1], r[0]))[:MAX_SHAPES - len(out)]
+    return [s for _, _, s in sorted(out)]
 
 
 def build_project(takeoff, review=None):
-    """Convert a takeoff into a concept-project-v2 plus an approximation report.
+    """Convert a takeoff into a concept-project-v3 plus an approximation report.
 
     ``review`` (the server's GAP review snapshot) is optional. When given,
     its drawing hash must match, and the report counts how many traced
@@ -470,7 +507,7 @@ def build_project(takeoff, review=None):
     """
     from shapely import difference, intersection, union_all
     from shapely.geometry import box, Point
-    from .concept_project import NETWORK_VERSION, compile_project
+    from .concept_project import HULL_VERSION, compile_project
 
     t = validate(takeoff)
     if review is not None and review.get("sha256") != t["sha256"]:
@@ -570,6 +607,10 @@ def build_project(takeoff, review=None):
     envelope = difference(intersection(closed, boundary), circulation)
     if fixed_union is not None:
         envelope = difference(envelope, fixed_union)
+    # Everything else in the working region is reserved: fixed spaces, the
+    # hull lining and the rest of the ship. Rooms follow the deck (they are
+    # clipped by the outline and by reserved space), so they keep the traced
+    # envelope's curved and slanted edges.
     reserved = difference(difference(boundary, circulation), envelope)
     exclusions = [_shell(p) for p in _parts(reserved)]
     absorbed = max(0.0, envelope.area - rooms_union.area)
@@ -614,6 +655,10 @@ def build_project(takeoff, review=None):
     ex0, ey0, ex1, ey1 = envelope.bounds
     wmax, hmax = int(round((ex1 - ex0) / delta)), int(round((ey1 - ey0) / delta))
     smin = max(1, ceil(st["min_side_m"] / delta - 1e-9))
+    fill = st["min_fill"]
+    # Larger rectangles that the deck cuts only help along curved or slanted
+    # edges of the envelope; a rectilinear one keeps every place for whole ones.
+    cut_places = CUT_SHAPES if fill < 1 and _slanted(envelope) > 1e-6 else 0
     rooms, rules, room_rows, shapes_by_id = [], {}, [], {}
     for rid, members in groups.items():
         g = union_all([m["m"] for m in members])
@@ -625,22 +670,32 @@ def build_project(takeoff, review=None):
         mrr = g.minimum_rotated_rectangle
         xs = sorted(hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(mrr.exterior.coords, mrr.exterior.coords[1:]))
         target = (max(xs[-1], 1e-9), max(xs[0], 1e-9))
-        shapes = _shapes(cells, smin, wmax, hmax, st["area_slack"], st["max_aspect"], target)
+        shapes = _shapes(cells, smin, wmax, hmax, st["area_slack"], st["max_aspect"], target, fill, cut_places)
         if not shapes:
             raise ValueError(f"room {rid!r} ({program:.2f} m2) has no rectangle with sides >= "
                              f"{st['min_side_m']} m, aspect <= {st['max_aspect']} and area slack "
                              f"{st['area_slack']:.0%} that fits the envelope")
         printed = [m["printed"] for m in members if m["printed"] is not None]
-        rooms.append({"id": rid, "min_area_m2": program,
+        # The maximum keeps a room within the slack of its program whether or
+        # not the hull cuts its rectangle. It is at least the smallest whole
+        # rectangle, which the engine's cell rounding may already exceed.
+        top = round(max(program * (1 + st["area_slack"]), min(w * h for w, h in shapes) * delta ** 2), 4)
+        rooms.append({"id": rid, "min_area_m2": program, "max_area_m2": top,
                       "shapes_m": [[w * delta, h * delta] for w, h in shapes]})
         rules[rid] = {"zone": None, "min_side_m": smin * delta, "min_contact_m": st["min_door_m"],
-                      "max_corridor_path_m": st["max_corridor_path_m"]}
+                      "max_corridor_path_m": st["max_corridor_path_m"], "min_fill": fill}
+        bx = g.bounds
+        built_fill = area / max((bx[2] - bx[0]) * (bx[3] - bx[1]), 1e-12)
+        if built_fill < fill - 1e-9:
+            warnings.append(f"room {rid!r} as built fills {built_fill:.0%} of its bounding rectangle; "
+                            f"with min_fill {fill:.0%} it must be more rectangular than built")
         shapes_by_id[rid] = g
         room_rows.append({
             "id": rid, "name": members[0]["name"], "merged": [m["id"] for m in members[1:]],
             "traced_area_m2": round(area, 3),
             "printed_area_m2": round(sum(printed), 3) if len(printed) == len(members) else None,
-            "program_min_area_m2": program, "allowed_shapes": len(shapes),
+            "program_min_area_m2": program, "program_max_area_m2": top, "allowed_shapes": len(shapes),
+            "as_built_fill": round(built_fill, 4),
             "as_built_m": _shell(g if g.geom_type == "Polygon" else g.convex_hull),
             "as_built_centroid_m": [round(g.centroid.x, 4), round(g.centroid.y, 4)],
         })
@@ -659,7 +714,7 @@ def build_project(takeoff, review=None):
 
     slug = re.sub(r"[^a-z0-9]+", "-", t["deck"].lower()).strip("-") or "deck"
     project = {
-        "version": NETWORK_VERSION,
+        "version": HULL_VERSION,
         "design": {
             "id": f"takeoff-{t['sha256'][:8]}-{slug}"[:60], "source_kind": "declared_concept_design",
             "units": "m", "delta_m": delta, "boundary": _shell(boundary),
@@ -667,7 +722,7 @@ def build_project(takeoff, review=None):
             "access_points_m": access, "rooms": rooms, "relations": relations,
             "required": [], "forbidden": [],
         },
-        "requirements": {"rule_version": RULE_VERSION, "basis": "declared_project_requirements",
+        "requirements": {"rule_version": HULL_RULE_VERSION, "basis": "declared_project_requirements",
                          "corridor_min_width_m": st["corridor_min_width_m"], "zones": {}, "rooms": rules},
         "corridor_segments": [_shell(g) for g in segments],
     }
@@ -675,17 +730,16 @@ def build_project(takeoff, review=None):
         c = compile_project(project)
     except ValueError as e:
         if "exceed grid capacity" in str(e):
-            # Explain it in the designer's terms: traced rooms use space
-            # (curved lining, slanted walls, cut grid cells) that whole
-            # rectangular rooms on this grid cannot.
+            # Explain it in the designer's terms: rooms cannot use grid cells
+            # the corridor cuts, or cut cells split in several pieces.
             from .metric_bridge import compile_design
-            _, mapping = compile_design(project["design"], expanded=True)
+            _, mapping = compile_design(project["design"], expanded=True, hull=True)
             usable = mapping["available_grid_area_m2"]
             traced = sum(r["traced_area_m2"] for r in room_rows)
             need = max(0.0, 1 - usable / traced) if traced else 0.0
             raise ValueError(
-                f"the traced rooms ({traced:.1f} m2) do not fit the {usable:.1f} m2 of whole grid cells in the "
-                f"envelope ({envelope.area:.1f} m2): rectangular rooms cannot use curved or slanted space. "
+                f"the traced rooms ({traced:.1f} m2) do not fit the {usable:.1f} m2 of the envelope "
+                f"({envelope.area:.1f} m2) that rooms can use on this grid. "
                 f"Set area_tolerance to at least {ceil(need * 100 + 0.5) / 100:.2f}, use a finer grid, or "
                 f"trace fewer rooms") from None
         raise ValueError(f"derived project rejected by the engine: {e}") from None
@@ -721,13 +775,12 @@ def build_project(takeoff, review=None):
 
     m = c.mapping
     program_area = sum(r["min_area_m2"] for r in rooms)
-    fill = program_area / m["available_grid_area_m2"] if m["available_grid_area_m2"] else float("inf")
-    if fill > 0.92:
-        warnings.append(f"program fills {fill:.0%} of the usable grid area; expect few or no feasible layouts "
+    occupancy = program_area / m["available_grid_area_m2"] if m["available_grid_area_m2"] else float("inf")
+    if occupancy > 0.92:
+        warnings.append(f"program fills {occupancy:.0%} of the usable grid area; expect few or no feasible layouts "
                         "(raise area_tolerance or use a finer grid)")
     if m["discarded_usable_area_m2"] > 0.1 * max(envelope.area, 1e-9):
-        warnings.append("more than 10% of the envelope is lost to grid cells cut by curved or skewed lines; "
-                        "a finer grid keeps more of it")
+        warnings.append("more than 10% of the envelope is lost to the grid; a finer grid keeps more of it")
     report = {
         "schema": REPORT_SCHEMA, "source_sha256": t["sha256"], "deck": t["deck"],
         "scale": {"meters_per_unit": k, "basis": t["scale_basis"], "printed_area_check": scale_check},
@@ -739,7 +792,8 @@ def build_project(takeoff, review=None):
                      "usable_grid": round(m["available_grid_area_m2"], 3),
                      "lost_to_grid": round(m["discarded_usable_area_m2"], 3),
                      "program_minimum": round(program_area, 3)},
-        "program_fill_ratio": round(fill, 4),
+        "program_fill_ratio": round(occupancy, 4),
+        "room_geometry": {"kind": "hull_clipped", "min_fill": fill, "cut_cells": m["hull_cut_cells"]},
         "corridors": corridor_rows, "access": access_rows, "rooms": room_rows,
         "relations_from_as_built": len(relations), "source_vertex_check": vertex_check,
         "warnings": warnings, "settings": st,

@@ -156,6 +156,58 @@ class TakeoffTests(unittest.TestCase):
         self.assertGreater(len(archive), 0)
         self.assertEqual(len(result["designs"]), len(archive))
 
+    def test_project_lets_rooms_follow_the_deck(self):
+        t = takeoff_from(self.review)
+        out = build_project(t, review=self.review)
+        project, rep = out["project"], out["report"]
+        self.assertEqual(project["version"], "concept-project-v3")
+        self.assertEqual(project["requirements"]["rule_version"], "metric-engineering-v2")
+        self.assertTrue(all(r["min_fill"] == SETTINGS["min_fill"] for r in project["requirements"]["rooms"].values()))
+        for r in project["design"]["rooms"]:
+            self.assertGreaterEqual(r["max_area_m2"], r["min_area_m2"])
+        self.assertEqual(rep["room_geometry"]["kind"], "hull_clipped")
+        # A takeoff saved before min_fill existed still builds, with the default.
+        old = copy.deepcopy(t)
+        del old["settings"]["min_fill"]
+        self.assertEqual(canonical_hash(build_project(old, review=self.review)), canonical_hash(out))
+        bad = copy.deepcopy(t)
+        bad["settings"]["min_fill"] = 0.1
+        with self.assertRaisesRegex(ValueError, "min_fill"):
+            build_project(bad)
+
+    def test_room_against_a_raked_hull_needs_to_follow_it(self):
+        """A trapezoidal cabin traced against the raked bow fits no whole rectangle."""
+        import ezdxf
+        from ship_layout.concept_project import generate
+        from ship_layout.gap_review import review as run_review
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "bow.dxf"
+            make_deck(path)
+            d = ezdxf.readfile(path)
+            d.modelspace().add_line((17000, 4600), (17000, 8000), dxfattribs={"layer": "WALL"})
+            d.modelspace().add_line((20000, 4600), (23400, 4600), dxfattribs={"layer": "WALL"})
+            d.saveas(path)
+            r = run_review(path)
+        p = propose_room(r, [19000, 5500], meters_per_unit=0.001, layers=["WALL", "HULL"])
+        results = {}
+        # 10%: snapping the corridor outward takes 0.15 m off the bow cabin too.
+        for fill in (1.0, 0.7):
+            t = takeoff_from(r, settings={"min_fill": fill, "area_tolerance": 0.10})
+            t["rooms"].append({"id": "Bow", "name": "Bow cabin", "polygon": p["polygon"],
+                               "printed_area_m2": None, "part_of": None})
+            out = build_project(t, review=r)
+            bow = next(x for x in out["report"]["rooms"] if x["id"] == "Bow")
+            self.assertLess(bow["as_built_fill"], 0.8)
+            _, archive, result = generate(out["project"], 8, 3, strategy="robust")
+            results[fill] = result
+        self.assertEqual(results[1.0]["status"], "NO_FEASIBLE_FOUND_WITHIN_BUDGET")
+        self.assertEqual(results[1.0]["phases"][0]["status"], "INFEASIBLE")
+        self.assertEqual(results[0.7]["status"], "FEASIBLE_ALTERNATIVES")
+        for d in results[0.7]["designs"]:
+            row = next(x for x in d["audit"]["rooms"] if x["room_id"] == "Bow")
+            self.assertLess(row["fill"], 1.0)
+            self.assertGreaterEqual(row["fill"] + 1e-7, 0.7)
+
     def test_build_is_deterministic(self):
         t = takeoff_from(self.review)
         a, b = build_project(t, review=self.review), build_project(copy.deepcopy(t), review=self.review)
