@@ -1,0 +1,857 @@
+{
+ "checkpoint_hashes": {
+  "graph.pt": "164eb042331ed8871016cce1aa9765a1f643dc5fcb825e0f97d4e3108947ba10",
+  "no_edges.pt": "133d813d0e0e1d9acd5a94db722c6b2207c8adf7468f8fc6480188555dcb8a60",
+  "pairwise.json": "73b572568acd07600b93e888559c17f40e185fa6aa1cbb4f581b973ef518ebe0",
+  "tabular.pt": "4ce7f7ccd25b6dec8153c82d176b91f2d046627cd03cb4d273862d9079d46e41"
+ },
+ "fills": [
+  0.7,
+  0.8,
+  0.9,
+  0.95,
+  1.0
+ ],
+ "instances": {
+  "0-free-0.7": {
+   "fill": 0.7,
+   "grid_cells": 960,
+   "mode": "free",
+   "occupancy": 0.5974395448079659,
+   "project_sha256": "bc307ee1b679ede9325b39093aa87dbfe7e91a8f573decad42b6fc998252e702",
+   "rooms": 10,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    141,
+    300
+   ]
+  },
+  "0-free-0.8": {
+   "fill": 0.8,
+   "grid_cells": 960,
+   "mode": "free",
+   "occupancy": 0.6970128022759602,
+   "project_sha256": "a3cdac56d73cec5deeac748c9367a23b1b859cf93850770295843649c747b3f6",
+   "rooms": 10,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    175,
+    284
+   ]
+  },
+  "0-free-0.9": {
+   "fill": 0.9,
+   "grid_cells": 960,
+   "mode": "free",
+   "occupancy": 0.7766714082503556,
+   "project_sha256": "99f9cad19f63f86b557d107234eb849d3d524c299f356dc0323a4877505cbb7c",
+   "rooms": 13,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    203,
+    264
+   ]
+  },
+  "0-free-0.95": {
+   "fill": 0.95,
+   "grid_cells": 960,
+   "mode": "free",
+   "occupancy": 0.8165007112375533,
+   "project_sha256": "1e3b327827653bf29fd49746e9c8ea904d2002161b25292700cb6b9312f7a20f",
+   "rooms": 14,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    238,
+    254
+   ]
+  },
+  "0-free-1.0": {
+   "fill": 1.0,
+   "grid_cells": 960,
+   "mode": "free",
+   "occupancy": 0.8762446657183499,
+   "project_sha256": "62586bf0f6c7ea97c8b98d0a17adff666e6d3a1c65ff573711ea0229bdd84528",
+   "rooms": 16,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    275,
+    248
+   ]
+  },
+  "0-zoned-0.7": {
+   "fill": 0.7,
+   "grid_cells": 960,
+   "mode": "zoned",
+   "occupancy": 0.5974395448079659,
+   "project_sha256": "220409bf6e230a7b3393df067bac39aea8d2fe35f0e7c8ad7056b1eeb0c1b74f",
+   "rooms": 9,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    127,
+    300
+   ]
+  },
+  "0-zoned-0.8": {
+   "fill": 0.8,
+   "grid_cells": 960,
+   "mode": "zoned",
+   "occupancy": 0.6970128022759602,
+   "project_sha256": "74a83bc474734fc874b980bd45f15c66c5caa2c87d6e2aaa0b57c8e685962c0a",
+   "rooms": 11,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    175,
+    284
+   ]
+  },
+  "0-zoned-0.9": {
+   "fill": 0.9,
+   "grid_cells": 960,
+   "mode": "zoned",
+   "occupancy": 0.7766714082503556,
+   "project_sha256": "c3cb1db297cb967815af90c6b5c9376e5ccfe4c5339a9f601159760f70d75e8f",
+   "rooms": 12,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    187,
+    264
+   ]
+  },
+  "0-zoned-0.95": {
+   "fill": 0.95,
+   "grid_cells": 960,
+   "mode": "zoned",
+   "occupancy": 0.8165007112375533,
+   "project_sha256": "d2b9554219c6639bb535539f6bbb5d4a4a7fabff06f4b10304f889f8b1cb9e1e",
+   "rooms": 12,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    201,
+    254
+   ]
+  },
+  "0-zoned-1.0": {
+   "fill": 1.0,
+   "grid_cells": 960,
+   "mode": "zoned",
+   "occupancy": 0.8762446657183499,
+   "project_sha256": "3ffc76f66e5962c8df5de896fd5ddda36913c93a9471306e85423224a201eedd",
+   "rooms": 13,
+   "root": [
+    24,
+    10,
+    [
+     10
+    ]
+   ],
+   "witness_objectives": [
+    227,
+    248
+   ]
+  },
+  "1-free-0.7": {
+   "fill": 0.7,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.6063522617901829,
+   "project_sha256": "2dbf053f7fc287624bcc0e79fd05de2a245f841da831495af26ccc94cd40a27f",
+   "rooms": 12,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    150,
+    580
+   ]
+  },
+  "1-free-0.8": {
+   "fill": 0.8,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.6929740134744947,
+   "project_sha256": "b04d4ccaa9b75a869e682ac6d0797dbc2a980a248efe73653fdf4a7ae9e5b24a",
+   "rooms": 12,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    173,
+    512
+   ]
+  },
+  "1-free-0.9": {
+   "fill": 0.9,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.7969201154956689,
+   "project_sha256": "df618262a2c71deb21624cea4c74f7af4655da2f61d165bb1b27163a02455fca",
+   "rooms": 16,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    235,
+    448
+   ]
+  },
+  "1-free-0.95": {
+   "fill": 0.95,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.848893166506256,
+   "project_sha256": "74e02fcec18cee66632ab88f7e21188dd21005a8f1b318b9ff6a4dde22f81dc2",
+   "rooms": 15,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    230,
+    416
+   ]
+  },
+  "1-free-1.0": {
+   "fill": 1.0,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.9008662175168431,
+   "project_sha256": "126b5896a3a70e6fcd9bae9589051a61fbc1b2bff1d149989943431e6cdb729b",
+   "rooms": 16,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    236,
+    384
+   ]
+  },
+  "1-zoned-0.7": {
+   "fill": 0.7,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.6063522617901829,
+   "project_sha256": "ba99a6657d19189a32922a2d5f9202ab2a28e692250a59a90c1d562cc9f04440",
+   "rooms": 12,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    143,
+    580
+   ]
+  },
+  "1-zoned-0.8": {
+   "fill": 0.8,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.6929740134744947,
+   "project_sha256": "2c269f08b94ccc83f9e6acd654eb0f82e7f9190d51f5775052904e5c6be2cebe",
+   "rooms": 12,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    166,
+    512
+   ]
+  },
+  "1-zoned-0.9": {
+   "fill": 0.9,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.7969201154956689,
+   "project_sha256": "b8cb594d6590b25957e7ec149398de1f3693b8523333f580a94a1700af69f0c2",
+   "rooms": 14,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    202,
+    448
+   ]
+  },
+  "1-zoned-0.95": {
+   "fill": 0.95,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.848893166506256,
+   "project_sha256": "bf765b5b2492036ac3ea63ab4fb15a9dce1335718b1dbc92f1bd9c21bbedf301",
+   "rooms": 15,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    226,
+    416
+   ]
+  },
+  "1-zoned-1.0": {
+   "fill": 1.0,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.9008662175168431,
+   "project_sha256": "64c8b1f3a49a45b42d25ee38fc09807d39708139bf910c1042f9ec2c8f145d76",
+   "rooms": 17,
+   "root": [
+    30,
+    12,
+    [
+     9,
+     20
+    ]
+   ],
+   "witness_objectives": [
+    270,
+    384
+   ]
+  },
+  "2-free-0.7": {
+   "fill": 0.7,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.5884652981427175,
+   "project_sha256": "794dbc06cbf45ce6989829d80d4b04b38366f49a253c58ea40bb9a5e26c06ecd",
+   "rooms": 12,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    176,
+    586
+   ]
+  },
+  "2-free-0.8": {
+   "fill": 0.8,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.6842619745845552,
+   "project_sha256": "b129cb8a2f8121d0ba3226b011befa85df212359285653774bdea036e39bd2e1",
+   "rooms": 16,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    244,
+    524
+   ]
+  },
+  "2-free-0.9": {
+   "fill": 0.9,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.7663734115347018,
+   "project_sha256": "45e8585af4375f4bef9a8f576591e06c7ed65a48b2456995b3aefb3d92122854",
+   "rooms": 19,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    294,
+    476
+   ]
+  },
+  "2-free-0.95": {
+   "fill": 0.95,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.8074291300097751,
+   "project_sha256": "37c59867e0b63f7adb8dbaa7da220ff5c673caa0d5873aab4ebfe04fafd6cd09",
+   "rooms": 19,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    334,
+    452
+   ]
+  },
+  "2-free-1.0": {
+   "fill": 1.0,
+   "grid_cells": 1440,
+   "mode": "free",
+   "occupancy": 0.8758553274682307,
+   "project_sha256": "c334daf3be920d0b05804cd638ec5b69796d732151e1ca44652802e3f3fcdec6",
+   "rooms": 19,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    337,
+    400
+   ]
+  },
+  "2-zoned-0.7": {
+   "fill": 0.7,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.5884652981427175,
+   "project_sha256": "cdb606da6fe86d136fa083706213b7308de58a0c87c2dd672595e6fdd142bbe4",
+   "rooms": 13,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    183,
+    586
+   ]
+  },
+  "2-zoned-0.8": {
+   "fill": 0.8,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.6842619745845552,
+   "project_sha256": "71419e3c33d9419ecbb3e4c40c22ffe941708bee05db187ee722d700609b3fb6",
+   "rooms": 16,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    261,
+    524
+   ]
+  },
+  "2-zoned-0.9": {
+   "fill": 0.9,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.7663734115347018,
+   "project_sha256": "6c220e1237d4e003c36c4a8ed38dc3d12efa94754ad8e0ec9eda21c8246582ce",
+   "rooms": 18,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    324,
+    476
+   ]
+  },
+  "2-zoned-0.95": {
+   "fill": 0.95,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.8074291300097751,
+   "project_sha256": "6a778f5439211feabbc7ec68356ac6eeb3c0f1736582762199cdc79c4c0fe7e4",
+   "rooms": 18,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    313,
+    452
+   ]
+  },
+  "2-zoned-1.0": {
+   "fill": 1.0,
+   "grid_cells": 1440,
+   "mode": "zoned",
+   "occupancy": 0.8758553274682307,
+   "project_sha256": "d17bd5d6f4200b3c4713a9b254f0740e8fbb5a9126dbccff7d44d0ff1dc707d4",
+   "rooms": 22,
+   "root": [
+    36,
+    10,
+    [
+     12,
+     25
+    ]
+   ],
+   "witness_objectives": [
+    364,
+    400
+   ]
+  },
+  "3-free-0.7": {
+   "fill": 0.7,
+   "grid_cells": 2352,
+   "mode": "free",
+   "occupancy": 0.6275370268787712,
+   "project_sha256": "ae21eb84f3b2b414188b207ad819542906f9717af6b5b3911a895179dc6ca763",
+   "rooms": 17,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    259,
+    832
+   ]
+  },
+  "3-free-0.8": {
+   "fill": 0.8,
+   "grid_cells": 2352,
+   "mode": "free",
+   "occupancy": 0.712013165112452,
+   "project_sha256": "97f2f3734eb8f1b37eee5b4ebb997de3b233ba5460c755a792b078a38fec91c2",
+   "rooms": 20,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    315,
+    756
+   ]
+  },
+  "3-free-0.9": {
+   "fill": 0.9,
+   "grid_cells": 2352,
+   "mode": "free",
+   "occupancy": 0.8085573230938015,
+   "project_sha256": "688a2e54fce9376acf80799c46660f10755bb971682bb27271b7f50a91adcfde",
+   "rooms": 21,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    354,
+    632
+   ]
+  },
+  "3-free-0.95": {
+   "fill": 0.95,
+   "grid_cells": 2352,
+   "mode": "free",
+   "occupancy": 0.8447613823368074,
+   "project_sha256": "a8a84b8f2de02696337ac4024b0569537adae8515a9155dcc28a2e8e87b5200d",
+   "rooms": 22,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    372,
+    592
+   ]
+  },
+  "3-free-1.0": {
+   "fill": 1.0,
+   "grid_cells": 2352,
+   "mode": "free",
+   "occupancy": 0.9171695008228196,
+   "project_sha256": "93c654f76e108d0e69adef659d3a556efd5c111b4b8a89c9b79eb76784cc181a",
+   "rooms": 24,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    469,
+    512
+   ]
+  },
+  "3-zoned-0.7": {
+   "fill": 0.7,
+   "grid_cells": 2352,
+   "mode": "zoned",
+   "occupancy": 0.6275370268787712,
+   "project_sha256": "da1171fb89d2d9c5b23bd04785edd1d634d786c14894116083ef27f7a79f1d2a",
+   "rooms": 17,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    273,
+    832
+   ]
+  },
+  "3-zoned-0.8": {
+   "fill": 0.8,
+   "grid_cells": 2352,
+   "mode": "zoned",
+   "occupancy": 0.712013165112452,
+   "project_sha256": "ed162e54fc7aec1ea8bfaf8fc3b2ae16a64fb36c169c478034bbe2c941acbc53",
+   "rooms": 19,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    324,
+    756
+   ]
+  },
+  "3-zoned-0.9": {
+   "fill": 0.9,
+   "grid_cells": 2352,
+   "mode": "zoned",
+   "occupancy": 0.8085573230938015,
+   "project_sha256": "f6dda2e27016ff60397c0e3ff1600ad7f0a53fd5831208546a247cd3eb97b6fa",
+   "rooms": 19,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    348,
+    632
+   ]
+  },
+  "3-zoned-0.95": {
+   "fill": 0.95,
+   "grid_cells": 2352,
+   "mode": "zoned",
+   "occupancy": 0.8447613823368074,
+   "project_sha256": "0add83dd102caadc8382c6acbfe97f1725f24e551d70012538e96e44f788fc08",
+   "rooms": 23,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    392,
+    592
+   ]
+  },
+  "3-zoned-1.0": {
+   "fill": 1.0,
+   "grid_cells": 2352,
+   "mode": "zoned",
+   "occupancy": 0.9171695008228196,
+   "project_sha256": "dedf02c57ca1d5e568a76d1617ee4e1d38cae9a61506e578343d8fe06a0a6b8b",
+   "rooms": 23,
+   "root": [
+    42,
+    14,
+    [
+     13,
+     28
+    ]
+   ],
+   "witness_objectives": [
+    434,
+    512
+   ]
+  }
+ },
+ "methods": [
+  "robust_classic",
+  "robust_ai"
+ ],
+ "modes": [
+  "zoned",
+  "free"
+ ],
+ "note": "Synthetic, witness-feasible instances. Frozen checkpoints, no fitting. Parallel workers share one machine; budgets are equal per run, not equal total time.",
+ "roots": [
+  [
+   24,
+   10,
+   [
+    10
+   ]
+  ],
+  [
+   30,
+   12,
+   [
+    9,
+    20
+   ]
+  ],
+  [
+   36,
+   10,
+   [
+    12,
+    25
+   ]
+  ],
+  [
+   42,
+   14,
+   [
+    13,
+    28
+   ]
+  ]
+ ],
+ "seconds": 8.0,
+ "seeds": [
+  11,
+  29
+ ],
+ "source_commit": "local",
+ "stage": "exact",
+ "version": "difficulty-threshold-v1"
+}

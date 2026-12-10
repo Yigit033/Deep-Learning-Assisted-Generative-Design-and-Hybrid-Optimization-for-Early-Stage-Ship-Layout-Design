@@ -32,20 +32,21 @@ The thesis does not assume learning helps. It measures *where* it helps, as a fu
 
 **Reading.** Neighbourhood repair is the most effective classical component: +.088 HV over the legacy portfolio in development and +.021 in the dense evaluation. Learned guidance is competitive with the strongest classical control but has not beaten it. The likely reason is that **the benchmark problems are too easy**. The 24-room network case finds its first feasible layout in about 0.6 s, the reference deck in milliseconds, and all 80 dense runs were feasible. When classical search already saturates, ordering advice has no room to pay off. That observation is what the research question targets.
 
-## Planned study: the difficulty threshold
+## Difficulty-threshold study (done, 2026-12-10)
 
-*Planned; not run. The protocol will be frozen and committed before any result is produced.*
+Full report: [DIFFICULTY_THRESHOLD.md](thesis/DIFFICULTY_THRESHOLD.md). 520 runs on witness-feasible instances whose difficulty was swept from 0.60 to 0.89 occupancy, in zoned and free (bin-packing) modes. Frozen checkpoints, no fitting.
 
-1. **Difficulty axes**, varied independently on evaluation-only instances, each with a constructive feasibility witness that is never shown to the solver:
-   - occupancy (room area / usable area), from ≈0.35 up to near-packed;
-   - hard-constraint density (required and forbidden adjacencies, zone restrictions);
-   - geometric freedom (allowed shapes per room, corridor topology).
-2. **Methods:** classical repair (control), AI repair with the frozen checkpoints and no retraining, NSGA-II, and local search, all at equal search budgets with several seeds.
-3. **Outcomes:** time to first feasible, feasibility rate within budget, hypervolume at a fixed reference, and AI-call overhead. Paired deltas are reported per difficulty level, with failures counted as HV 0.
-4. **Analysis:** locate the difficulty level, if any, where AI repair's paired advantage turns positive and stays positive. If none is found in the tested range, report that as the result.
-5. **External check:** if licensing allows, run the same methods on the public ShipSpace-GA arrangement benchmark (Odendaal & de Winter, arXiv:2610.09585) to test whether the threshold transfers beyond this project's generators.
+- **Threshold found.** Inside randomised construction, learned ordering *hurts* below about 0.8 occupancy (−0.10 to −0.15 HV, 0/4 roots). It *helps* above it: up to +0.29 HV, and feasibility rises from 25% to 75%.
+- **Exact packing dominates that regime.** A CP-SAT packing phase over room rectangles solves every zoned instance in about 0.5 s with the best HV. It also solves free instances up to full packing that every randomised method fails on. It is now the product default (`robust`).
+- **No added value on top.** The frozen learned guidance adds nothing measurable on top of exact packing (−0.106 to +0.000).
 
-Retraining for hard instances is a separate, later step. It happens only if frozen models fail and the difficulty threshold has been measured first.
+**Next research step.** Move the learned component to roles exact search does not cover cheaply, each tested against `robust` as the control under a frozen protocol:
+
+- Pareto quality in repair on large decks.
+- Difficulty prediction for strategy and budget selection.
+- Learned solution hints that warm-start CP-SAT.
+
+If licensing allows, also run the external ShipSpace-GA benchmark (Odendaal & de Winter, arXiv:2610.09585).
 
 ## Open items
 

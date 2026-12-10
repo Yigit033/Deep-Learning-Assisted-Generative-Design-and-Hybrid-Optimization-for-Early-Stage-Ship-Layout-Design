@@ -1,0 +1,217 @@
+{
+ "fitting_performed": false,
+ "protocol_sha256": "d77059d46521a7a1057a212cba033e0a11de65d7180afbc4158617fee80ba527",
+ "real_vessel_validation": false,
+ "summary": [
+  {
+   "fill": 0.7,
+   "mean_occupancy": 0.6089298665880846,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6419885030269183,
+     "restricted_first_s": 1.5330377499994938,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6981020415909422,
+     "restricted_first_s": 1.3659559000006993,
+     "runs": 2
+    }
+   },
+   "mode": "free"
+  },
+  {
+   "fill": 0.8,
+   "mean_occupancy": 0.699599731632075,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.333445915378668,
+     "restricted_first_s": 4.1534052999995765,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.33779615058998014,
+     "restricted_first_s": 4.18435270000009,
+     "runs": 2
+    }
+   },
+   "mode": "free"
+  },
+  {
+   "fill": 0.9,
+   "mean_occupancy": 0.7902695966760653,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.33892584726315667,
+     "restricted_first_s": 4.200969700001224,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.3698033875076454,
+     "restricted_first_s": 4.245548050001162,
+     "runs": 2
+    }
+   },
+   "mode": "free"
+  },
+  {
+   "fill": 0.95,
+   "mean_occupancy": 0.8310412958212678,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.31128432795199007,
+     "restricted_first_s": 4.184409550000055,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.5,
+     "mean_hv": 0.34727231551603294,
+     "restricted_first_s": 4.209623049999209,
+     "runs": 2
+    }
+   },
+   "mode": "free"
+  },
+  {
+   "fill": 1.0,
+   "mean_occupancy": 0.8884457169327329,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 2
+    }
+   },
+   "mode": "free"
+  },
+  {
+   "fill": 0.7,
+   "mean_occupancy": 0.6089298665880846,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.7246517989624808,
+     "restricted_first_s": 0.5993437500001164,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.7440179463097958,
+     "restricted_first_s": 0.596635800000513,
+     "runs": 2
+    }
+   },
+   "mode": "zoned"
+  },
+  {
+   "fill": 0.8,
+   "mean_occupancy": 0.699599731632075,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6764513787719996,
+     "restricted_first_s": 0.7255661500003043,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6892239860386185,
+     "restricted_first_s": 0.7105988500006788,
+     "runs": 2
+    }
+   },
+   "mode": "zoned"
+  },
+  {
+   "fill": 0.9,
+   "mean_occupancy": 0.7902695966760653,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6691433979471164,
+     "restricted_first_s": 0.8013216499984992,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.699299463408827,
+     "restricted_first_s": 0.7857457000009163,
+     "runs": 2
+    }
+   },
+   "mode": "zoned"
+  },
+  {
+   "fill": 0.95,
+   "mean_occupancy": 0.8310412958212678,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6897221912501301,
+     "restricted_first_s": 0.7371664499987673,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.7183181107161534,
+     "restricted_first_s": 0.7557151499986503,
+     "runs": 2
+    }
+   },
+   "mode": "zoned"
+  },
+  {
+   "fill": 1.0,
+   "mean_occupancy": 0.8884457169327329,
+   "methods": {
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6796956523801936,
+     "restricted_first_s": 0.8851661499993497,
+     "runs": 2
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.71075877906835,
+     "restricted_first_s": 0.9859566499981156,
+     "runs": 2
+    }
+   },
+   "mode": "zoned"
+  }
+ ]
+}

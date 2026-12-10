@@ -5,5 +5,6 @@ __pycache__/
 result.json
 comparison.json
 results/
+!/docs/thesis/results/
 data/raw/
 data/processed/

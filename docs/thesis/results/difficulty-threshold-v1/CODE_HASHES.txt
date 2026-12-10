@@ -1,0 +1,6 @@
+# Code identity of each stage (SHA-256 of the files that produced it)
+pilot, main: ship_layout/difficulty_study.py b21ce031a3f85b2be3e11c4a71c77ce787b3f779085e9f6db607061616d1020b (concept_project.py as committed in 1d62391)
+exact:
+  5cb5c8d61e53048d2d77f0804c4f44486062ef2bf2f138c97a0e43c7b1b4fed9 *ship_layout/difficulty_study.py
+  452e9f3a8be879975858d9dc5fb8841756ddbc0362e1de09a6a826027d81ceaf *ship_layout/concept_project.py
+  1875f8383d89e736e2d739a0f99f5f3158501af1305ce9c1f067d63fd1e21d02 *ship_layout/packing.py

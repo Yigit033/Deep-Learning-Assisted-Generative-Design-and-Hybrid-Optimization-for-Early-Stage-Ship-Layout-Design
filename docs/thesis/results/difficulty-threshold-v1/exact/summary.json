@@ -1,0 +1,277 @@
+{
+ "fitting_performed": false,
+ "protocol_sha256": "36ed893064a4155b4f88793c63af77eb0817a1e9e368049ce3d4cbe0a12febfc",
+ "real_vessel_validation": false,
+ "summary": [
+  {
+   "fill": 0.7,
+   "mean_occupancy": 0.6049485329049094,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 807,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5095839905524074,
+     "restricted_first_s": 2.8760649000005287,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5128141570873036,
+     "restricted_first_s": 2.9151423749999594,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.003230166534896106,
+    "mean_first_s_saved": 0.039077474999430706,
+    "root_losses": 2,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.8,
+   "mean_occupancy": 0.6965654888618655,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 714,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.4977452572557785,
+     "restricted_first_s": 2.9558665999998084,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5265739833345184,
+     "restricted_first_s": 2.965651949999483,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.02882872607874,
+    "mean_first_s_saved": 0.009785349999674509,
+    "root_losses": 3,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.9,
+   "mean_occupancy": 0.787130564593632,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 2156,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5478538705021667,
+     "restricted_first_s": 3.2127006624991736,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5747782756230031,
+     "restricted_first_s": 3.071328462499423,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.02692440512083638,
+    "mean_first_s_saved": -0.1413721999997506,
+    "root_losses": 3,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.95,
+   "mean_occupancy": 0.829396097522598,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1756,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.556587778677441,
+     "restricted_first_s": 2.9970376125006624,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6629168405300332,
+     "restricted_first_s": 2.3725865624992366,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.10632906185259212,
+    "mean_first_s_saved": -0.6244510500014258,
+    "root_losses": 3,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 1.0,
+   "mean_occupancy": 0.8925339278815608,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1703,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.49107589304087673,
+     "restricted_first_s": 3.445533387499836,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.4973212959266422,
+     "restricted_first_s": 3.5277807250004116,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.0062454028857655,
+    "mean_first_s_saved": 0.08224733750057567,
+    "root_losses": 2,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.7,
+   "mean_occupancy": 0.6049485329049094,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1171,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6733331701151802,
+     "restricted_first_s": 0.6246257749999131,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6890490930954934,
+     "restricted_first_s": 0.6458325250009693,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.01571592298031324,
+    "mean_first_s_saved": 0.021206750001056207,
+    "root_losses": 3,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.8,
+   "mean_occupancy": 0.6965654888618655,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1281,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6756722139204895,
+     "restricted_first_s": 0.6879715000000033,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6917051478768896,
+     "restricted_first_s": 0.6765653249995012,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.01603293395640007,
+    "mean_first_s_saved": -0.011406175000502117,
+    "root_losses": 4,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.9,
+   "mean_occupancy": 0.787130564593632,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1050,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6725537344785938,
+     "restricted_first_s": 0.7161664625000412,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6973100246954106,
+     "restricted_first_s": 0.7310309124991363,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": -0.024756290216816773,
+    "mean_first_s_saved": 0.014864449999095086,
+    "root_losses": 4,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.95,
+   "mean_occupancy": 0.829396097522598,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 1466,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.7202264180841832,
+     "restricted_first_s": 0.5212204499998734,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.719840158482166,
+     "restricted_first_s": 0.5590897375000168,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": 0.00038625960201722764,
+    "mean_first_s_saved": 0.0378692875001434,
+    "root_losses": 2,
+    "root_wins": 2
+   }
+  },
+  {
+   "fill": 1.0,
+   "mean_occupancy": 0.8925339278815608,
+   "methods": {
+    "robust_ai": {
+     "ai_calls": 2451,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.7196665773740263,
+     "restricted_first_s": 0.4268526500009102,
+     "runs": 8
+    },
+    "robust_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.719558568199058,
+     "restricted_first_s": 0.4179755000000114,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "robust_ai_vs_robust_classic": {
+    "mean_delta_hv": 0.00010800917496832374,
+    "mean_first_s_saved": -0.008877150000898837,
+    "root_losses": 2,
+    "root_wins": 2
+   }
+  }
+ ]
+}

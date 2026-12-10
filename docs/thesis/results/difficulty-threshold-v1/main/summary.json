@@ -1,0 +1,477 @@
+{
+ "fitting_performed": false,
+ "protocol_sha256": "1f70e889e5564e2aad3366d2d735749e102be198a21fa9c6a9104879bc2c1661",
+ "real_vessel_validation": false,
+ "summary": [
+  {
+   "fill": 0.7,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": -0.150372347016536,
+    "mean_first_s_saved": -0.67882605000068,
+    "root_losses": 4,
+    "root_wins": 0
+   },
+   "mean_occupancy": 0.6049485329049094,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 200,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.4499275089352769,
+     "restricted_first_s": 2.445507887500753,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6002998559518129,
+     "restricted_first_s": 1.766681837500073,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 537,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5869688928350234,
+     "restricted_first_s": 1.9392513124998914,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5911795577550596,
+     "restricted_first_s": 1.929076200000054,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": -0.00421066492003612,
+    "mean_first_s_saved": -0.010175112499837269,
+    "root_losses": 3,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.8,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": -0.01290594295256993,
+    "mean_first_s_saved": -0.004891550000138523,
+    "root_losses": 2,
+    "root_wins": 0
+   },
+   "mean_occupancy": 0.6965654888618655,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 180,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.471701866667488,
+     "restricted_first_s": 2.4719520000003286,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.4846078096200579,
+     "restricted_first_s": 2.46706045000019,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 483,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5214117687842633,
+     "restricted_first_s": 2.509445812499962,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5258513595477736,
+     "restricted_first_s": 2.4360218125002575,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": -0.004439590763510318,
+    "mean_first_s_saved": -0.07342399999970439,
+    "root_losses": 3,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.9,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": 0.2849402588136338,
+    "mean_first_s_saved": 1.1749156374999075,
+    "root_losses": 0,
+    "root_wins": 3
+   },
+   "mean_occupancy": 0.787130564593632,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 2038,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.4375250977659843,
+     "restricted_first_s": 5.02811443749988,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.25,
+     "mean_hv": 0.15258483895235053,
+     "restricted_first_s": 6.203030074999788,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 145,
+     "feasible_rate": 0.25,
+     "mean_hv": 0.16047730649616537,
+     "restricted_first_s": 6.165211287499915,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.25,
+     "mean_hv": 0.15772397511996428,
+     "restricted_first_s": 6.193962412499786,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": 0.0027533313762011097,
+    "mean_first_s_saved": 0.028751124999871536,
+    "root_losses": 1,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.95,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": 0.13529792234261284,
+    "mean_first_s_saved": 0.6977482500001315,
+    "root_losses": 0,
+    "root_wins": 1
+   },
+   "mean_occupancy": 0.829396097522598,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 1788,
+     "feasible_rate": 0.25,
+     "mean_hv": 0.13529792234261284,
+     "restricted_first_s": 7.3022517499998685,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_losses": 0,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 1.0,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_losses": 0,
+    "root_wins": 0
+   },
+   "mean_occupancy": 0.8925339278815608,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 1858,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.0,
+     "mean_hv": 0.0,
+     "restricted_first_s": 8.0,
+     "runs": 8
+    }
+   },
+   "mode": "free",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_losses": 0,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.7,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": -0.10481028863472704,
+    "mean_first_s_saved": -0.8811801874999219,
+    "root_losses": 4,
+    "root_wins": 0
+   },
+   "mean_occupancy": 0.6049485329049094,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 179,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5454605907084198,
+     "restricted_first_s": 2.4369838249999702,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6502708793431468,
+     "restricted_first_s": 1.5558036375000484,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 765,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6795248490130498,
+     "restricted_first_s": 1.3933037249994413,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6717361718426613,
+     "restricted_first_s": 1.4609333125008561,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": 0.007788677170388503,
+    "mean_first_s_saved": 0.06762958750141479,
+    "root_losses": 0,
+    "root_wins": 4
+   }
+  },
+  {
+   "fill": 0.8,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": -0.11010593364931247,
+    "mean_first_s_saved": -0.7729631250003877,
+    "root_losses": 4,
+    "root_wins": 0
+   },
+   "mean_occupancy": 0.6965654888618655,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 237,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5414162950020653,
+     "restricted_first_s": 2.5280864374994962,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6515222286513779,
+     "restricted_first_s": 1.7551233124991086,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 710,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5809192496287928,
+     "restricted_first_s": 1.9704776000007769,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6703889043053206,
+     "restricted_first_s": 1.5210963374993298,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": -0.08946965467652779,
+    "mean_first_s_saved": -0.44938126250144705,
+    "root_losses": 3,
+    "root_wins": 1
+   }
+  },
+  {
+   "fill": 0.9,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": -0.0954249733309521,
+    "mean_first_s_saved": -0.39363852500036955,
+    "root_losses": 3,
+    "root_wins": 1
+   },
+   "mean_occupancy": 0.787130564593632,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 265,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.49212206542314085,
+     "restricted_first_s": 2.5910346625000784,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.587547038754093,
+     "restricted_first_s": 2.197396137499709,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 614,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.5221532880887922,
+     "restricted_first_s": 2.6320034374998613,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.6169570466454609,
+     "restricted_first_s": 2.1197998124998776,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": -0.09480375855666862,
+    "mean_first_s_saved": -0.5122036249999837,
+    "root_losses": 4,
+    "root_wins": 0
+   }
+  },
+  {
+   "fill": 0.95,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": 0.09187692035888771,
+    "mean_first_s_saved": 0.36519040000030145,
+    "root_losses": 2,
+    "root_wins": 2
+   },
+   "mean_occupancy": 0.829396097522598,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 370,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6867488316500466,
+     "restricted_first_s": 1.3932192249990294,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.5948719112911589,
+     "restricted_first_s": 1.7584096249993308,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 661,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.6215010574609793,
+     "restricted_first_s": 1.7964481375001924,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.875,
+     "mean_hv": 0.6200307101495337,
+     "restricted_first_s": 1.7261093625006652,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": 0.0014703473114455051,
+    "mean_first_s_saved": -0.07033877499952723,
+    "root_losses": 2,
+    "root_wins": 2
+   }
+  },
+  {
+   "fill": 1.0,
+   "legacy_ai_vs_legacy_classic": {
+    "mean_delta_hv": 0.22358898421587825,
+    "mean_first_s_saved": 0.3807617625002422,
+    "root_losses": 0,
+    "root_wins": 4
+   },
+   "mean_occupancy": 0.8925339278815608,
+   "methods": {
+    "legacy_ai": {
+     "ai_calls": 1232,
+     "feasible_rate": 1.0,
+     "mean_hv": 0.6916082313327007,
+     "restricted_first_s": 2.3837153750000653,
+     "runs": 8
+    },
+    "legacy_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.75,
+     "mean_hv": 0.46801924711682247,
+     "restricted_first_s": 2.7644771375003074,
+     "runs": 8
+    },
+    "repair_ai": {
+     "ai_calls": 635,
+     "feasible_rate": 0.625,
+     "mean_hv": 0.41757551457511194,
+     "restricted_first_s": 3.535923825000282,
+     "runs": 8
+    },
+    "repair_classic": {
+     "ai_calls": 0,
+     "feasible_rate": 0.625,
+     "mean_hv": 0.43556587526272744,
+     "restricted_first_s": 3.5203280124997036,
+     "runs": 8
+    }
+   },
+   "mode": "zoned",
+   "repair_ai_vs_repair_classic": {
+    "mean_delta_hv": -0.01799036068761549,
+    "mean_first_s_saved": -0.015595812500578177,
+    "root_losses": 3,
+    "root_wins": 0
+   }
+  }
+ ]
+}
