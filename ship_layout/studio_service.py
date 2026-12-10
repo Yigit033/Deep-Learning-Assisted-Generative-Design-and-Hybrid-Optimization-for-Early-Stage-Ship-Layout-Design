@@ -55,7 +55,7 @@ def validate_request(raw,model_ready):
         _fail(422,"INVALID_BUDGET","Search budget must be 1–120 seconds.")
     if type(seed) is not int or not 0<=seed<=2**32-4:
         _fail(422,"INVALID_SEED","Invalid integer seed.")
-    if strategy not in ("legacy","repair","nsga2") or type(ai) is not bool:
+    if strategy not in ("robust","legacy","repair","nsga2") or type(ai) is not bool:
         _fail(422,"INVALID_STRATEGY","Unknown strategy or AI switch.")
     if not isinstance(p,dict) or p.get("version") not in (VERSION,NETWORK_VERSION):
         _fail(422,"INVALID_PROJECT","Unsupported project schema.")

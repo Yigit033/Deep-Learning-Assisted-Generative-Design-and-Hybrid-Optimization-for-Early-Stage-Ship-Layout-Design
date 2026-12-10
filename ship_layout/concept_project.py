@@ -18,6 +18,10 @@ from .concept_export import export_design
 
 VERSION="concept-project-v1"
 NETWORK_VERSION="concept-project-v2"
+# robust (product default): exact CP-SAT packing first, then constructive search,
+# NSGA-II and Pareto repair. legacy, repair and nsga2 are kept unchanged so
+# frozen thesis evaluations stay reproducible.
+STRATEGIES=("robust","legacy","repair","nsga2")
 SCOPE="Civilian single-deck concept design, declared geometry and requirements only. Fixed rectangular corridor and rectangular rooms. No ship-class, escape, stability or structural certification."
 
 def compile_project(project):
@@ -40,7 +44,7 @@ def compile_project(project):
 
 def generate(project,seconds,seed,models=None,*,strategy="legacy",design_preferences=None):
     """Sequential multi-start portfolio; same absolute solver deadline across phases."""
-    if strategy not in ("legacy","repair","nsga2"):raise ValueError("unknown optimization strategy")
+    if strategy not in STRATEGIES:raise ValueError("unknown optimization strategy")
     if strategy=="repair" and project.get("version")!=NETWORK_VERSION:raise ValueError("repair strategy requires network project")
     if strategy=="nsga2" and models is not None:raise ValueError("NSGA-only strategy cannot accept learned models")
     if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=120:
@@ -55,10 +59,19 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
     import pymoo.optimize,pymoo.algorithms.moo.nsga2
     if models is not None:
         import torch
+    if strategy=="robust":
+        from ortools.sat.python import cp_model  # noqa: F401  first import is ~1 s; keep it out of the budget
     warm_s=perf_counter()-t
     plan=(("local",.25),("nsga2",.75)) if models is None else (("local",.20),("pairwise",.25),("gnn",.25),("nsga2",.30))
     if strategy=="repair":plan=(("local",.20),("nsga2",.40),("repair",.40))
     elif strategy=="nsga2":plan=(("nsga2",1.),)
+    elif strategy=="robust":
+        guide="local" if models is None else "pairwise"
+        # Exact packing first: it stops after a few structurally different
+        # feasible designs (well under a second on ordinary programmes) or at
+        # half the budget on tightly packed ones. Unused time flows onward to
+        # constructive search, NSGA-II and Pareto repair.
+        plan=(("pack",.50),(guide,.10),("nsga2",.10),("repair",.30)) if project["version"]==NETWORK_VERSION else (("pack",.50),(guide,.20),("nsga2",.30))
     config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if project["version"]==NETWORK_VERSION else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
     pool=None
     if design_preferences is not None:
@@ -67,7 +80,8 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
     front={};origins={};phases=[];events=[];first=None
     start=perf_counter();deadline=start+seconds;fraction=0.
     for i,(method,share) in enumerate(plan):
-        fraction+=share;cutoff=min(deadline,start+seconds*fraction);remaining=cutoff-perf_counter()
+        fraction+=share;cutoff=min(deadline,start+seconds*fraction)
+        remaining=cutoff-perf_counter()
         if remaining<=0:
             phases.append({"method":method,"status":"SKIPPED_DEADLINE","successful_ai_calls":0,"late_incumbents":0})
             continue
@@ -85,10 +99,14 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
             if front.get(q) is layout:
                 origins[q]=method
                 events.append({"elapsed_s":t-start,"method":method,"objectives":list(q)})
-        if method=="repair":
+        if method=="pack":
+            from .packing import solve_pack
+            r=solve_pack(c,max(1e-9,cutoff-perf_counter()),seed+i,max_designs=3,on_incumbent=observe)
+        elif method=="repair":
+            seeds=tuple(sorted(front.items()))
             from .neighborhood import solve_repair
             rankers=() if models is None else (models.ranker(c,"pairwise"),models.ranker(c,"gnn"))
-            r=solve_repair(c,tuple(sorted(front.items())),max(1e-9,cutoff-perf_counter()),seed+i,rankers=rankers,on_incumbent=observe)
+            r=solve_repair(c,seeds,max(1e-9,cutoff-perf_counter()),seed+i,rankers=rankers,on_incumbent=observe)
         elif method=="nsga2":
             r=solve_nsga2(s,32,100000,seed+i,seconds=max(1e-9,cutoff-perf_counter()),constraints=c,on_incumbent=observe)
         else:
@@ -177,7 +195,7 @@ def main():
     p.add_argument("project",type=Path);p.add_argument("--output",type=Path,required=True)
     p.add_argument("--seconds",type=float,default=10.);p.add_argument("--seed",type=int,default=7)
     p.add_argument("--preferences",type=Path,help="optional design preference JSON; produces intelligence report and diverse shortlist")
-    p.add_argument("--strategy",choices=("legacy","repair","nsga2"),default="legacy")
+    p.add_argument("--strategy",choices=STRATEGIES,default="robust")
     p.add_argument("--models",type=Path);p.add_argument("--trusted-models",action="store_true")
     a=p.parse_args();models=None
     project=json.loads(a.project.read_text(encoding="utf-8"))
