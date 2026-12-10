@@ -6,7 +6,7 @@ Ship Layout Studio generates internal arrangement alternatives for a single civi
 
 The project is both a master's thesis and the foundation of a product. This repository is the working software. The research question and the evidence behind it are in [docs/THESIS.md](docs/THESIS.md).
 
-> **Status: v0.45 research prototype.** Local, single-user, Windows-first. It is not a class, SOLAS or flag-state compliance tool, and its output is a concept drawing, not a production drawing. One real vessel deck has been re-planned from its published drawing as a research retrodiction ([results](docs/thesis/RETRODICTION.md)); no deck has been validated for engineering use. See [Limitations](#limitations).
+> **Status: v0.46 research prototype.** Local, single-user, Windows-first. It is not a class, SOLAS or flag-state compliance tool, and its output is a concept drawing, not a production drawing. One real vessel deck has been re-planned from its published drawing as a research retrodiction ([results](docs/thesis/RETRODICTION.md)); no deck has been validated for engineering use. See [Limitations](#limitations).
 
 ## What it does
 
@@ -15,7 +15,8 @@ The project is both a master's thesis and the foundation of a product. This repo
 | **Concept generation** | A versioned JSON project (deck polygon with holes, fixed exclusions, corridor network, zones, room program, weighted relations, hard adjacency rules) goes in. A Pareto set of feasible layouts comes out, with phase timings, physical metrics and a SHA-256 manifest. |
 | **Hybrid search** | The default `robust` strategy runs fast constructive search, falls back to an exact CP-SAT packing solver when the programme is tightly packed, then improves with NSGA-II and Pareto destroy-and-repair. All phases share one strictly timed archive. Optional learned rankers (pairwise linear and GINE graph network) reorder candidates but never prune them. |
 | **Design intelligence** | Post-search assessment: residual usable area, relationship path costs, zone use and room margins. Includes preference-weighted re-ranking and a geometrically diverse shortlist. |
-| **Deck takeoff** | Opens an existing GA, detects each room's outline from the walls with one click, and turns a traced deck (rooms, corridors, fixed spaces, access) into a concept project. An approximation report states traced against printed areas, area lost to the grid and how full the program is. |
+| **Rooms that follow the deck** | Rooms can be grid rectangles clipped by a curved hull and fixed spaces, with a maximum area and a minimum fill per room. The search decides on exact cell shares, and an independent audit re-checks every clipped room on its polygon. |
+| **Deck takeoff** | Opens an existing GA, detects each room's outline from the walls with one click, and turns a traced deck (rooms, corridors, fixed spaces, access) into a concept project whose rooms follow the deck. An approximation report states traced against printed areas, area lost to the grid and how full the program is. |
 | **CAD in and out** | DXF import with explicit role mapping. Optional DWG import and export through a locally installed ODA File Converter. Every exported DXF is re-opened and compared with its source coordinates before it is published. |
 | **Studio** | A local browser application with a geometry editor, room program and relationship matrix, job control, 2D and schematic 3D result viewers, Pareto comparison, and existing-GA review. |
 
@@ -77,11 +78,12 @@ docs/            architecture, Studio guide, thesis, reproducibility, project hi
 
 ## Limitations
 
-- Single deck on a finite grid with rectangular rooms. There is no multi-deck synthesis, hull form, stability, structure, fire zoning, weight or HVAC analysis.
+- Single deck on a finite grid. Rooms are grid rectangles, optionally clipped by the hull and fixed spaces; free-form room shapes are not generated. There is no multi-deck synthesis, hull form, stability, structure, fire zoning, weight or HVAC analysis.
 - Only two optimization objectives are used: weighted access distance and bounding-box gap. Design-intelligence criteria are applied after the search.
 - No feasible result within the budget does **not** prove the problem infeasible.
 - Learned guidance is experimental. It helps randomised construction only on hard, densely packed programmes and hurts on easy ones (see [Thesis](docs/THESIS.md)), so classical search is the default.
-- Deck takeoff traces rooms of any shape, but the solver places rectangles. Rooms along a curved hull keep their traced area less a declared tolerance, and the arrangement is re-planned inside the traced envelope only.
+- Deck takeoff traces rooms of any shape. The solver places rectangles clipped by the deck, so a traced room keeps its area only if a clipped rectangle can reproduce it. Doors need a full grid edge on the corridor. The arrangement is re-planned inside the traced envelope only.
+- Learned rankers are trained on whole rectangles and are not used when rooms follow the deck.
 - CAD import accepts closed planar `LWPOLYLINE` and `POINT` entities for concept mapping. Existing-GA review covers bounded planar linework. Real DWG conversion depends on the user's licensed converter.
 - Local use only: never expose the service to a network.
 

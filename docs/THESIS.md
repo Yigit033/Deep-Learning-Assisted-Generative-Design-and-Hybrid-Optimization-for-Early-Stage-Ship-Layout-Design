@@ -48,20 +48,21 @@ Full report: [DIFFICULTY_THRESHOLD.md](thesis/DIFFICULTY_THRESHOLD.md). 520 runs
 
 If licensing allows, also run the external ShipSpace-GA benchmark (Odendaal & de Winter, arXiv:2610.09585).
 
-## Retrodiction on a real vessel (done, 2026-12-10)
+## Retrodiction on a real vessel (done, 2026-12-10 and 2026-12-11)
 
 Full report: [RETRODICTION.md](thesis/RETRODICTION.md). The forward block of R/V Gunnerus 1-DECK was traced from NTNU's published GA (CC BY-NC 4.0, fetched by hash and never stored here). Its rooms were detected at their own labels by the product's takeoff, and the engine re-planned them in 36 runs.
 
 - **Takeoff on a real drawing.** Three of five detected rooms agree with their printed areas within 2.2%. The other two expose stale area texts in the drawing; their sum agrees within 1.9%.
 - **Room shape is the binding limit.** Hull curvature costs 9.2% of the envelope in whole grid cells. Rectangles that keep 80% or more of each traced area are proven infeasible by CP-SAT. Hull-clipped rooms are the engine's next requirement.
 - **When representable, fast and close.** All 24 runs at tolerance 0.25 or more found designs within 2.4–3.1 s. At the tightest feasible program, the closest design re-finds the built arrangement: mean IoU 0.745, both as-built adjacencies kept. With looser programs, the designs drift from it.
+- **Rooms that follow the hull close the gap (retrodiction-v2).** The engine now clips grid rectangles by the hull and fixed spaces. Whole rectangles (minimum fill 1.0) again need tolerance 0.25, and the closest design again reaches IoU 0.748. With minimum fill 0.55, which admits the 1-person cabin's built shape (65% fill), rooms keeping 95% of their traced area are feasible. In all six runs the engine re-finds the built arrangement at mean IoU 0.939, with every room at 0.91 or more and both adjacencies kept. The first design arrives in about 0.1 s. Exact programs (tolerance 0) remain proven infeasible.
 - **A real deck found a real bug.** The exact packing phase mishandled doors facing corridor runs of different length. It is fixed and pinned by a test, and the difficulty-threshold results are unaffected.
 
 ## Open items
 
 - **Real vessels.** One real deck block (Gunnerus, above) has been re-planned as a retrodiction. It is a single case of four rooms, traced by one reader. Broader real-vessel evidence needs more decks, ideally ones with corridor-served cabins, a second reader for the takeoff, and the ShipSpace-GA benchmark if licensing allows.
 - **Literature.** The [literature review](thesis/LITERATURE_REVIEW.md) is a focused working draft and still needs to be extended into a systematic review.
-- **Domain scope.** The model covers a single deck, rectangles on a grid and two objectives. Frame spacing, fire zones, bulkheads and multi-deck interaction are out of scope and listed as limitations.
+- **Domain scope.** The model covers a single deck, grid rectangles (optionally clipped by the hull and fixed spaces) and two objectives. Frame spacing, fire zones, bulkheads and multi-deck interaction are out of scope and listed as limitations.
 
 ## Thesis foundation documents
 

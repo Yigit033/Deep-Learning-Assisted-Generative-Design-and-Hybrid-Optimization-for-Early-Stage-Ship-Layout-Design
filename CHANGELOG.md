@@ -1,6 +1,24 @@
 # Changelog
 
-## v0.45.0 (unreleased)
+## v0.46.0 (unreleased)
+
+### Product
+- **Rooms that follow the deck (`concept-project-v3`).** A room is a grid rectangle clipped by the deck outline and the fixed spaces, and its area is what remains. Each room has a maximum area, and its rule has a minimum fill (0.3–1): the least share of its rectangle that must remain. The search decides area, connectivity, doors and adjacency on exact cell shares. An independent audit then re-clips every room and checks it as one polygon without holes. Doors need a full grid edge on the corridor. Exact packing, constructive search, NSGA-II and repair support v3. Learned rankers are refused, because they were trained on whole rectangles. DXF and SVG exports draw the clipped outlines.
+- **Deck takeoff emits `concept-project-v3`.** New setting `min_fill` (default 0.7; saved takeoffs without it still load and build the same project). The report gives each room's as-built fill and maximum area, and warns when a traced room is less rectangular than the chosen minimum fill.
+- **Studio.**
+  - A *Room shape* switch converts network projects between whole rectangles and rooms that follow the deck. The switch can be undone.
+  - The program editor has *Maximum area* and *Minimum fill* fields.
+  - The 2D, 3D and comparison views draw the audited clipped outlines, and the room inspector gives the real area and fill.
+  - The takeoff has a *Minimum fill* field and the new report columns.
+- The design assessment of each alternative carries the clipped outlines (`polygon_m`, `fill`).
+
+### Fixed
+- **Clipped rooms touching a fixed space.** A room clipped by a fixed space could come back from shapely as a polygon plus a zero-width segment. The audit then stopped the job. Overlay results are now reduced to their area (`areal()`), and a regression test pins it.
+
+### Thesis
+- `retrodiction-v2` (write-up in `docs/thesis/RETRODICTION.md`) repeats the Gunnerus study with rooms that follow the hull. The rectangle baseline replicates v1. With minimum fill 0.55, the tolerance needed drops from 0.25 to 0.05, and the closest design reaches mean IoU 0.939 with both as-built adjacencies kept. v1 reproduces at commit `8fa93cd`.
+
+## v0.45.0
 
 ### Product
 - **Deck takeoff: from an existing GA to a concept project.** In the existing-GA review, one click inside a room detects its outline from the surrounding walls. Door openings and door symbols are bridged, curved hull lining is followed, and the proposal is checked against any printed area. Corridors, fixed spaces, access points and the deck outline are traced by hand. Studio then builds a `concept-project-v2` from the tracing, with an approximation report: traced against printed areas, traced vertices on source vertices, area lost to the grid and program fill. The project opens in the concept editor with a provenance banner. Takeoffs can be saved and restored on the same drawing.
