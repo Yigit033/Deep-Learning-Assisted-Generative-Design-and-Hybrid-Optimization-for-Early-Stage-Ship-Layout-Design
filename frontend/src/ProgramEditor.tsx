@@ -1,5 +1,6 @@
 import {useLayoutEffect,useState} from "react";
 import type {Project} from "./types";
+import {followsDeck} from "./types";
 import {capacity,roomDraft,saveRoom,incident,deleteRoom,pairValue,savePair,programStats} from "./program";
 import type {RoomDraft,Pair,Adjacency} from "./program";
 type Props={project:Project;disabled:boolean;commit:(p:Project)=>void;undo:()=>void;redo:()=>void;canUndo:boolean;canRedo:boolean};
@@ -19,7 +20,10 @@ function RoomForm({project,id,disabled,onSave,onDelete}:{project:Project;id:stri
       <label>Minimum side (m)<input type="number" step="any" value={draft.side} onChange={e=>field("side",e.target.value)}/></label>
       <label>Minimum wall contact (m)<input type="number" step="any" value={draft.contact} onChange={e=>field("contact",e.target.value)}/></label></div>
       <label>Maximum corridor path (m)<input type="number" step="any" value={draft.path} onChange={e=>field("path",e.target.value)}/></label>
-      <label>Allowed shapes — width, height (m)<textarea rows={4} value={draft.shapes} onChange={e=>field("shapes",e.target.value)} spellCheck={false}/></label>
+      {followsDeck(project)&&<><div className="fields"><label>Maximum area (m²)<input type="number" min="0" step="any" value={draft.maxArea} onChange={e=>field("maxArea",e.target.value)}/></label>
+      <label>Minimum fill<input type="number" min=".3" max="1" step=".05" value={draft.fill} onChange={e=>field("fill",e.target.value)}/></label></div>
+      <p className="muted">The room follows the deck: its rectangle is clipped by the hull and fixed spaces, and its area is what remains. Minimum fill is the least share of the rectangle that must remain (1 keeps a whole rectangle).</p></>}
+      <label>{followsDeck(project)?"Allowed rectangles before clipping — width, height (m)":"Allowed shapes — width, height (m)"}<textarea rows={4} value={draft.shapes} onChange={e=>field("shapes",e.target.value)} spellCheck={false}/></label>
       <p className="muted">One rectangle per line, 1–16 shapes. Grid: {project.design.delta_m} m. Rotation is not implicit; add the swapped pair if permitted. These are design requirements, not statutory minima.</p>
       {error&&<p className="danger" role="alert">{error}</p>}
       <div className="flex flex-wrap gap-2"><button className="primary" onClick={submit}>{id?"Apply room changes":"Create compartment"}</button>

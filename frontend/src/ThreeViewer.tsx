@@ -20,7 +20,7 @@ export default function ThreeViewer({project,design,selected,onSelect,access,hei
   const [x,y,X,Y]=bounds(project.design.boundary.shell),cx=(x+X)/2,cy=(y+Y)/2,size=Math.max(X-x,Y-y,1);
   camera.near=Math.max(.005,size/10000);camera.far=size*200+100;
   controls.enableDamping=false;controls.minDistance=size*.04;controls.maxDistance=size*12;controls.maxPolarAngle=Math.PI*.495;
-  const roomMeshes:THREE.Mesh<THREE.BoxGeometry,THREE.MeshStandardMaterial>[]=[];
+  const roomMeshes:THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>[]=[];
   function surface(p:Polygon,color:number,level:number){
     const ring=(pts:number[][],target:THREE.Path)=>{pts.forEach(([a,b],i)=>i?target.lineTo(a-cx,b-cy):target.moveTo(a-cx,b-cy));target.closePath();return target};
     const shape=ring(p.shell,new THREE.Shape()) as THREE.Shape;for(const h of p.holes)shape.holes.push(ring(h,new THREE.Path()));
@@ -30,8 +30,13 @@ export default function ThreeViewer({project,design,selected,onSelect,access,hei
   surface(project.design.boundary,0x314759,0);surface(project.design.circulation,0x8398aa,.01);project.design.exclusions.forEach(g=>surface(g,0x9e6c51,.02));
   scene.add(new THREE.HemisphereLight(0xe8f5ff,0x39485b,2.4));const light=new THREE.DirectionalLight(0xfff3df,2.1);light.position.set(size,size*1.5,size*.7);scene.add(light);
   for(const r of design.rooms){
-    const geometry=new THREE.BoxGeometry(r.w,height,r.h),material=new THREE.MeshStandardMaterial({color:roomColor(r.zone),roughness:.78});
-    const mesh=new THREE.Mesh(geometry,material);mesh.position.set(r.x+r.w/2-cx,height/2+.025,-(r.y+r.h/2-cy));mesh.userData.roomId=r.id;scene.add(mesh);roomMeshes.push(mesh);
+    const material=new THREE.MeshStandardMaterial({color:roomColor(r.zone),roughness:.78});let geometry:THREE.BufferGeometry,mesh:THREE.Mesh<THREE.BufferGeometry,THREE.MeshStandardMaterial>;
+    if(r.outline){
+      // A room that follows the deck: extrude its clipped outline (shape y maps to -z after the rotation).
+      const shape=new THREE.Shape();r.outline.forEach(([a,b],i)=>i?shape.lineTo(a-cx,b-cy):shape.moveTo(a-cx,b-cy));shape.closePath();
+      geometry=new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false});mesh=new THREE.Mesh(geometry,material);mesh.rotation.x=-Math.PI/2;mesh.position.y=.025;
+    }else{geometry=new THREE.BoxGeometry(r.w,height,r.h);mesh=new THREE.Mesh(geometry,material);mesh.position.set(r.x+r.w/2-cx,height/2+.025,-(r.y+r.h/2-cy))}
+    mesh.userData.roomId=r.id;scene.add(mesh);roomMeshes.push(mesh);
     const outline=new THREE.LineSegments(new THREE.EdgesGeometry(geometry),new THREE.LineBasicMaterial({color:0x253f4c}));mesh.add(outline);
     if(access){const mark=new THREE.Mesh(new THREE.SphereGeometry(Math.min(project.design.delta_m*.20,.12),10,8),new THREE.MeshBasicMaterial({color:0x94ffd4}));mark.position.set(r.access[0]-cx,.08,-(r.access[1]-cy));scene.add(mark)}
   }

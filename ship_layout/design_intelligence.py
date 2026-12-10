@@ -95,6 +95,8 @@ def assess(c,layout):
                       "path_to_endpoint_m":v["corridor_center_path_m"],"path_limit_m":rule["max_corridor_path_m"],
                       "path_margin_m":rule["max_corridor_path_m"]-v["corridor_center_path_m"],
                       "path_ratio":v["corridor_center_path_m"]/rule["max_corridor_path_m"]})
+        if "polygon_m" in r:
+            rooms[-1].update({"polygon_m":r["polygon_m"],"fill":r["fill"]})
     zones=[]
     for name,g in sorted(c.zones.items()):
         z=g.intersection(usable);assigned=[rid for rid,r in c.spec["rooms"].items() if r["zone"]==name]

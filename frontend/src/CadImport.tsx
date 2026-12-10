@@ -1,4 +1,5 @@
 import {useLayoutEffect,useRef,useState} from "react";
+import {isNetwork} from "./types";
 import type {Project,Point,Polygon} from "./types";
 import {bounds,path} from "./geometry";
 import * as api from "./api";
@@ -19,7 +20,7 @@ export function CadImport({project,disabled,onApply}:{project:Project;disabled:b
  async function apply(){if(!scan||!ready||!ack)return;setBusy(true);setError("");try{
   const boundary=chosen("boundary"),corridor=chosen("corridor");if(boundary.length!==1||!corridor.length)throw Error("Select exactly one deck boundary and at least one corridor.");
   const p=structuredClone(project);p.design.boundary=poly(boundary[0].polygon);p.design.boundary.holes=chosen("hole").map(r=>poly(r.polygon).shell);
-  const seg=corridor.map(c=>poly(c.polygon));if(p.version==="concept-project-v2"){p.corridor_segments=seg;p.design.circulation=await api.union(seg)}else{if(seg.length!==1)throw Error("Legacy project needs one rectangular corridor; use a network template for multiple segments.");p.design.circulation=seg[0]}
+  const seg=corridor.map(c=>poly(c.polygon));if(isNetwork(p)){p.corridor_segments=seg;p.design.circulation=await api.union(seg)}else{if(seg.length!==1)throw Error("Legacy project needs one rectangular corridor; use a network template for multiple segments.");p.design.circulation=seg[0]}
   p.design.exclusions=chosen("fixed").map(c=>poly(c.polygon));
   const endpoints=scan.candidates.filter((c):c is Extract<Candidate,{kind:"point"}>=>c.kind==="point"&&roles[c.handle]==="endpoint");
   if(endpoints.length)p.design.access_points_m=endpoints.map(c=>metric(c.point));else if(!keepEndpoints)p.design.access_points_m=[];

@@ -1,17 +1,41 @@
 import type {Project,Point} from "./types";
+import {isNetwork,followsDeck} from "./types";
 export type Room=Project["design"]["rooms"][number];
 export type Rule=Project["requirements"]["rooms"][string];
 export type Adjacency="none"|"required"|"forbidden";
 export type Pair=[string,string];
-export type RoomDraft={id:string;area:string;shapes:string;zone:string;side:string;contact:string;path:string};
-export const capacity=(p:Project)=>p.version==="concept-project-v2"?32:20;
+export type RoomDraft={id:string;area:string;maxArea:string;fill:string;shapes:string;zone:string;side:string;contact:string;path:string};
+export const capacity=(p:Project)=>isNetwork(p)?32:20;
+// Defaults when rooms start following the deck: up to 30% above the program
+// area, and at least 70% of a room's rectangle on free deck.
+export const AREA_SLACK=.3,MIN_FILL=.7;
+const round4=(v:number)=>Math.round(v*1e4)/1e4;
+/** Switch a network project between whole rectangular rooms (v2) and rooms that follow the deck (v3). */
+export function setRoomShape(p:Project,follow:boolean):Project{
+  if(!isNetwork(p))throw Error("Rooms that follow the deck need a corridor-network project.");
+  if(follow===followsDeck(p))return p;
+  const q=structuredClone(p);
+  if(follow){
+    q.version="concept-project-v3";q.requirements.rule_version="metric-engineering-v2";
+    for(const r of q.design.rooms){
+      // At least the largest allowed rectangle, so no room loses a shape it had.
+      const biggest=Math.max(...r.shapes_m.map(([w,h])=>w*h));
+      r.max_area_m2=round4(Math.max(r.min_area_m2*(1+AREA_SLACK),biggest));
+      q.requirements.rooms[r.id].min_fill=MIN_FILL;
+    }
+  }else{
+    q.version="concept-project-v2";q.requirements.rule_version="metric-engineering-v1";
+    for(const r of q.design.rooms){delete r.max_area_m2;delete q.requirements.rooms[r.id].min_fill}
+  }
+  return q;
+}
 const safeId=(s:string)=>s.length>0&&s.length<=100&&!/[\x00-\x1f\x7f]/.test(s)&&!["__proto__","constructor","prototype"].includes(s);
 function positive(s:string,name:string){const v=Number(s);if(!s.trim()||!Number.isFinite(v)||v<=0)throw Error(name+" must be positive and finite.");return v}
 export function roomDraft(p:Project,id:string|null):RoomDraft{
   const r=p.design.rooms.find(v=>v.id===id),d=p.design.delta_m;
-  if(!r){let n=1;while(p.design.rooms.some(v=>v.id==="Room-"+n))n++;return {id:"Room-"+n,area:String(30*d*d),shapes:(5*d)+", "+(6*d),zone:"",side:String(5*d),contact:String(2*d),path:"30"}}
+  if(!r){let n=1;while(p.design.rooms.some(v=>v.id==="Room-"+n))n++;return {id:"Room-"+n,area:String(30*d*d),maxArea:String(30*d*d),fill:String(MIN_FILL),shapes:(5*d)+", "+(6*d),zone:"",side:String(5*d),contact:String(2*d),path:"30"}}
   const rule=p.requirements.rooms[r.id];if(!rule)throw Error("Missing room requirements.");
-  return {id:r.id,area:String(r.min_area_m2),shapes:r.shapes_m.map(s=>s.join(", ")).join("\n"),zone:rule.zone??"",side:String(rule.min_side_m),contact:String(rule.min_contact_m),path:String(rule.max_corridor_path_m)};
+  return {id:r.id,area:String(r.min_area_m2),maxArea:String(r.max_area_m2??""),fill:String(rule.min_fill??""),shapes:r.shapes_m.map(s=>s.join(", ")).join("\n"),zone:rule.zone??"",side:String(rule.min_side_m),contact:String(rule.min_contact_m),path:String(rule.max_corridor_path_m)};
 }
 export function parseRoom(p:Project,oldId:string|null,draft:RoomDraft):{room:Room;rule:Rule}{
   const id=draft.id.trim(),d=p.design.delta_m;
@@ -33,7 +57,11 @@ export function parseRoom(p:Project,oldId:string|null,draft:RoomDraft):{room:Roo
   });
   if(new Set(shapes.map(v=>v.join(","))).size!==shapes.length)throw Error("Duplicate allowed shape.");
   if(!shapes.some(([w,h])=>Math.min(w,h)+1e-8>=side&&Math.max(w,h)+1e-8>=contact))throw Error("No allowed shape meets the minimum side and wall-contact bounds.");
-  return {room:{id,min_area_m2:area,shapes_m:shapes},rule:{zone:draft.zone||null,min_side_m:side,min_contact_m:contact,max_corridor_path_m:path}};
+  if(!followsDeck(p))return {room:{id,min_area_m2:area,shapes_m:shapes},rule:{zone:draft.zone||null,min_side_m:side,min_contact_m:contact,max_corridor_path_m:path}};
+  const top=positive(draft.maxArea,"Maximum area"),fill=Number(draft.fill);
+  if(top<area)throw Error("Maximum area must be at least the minimum area.");
+  if(!draft.fill.trim()||!Number.isFinite(fill)||fill<.3||fill>1)throw Error("Minimum fill must be between 0.3 and 1.");
+  return {room:{id,min_area_m2:area,max_area_m2:top,shapes_m:shapes},rule:{zone:draft.zone||null,min_side_m:side,min_contact_m:contact,max_corridor_path_m:path,min_fill:fill}};
 }
 export function saveRoom(p:Project,oldId:string|null,draft:RoomDraft):Project{
   const {room,rule}=parseRoom(p,oldId,draft),q=structuredClone(p),id=room.id;

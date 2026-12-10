@@ -12,6 +12,7 @@ export function rankPublished(alternatives:Alternative[],weights:Weights){
   return [{alternative:a,score:criteria.reduce((s,[k])=>s+contributions[k],0),contributions}];
  }).sort((a,b)=>a.score-b.score||a.alternative.id.localeCompare(b.alternative.id));
 }
+/** Mean 1 − IoU of each room's grid rectangle (for rooms that follow the deck, the rectangle before clipping), and the share of moved access cells. */
 export function footprintDifference(a:Room[],b:Room[]){
  const by=new Map(b.map(r=>[r.id,r]));
  if(!a.length||a.length!==b.length||by.size!==b.length||new Set(a.map(r=>r.id)).size!==a.length||a.some(r=>!by.has(r.id)))throw Error("Different room programs.");

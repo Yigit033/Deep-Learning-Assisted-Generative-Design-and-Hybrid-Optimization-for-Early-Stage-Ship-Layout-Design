@@ -1,7 +1,7 @@
 import {useState} from "react";
 import type {Result,Alternative} from "./resultModel";
 import {roomColor} from "./resultModel";
-import {bounds,path} from "./geometry";
+import {bounds,path,labelPoint} from "./geometry";
 import {criteria,DEFAULT} from "./preferences";
 import {rankPublished,footprintDifference,physicalPoint} from "./comparison";
 import type {Weights} from "./comparison";
@@ -12,7 +12,7 @@ function Preview({result,design}:{result:Result;design:Alternative}){
  <path d={path(p.design.boundary)} fill="#233749" stroke="#a3bacc" fillRule="evenodd" vectorEffect="non-scaling-stroke"/>
  <path d={path(p.design.circulation)} fill="#657d90" fillRule="evenodd"/>
  {p.design.exclusions.map((g,i)=><path key={i} d={path(g)} fill="#995e46" fillRule="evenodd"/>)}
- {design.rooms.map(r=><g key={r.id}><rect data-compare-room={r.id} x={r.x} y={-r.y-r.h} width={r.w} height={r.h} fill={roomColor(r.zone)} fillOpacity=".55" stroke={roomColor(r.zone)} vectorEffect="non-scaling-stroke"/><text x={r.x+r.w/2} y={-r.y-r.h/2} fontSize={Math.min(r.h*.24,r.w/(r.id.length*.57+1),.65)} textAnchor="middle" dominantBaseline="central" fill="#edf4f9">{r.id}</text></g>)}</svg>
+ {design.rooms.map(r=>{const [lx,ly]=r.outline?labelPoint(r.outline):[r.x+r.w/2,r.y+r.h/2];return <g key={r.id}>{r.outline?<path data-compare-room={r.id} d={r.outline.map(([x,y],i)=>(i?"L":"M")+x+" "+(-y)).join(" ")+" Z"} fill={roomColor(r.zone)} fillOpacity=".55" stroke={roomColor(r.zone)} vectorEffect="non-scaling-stroke"/>:<rect data-compare-room={r.id} x={r.x} y={-r.y-r.h} width={r.w} height={r.h} fill={roomColor(r.zone)} fillOpacity=".55" stroke={roomColor(r.zone)} vectorEffect="non-scaling-stroke"/>}<text x={lx} y={-ly} fontSize={Math.min(r.h*.24,r.w/(r.id.length*.57+1),.65)} textAnchor="middle" dominantBaseline="central" fill="#edf4f9">{r.id}</text></g>})}</svg>
 }
 export function IntelligenceExplorer({result,onOpen}:{result:Result;onOpen:(id:string)=>void}){
  const {alternatives:a,project,report}=result;

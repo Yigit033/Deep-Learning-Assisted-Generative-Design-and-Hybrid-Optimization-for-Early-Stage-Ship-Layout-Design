@@ -203,10 +203,12 @@ class TakeoffTests(unittest.TestCase):
         self.assertEqual(results[1.0]["status"], "NO_FEASIBLE_FOUND_WITHIN_BUDGET")
         self.assertEqual(results[1.0]["phases"][0]["status"], "INFEASIBLE")
         self.assertEqual(results[0.7]["status"], "FEASIBLE_ALTERNATIVES")
+        # Whole rectangles are proven impossible, so every design must clip
+        # some room; which one depends on the search, not on the deck.
         for d in results[0.7]["designs"]:
-            row = next(x for x in d["audit"]["rooms"] if x["room_id"] == "Bow")
-            self.assertLess(row["fill"], 1.0)
-            self.assertGreaterEqual(row["fill"] + 1e-7, 0.7)
+            fills = [x.get("fill", 1.0) for x in d["audit"]["rooms"]]
+            self.assertLess(min(fills), 1.0)
+            self.assertGreaterEqual(min(fills) + 1e-7, 0.7)
 
     def test_build_is_deterministic(self):
         t = takeoff_from(self.review)

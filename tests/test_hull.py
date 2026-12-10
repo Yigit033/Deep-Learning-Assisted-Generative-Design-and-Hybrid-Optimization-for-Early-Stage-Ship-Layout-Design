@@ -289,7 +289,8 @@ class HullProjectTests(unittest.TestCase):
         _, _, legacy = generate(hull_project(self.ROOMS, version="concept-project-v2", **kw), 4.0, 3, strategy="robust")
         self.assertEqual(legacy["status"], "NO_FEASIBLE_FOUND_WITHIN_BUDGET")
         self.assertEqual(legacy["phases"][0]["status"], "INFEASIBLE")
-        _, archive, report = generate(hull_project(self.ROOMS, **kw), 4.0, 3, strategy="robust")
+        from ship_layout.design_intelligence import DEFAULT
+        _, archive, report = generate(hull_project(self.ROOMS, **kw), 4.0, 3, strategy="robust", design_preferences=DEFAULT)
         self.assertEqual(report["status"], "FEASIBLE_ALTERNATIVES")
         self.assertEqual(report["version"], "concept-project-v3")
         self.assertIn("clipped by the deck outline and fixed spaces", report["scope"])
@@ -300,6 +301,14 @@ class HullProjectTests(unittest.TestCase):
             walls = {(w["a"], w["b"]): w for w in audit["adjacency"]}
             self.assertGreater(walls[("R4", "R5")]["shared_wall_m"], 0)
             self.assertEqual(walls[("R0", "R2")]["shared_wall_m"], 0)
+        # The physical assessment carries the clipped outline the studio draws.
+        audits = {d["id"]: {r["room_id"]: r for r in d["audit"]["rooms"]} for d in report["designs"]}
+        for alt in report["design_intelligence"]["alternatives"]:
+            for r in alt["assessment"]["rooms"]:
+                a = audits.get(alt["id"], {}).get(r["room_id"])
+                if a is not None:
+                    self.assertEqual(r.get("polygon_m"), a.get("polygon_m"))
+            self.assertTrue(any("polygon_m" in r for r in alt["assessment"]["rooms"]))
         json.dumps(report, allow_nan=False)
 
     def test_bundle_exports_clipped_outlines(self):

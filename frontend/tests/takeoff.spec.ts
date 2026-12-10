@@ -100,6 +100,10 @@ test("deck takeoff turns a reviewed drawing into a validated concept project",as
  await expect(report).toBeVisible({timeout:60000});
  await expect(report.locator("tbody tr")).toHaveCount(6);
  await expect(report).toContainText("Owner cabin");
+ // Traced decks become rooms that follow the deck (concept-project-v3).
+ await expect(report).toContainText("Follows the deck · fill ≥ 70.0%");
+ await expect(report.getByRole("columnheader",{name:"As-built fill"})).toBeVisible();
+ await expect(panel.getByLabel("Minimum fill")).toHaveValue("0.7");
  // Editing the takeoff invalidates the built project.
  await panel.getByLabel("Area tolerance").fill("0.1");
  await expect(report).toBeHidden();
@@ -113,6 +117,7 @@ test("deck takeoff turns a reviewed drawing into a validated concept project",as
  const note=page.getByRole("note",{name:"Project provenance"});
  await expect(note).toContainText("FROM DRAWING TAKEOFF");
  await expect(note).toContainText("6 rooms");
+ await expect(page.getByRole("group",{name:"Room shape"}).getByRole("button",{name:"Follow the deck"})).toHaveAttribute("aria-pressed","true");
  await expect(page.getByRole("heading",{name:/^takeoff-[0-9a-f]{8}-/})).toBeVisible();
  await page.getByRole("button",{name:"Validate geometry"}).click();
  await expect(page.getByText("Validated input")).toBeVisible({timeout:60000});
