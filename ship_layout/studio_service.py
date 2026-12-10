@@ -7,7 +7,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import urlsplit
-from .concept_project import compile_project,VERSION,NETWORK_VERSION
+from .concept_project import compile_project,VERSION,NETWORK_VERSION,HULL_VERSION
 from .design_intelligence import DEFAULT,preferences
 from .suite import canonical_hash
 from .workspace_lock import WorkspaceLock
@@ -58,13 +58,13 @@ def validate_request(raw,model_ready):
         _fail(422,"INVALID_SEED","Invalid integer seed.")
     if strategy not in ("robust","legacy","repair","nsga2") or type(ai) is not bool:
         _fail(422,"INVALID_STRATEGY","Unknown strategy or AI switch.")
-    if not isinstance(p,dict) or p.get("version") not in (VERSION,NETWORK_VERSION):
+    if not isinstance(p,dict) or p.get("version") not in (VERSION,NETWORK_VERSION,HULL_VERSION):
         _fail(422,"INVALID_PROJECT","Unsupported project schema.")
     # Exact binary grid sizes only: otherwise solver cells and the independent
     # audit disagree by ~1e-16 m and a job fails after the search.
     if not isinstance(p.get("design"),dict) or p["design"].get("delta_m") not in GRIDS:
         _fail(422,"INVALID_GRID","Grid resolution must be 1, 0.5, 0.25, 0.125 or 0.0625 m.")
-    if strategy=="repair" and p["version"]!=NETWORK_VERSION:
+    if strategy=="repair" and p["version"] not in (NETWORK_VERSION,HULL_VERSION):
         _fail(422,"INVALID_STRATEGY","Repair requires a network project.")
     if ai and (not model_ready or p["version"]!=NETWORK_VERSION or strategy=="nsga2"):
         _fail(422,"AI_UNAVAILABLE","AI requires configured network checkpoints and a compatible strategy.")

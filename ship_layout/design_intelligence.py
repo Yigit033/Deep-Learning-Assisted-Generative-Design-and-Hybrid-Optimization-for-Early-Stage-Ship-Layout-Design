@@ -61,7 +61,7 @@ def _ratio(a,b):
     return a/b if b else None
 
 def assess(c,layout):
-    from shapely.geometry import box
+    from shapely.geometry import box,Polygon
     from shapely.ops import unary_union
     s=c.scenario;d=s.delta_m;audit=c.validate(layout)
     q=objectives(s,layout)
@@ -69,7 +69,8 @@ def assess(c,layout):
     boundary=polygon(c.raw["boundary"]);hall=polygon(c.raw["circulation"])
     fixed=unary_union([polygon(v) for v in c.raw["exclusions"]])
     usable=boundary.difference(hall.union(fixed))
-    room_poly={r["room_id"]:box(r["x_m"],r["y_m"],r["x_m"]+r["w_m"],r["y_m"]+r["h_m"]) for r in audit["rooms"]}
+    # Rooms that follow the hull carry their clipped outline.
+    room_poly={r["room_id"]:Polygon(r["polygon_m"]) if "polygon_m" in r else box(r["x_m"],r["y_m"],r["x_m"]+r["w_m"],r["y_m"]+r["h_m"]) for r in audit["rooms"]}
     occupied=unary_union(list(room_poly.values()));free=usable.difference(occupied)
     parts=sorted(_parts(free),key=lambda p:p.area,reverse=True)
     if not isclose(usable.area,occupied.area+free.area,rel_tol=1e-9,abs_tol=1e-7):raise RuntimeError("usable area balance mismatch")

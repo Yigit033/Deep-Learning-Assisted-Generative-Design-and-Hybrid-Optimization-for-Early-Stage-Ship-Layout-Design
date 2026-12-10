@@ -18,17 +18,23 @@ from .concept_export import export_design
 
 VERSION="concept-project-v1"
 NETWORK_VERSION="concept-project-v2"
+# v3: v2 whose rooms follow the deck. Each room is a grid rectangle clipped by
+# the deck outline and fixed spaces, with an area range (min/max_area_m2),
+# under rule contract metric-engineering-v2 (min_fill).
+HULL_VERSION="concept-project-v3"
+NETWORK_VERSIONS=(NETWORK_VERSION,HULL_VERSION)
 # robust (product default): exact CP-SAT packing first, then constructive search,
 # NSGA-II and Pareto repair. legacy, repair and nsga2 are kept unchanged so
 # frozen thesis evaluations stay reproducible.
 STRATEGIES=("robust","legacy","repair","nsga2")
+HULL_SCOPE="Declared civilian single-deck concept geometry, fixed orthogonal corridor network; rooms are grid rectangles clipped by the deck outline and fixed spaces (straight bulkheads, outboard side following the hull); no certification."
 SCOPE="Civilian single-deck concept design, declared geometry and requirements only. Fixed rectangular corridor and rectangular rooms. No ship-class, escape, stability or structural certification."
 
 def compile_project(project):
     if not isinstance(project,dict):raise ValueError("project object required")
     version=project.get("version")
-    if version not in (VERSION,NETWORK_VERSION):raise ValueError("unsupported project schema")
-    expanded=version==NETWORK_VERSION
+    if version not in (VERSION,)+NETWORK_VERSIONS:raise ValueError("unsupported project schema")
+    expanded=version in NETWORK_VERSIONS
     keys(project,("version","design","requirements","corridor_segments") if expanded else ("version","design","requirements"))
     if expanded and (not isinstance(project["corridor_segments"],list) or not project["corridor_segments"]):
         raise ValueError("v2 requires explicit nonempty corridor_segments")
@@ -36,16 +42,23 @@ def compile_project(project):
     keys(raw,("id","source_kind","units","delta_m","boundary","circulation","exclusions","access_points_m","rooms","relations","required","forbidden"))
     if raw["source_kind"]!="declared_concept_design":raise ValueError("explicit declared concept geometry required; real source admission is separate")
     if not isinstance(raw["rooms"],list):raise ValueError("room program must be a list")
-    for r in raw["rooms"]:keys(r,("id","min_area_m2","shapes_m"))
-    c=compile_engineering(raw,spec,corridor_segments=project["corridor_segments"] if expanded else None,expanded=expanded)
-    if sum(r.min_area_cells for r in c.scenario.rooms)>c.mapping["available_grid_area_m2"]/c.scenario.delta_m**2+1e-7:
+    hull=version==HULL_VERSION
+    for r in raw["rooms"]:keys(r,("id","min_area_m2","max_area_m2","shapes_m") if hull else ("id","min_area_m2","shapes_m"))
+    c=compile_engineering(raw,spec,corridor_segments=project["corridor_segments"] if expanded else None,expanded=expanded,hull=hull)
+    if hull:
+        if sum(r["min_area_m2"] for r in raw["rooms"])>c.mapping["available_grid_area_m2"]+1e-7:
+            raise ValueError("room minimum areas exceed grid capacity")
+    elif sum(r.min_area_cells for r in c.scenario.rooms)>c.mapping["available_grid_area_m2"]/c.scenario.delta_m**2+1e-7:
         raise ValueError("room minimum areas exceed grid capacity")
     return c
 
 def generate(project,seconds,seed,models=None,*,strategy="legacy",design_preferences=None):
     """Sequential multi-start portfolio; same absolute solver deadline across phases."""
     if strategy not in STRATEGIES:raise ValueError("unknown optimization strategy")
-    if strategy=="repair" and project.get("version")!=NETWORK_VERSION:raise ValueError("repair strategy requires network project")
+    network=project.get("version") in NETWORK_VERSIONS
+    if strategy=="repair" and not network:raise ValueError("repair strategy requires network project")
+    if models is not None and project.get("version")==HULL_VERSION:
+        raise ValueError("learned rankers were trained on rectangular rooms; they are not admitted for rooms that follow the hull")
     if strategy=="nsga2" and models is not None:raise ValueError("NSGA-only strategy cannot accept learned models")
     if type(seconds) not in (int,float) or not math.isfinite(seconds) or not 0<seconds<=120:
         raise ValueError("search budget must be positive and at most 120 seconds")
@@ -71,8 +84,8 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
         # feasible designs (well under a second on ordinary programmes) or at
         # half the budget on tightly packed ones. Unused time flows onward to
         # constructive search, NSGA-II and Pareto repair.
-        plan=(("pack",.50),(guide,.10),("nsga2",.10),("repair",.30)) if project["version"]==NETWORK_VERSION else (("pack",.50),(guide,.20),("nsga2",.30))
-    config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if project["version"]==NETWORK_VERSION else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
+        plan=(("pack",.50),(guide,.10),("nsga2",.10),("repair",.30)) if network else (("pack",.50),(guide,.20),("nsga2",.30))
+    config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if network else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
     pool=None
     if design_preferences is not None:
         from .design_intelligence import ObservedPool,preferences
@@ -134,7 +147,7 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
                         "room_area_m2":occupied,
                         "available_area_occupancy":occupied/c.mapping["available_continuous_area_m2"],
                         "placements":[asdict(p) for p in layout],"audit":audit})
-    report={"version":project["version"],"optimization_strategy":strategy,"phase_plan":[list(v) for v in plan],"project_sha256":canonical_hash(project),"scope":SCOPE if project["version"]==VERSION else "Declared civilian single-deck concept geometry, fixed orthogonal corridor network and rectangular rooms; no certification.","seed":seed,
+    report={"version":project["version"],"optimization_strategy":strategy,"phase_plan":[list(v) for v in plan],"project_sha256":canonical_hash(project),"scope":SCOPE if project["version"]==VERSION else HULL_SCOPE if project["version"]==HULL_VERSION else "Declared civilian single-deck concept geometry, fixed orthogonal corridor network and rectangular rooms; no certification.","seed":seed,
             "circulation_network":c.circulation_network,"learned_policy_admitted":models is not None,
             "declared_project":True,"verified_real_vessel":False,"model_digests":models.digests if models is not None else None,
             "search_budget_s":seconds,"search_elapsed_s":search_s,"compile_s":compile_s,"warm_import_s":warm_s,

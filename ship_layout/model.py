@@ -1,6 +1,6 @@
 """Strict integer-grid scenario contract; no external dependencies."""
 from dataclasses import dataclass
-from math import isfinite
+from math import fsum, isfinite
 
 Cell = tuple[int, int]
 Pair = tuple[str, str]
@@ -39,6 +39,82 @@ class Room:
     shapes: tuple[Cell, ...]
 
 
+HULL_EPS = 1e-9
+
+
+@dataclass(frozen=True)
+class Hull:
+    """Rooms that follow the deck: each room is its grid rectangle intersected
+    with the free deck (the deck outline without fixed spaces).
+
+    Only cells the free deck's edge cuts need data; every other free cell is
+    whole.
+
+    * ``share``: ((cell, s), ...) for each such cell, where s in [0, 1) is the
+      share of the cell that is free deck (0 = none; a room's rectangle may
+      overhang it).
+    * ``edge``: (((a, b), s), ...) for each pair of 4-neighbouring cells, at
+      least one of them cut, with a < b: the length the two cells' free parts
+      share, as a share of the cell side. Rooms touch only through edges
+      with s > 0, and a door needs a whole edge (s = 1).
+    * ``area_m2``: ((room_id, minimum, maximum), ...), each room's area range
+      in m2. A room's area is the sum of its cell shares times the cell area.
+    * ``islands``: ((x0, y0, x1, y1), ...), inclusive cell ranges spanning
+      each fixed space or hole in the deck. A rectangle spanning one would
+      surround it, so it is not a room.
+
+    Cells whose free part is not one piece are reserved by the compiler, so a
+    room is connected exactly when its cut cells are connected through edges
+    with s > 0.
+    """
+    share: tuple
+    edge: tuple
+    area_m2: tuple
+    islands: tuple = ()
+
+    def __post_init__(self):
+        object.__setattr__(self, "_share", dict(self.share))
+        object.__setattr__(self, "_edge", dict(self.edge))
+        object.__setattr__(self, "_limits", {r: (lo, hi) for r, lo, hi in self.area_m2})
+
+    def cell(self, c):
+        return self._share.get(c, 1.0)
+
+    def side(self, a, b):
+        """Shared length of neighbouring cells a and b, as a share of the side."""
+        return self._edge.get((a, b) if a < b else (b, a), 1.0)
+
+    def limits(self, room_id):
+        """(minimum, maximum) area in m2."""
+        return self._limits[room_id]
+
+    def area(self, cells):
+        """Exactly rounded, so the result does not depend on iteration order."""
+        return fsum(self._share.get(c, 1.0) for c in cells)
+
+    def connected(self, cells):
+        """Deck parts of ``cells`` form one piece (cells wholly outside ignored)."""
+        inside = [c for c in cells if self._share.get(c, 1.0) > HULL_EPS]
+        if not inside:
+            return False
+        todo, seen = [inside[0]], {inside[0]}
+        members = set(inside)
+        while todo:
+            c = todo.pop()
+            for n in neighbors(c):
+                if n in members and n not in seen and self.side(c, n) > HULL_EPS:
+                    seen.add(n)
+                    todo.append(n)
+        return len(seen) == len(members)
+
+    def surrounds(self, x, y, w, h):
+        """The rectangle spans a fixed space or hole."""
+        return any(x <= a and c < x + w and y <= b and d < y + h for a, b, c, d in self.islands)
+
+    def touch(self, a, b):
+        return any(n in b and self.side(c, n) > HULL_EPS for c in a for n in neighbors(c))
+
+
 @dataclass(frozen=True)
 class Scenario:
     id: str
@@ -52,6 +128,7 @@ class Scenario:
     relations: tuple[tuple[str,str,int], ...]
     required: frozenset[Pair]
     forbidden: frozenset[Pair]
+    hull: Hull | None = None
 
 
 @dataclass(frozen=True, order=True)

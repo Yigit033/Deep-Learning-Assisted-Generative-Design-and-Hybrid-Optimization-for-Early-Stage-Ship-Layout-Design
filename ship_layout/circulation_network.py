@@ -41,15 +41,20 @@ def validate_segments(raw,segments,min_width,origin):
             "minimum_segment_width_m":min(min(g.bounds[2]-g.bounds[0],g.bounds[3]-g.bounds[1]) for g in shapes),
             "declared_min_width_m":min_width,"scope":"segment and joint span checks, not certified clear widths or escape routes"}
 
-def continuous_contact(room,hall,marker):
-    """Contiguous shared length on the selected straight room wall only."""
+def continuous_contact(room,hall,marker,frame=None):
+    """Contiguous shared length on the selected straight room wall only.
+
+    ``frame``: the bounding rectangle of a room the deck outline clips. Its
+    walls are measured where they are still room boundary.
+    """
     from shapely.geometry import LineString
     from shapely.ops import unary_union,linemerge
-    x,y,X,Y=room.bounds
+    x,y,X,Y=(room if frame is None else frame).bounds
     result=0.
     for a,b in (((x,y),(X,y)),((X,y),(X,Y)),((X,Y),(x,Y)),((x,Y),(x,y))):
         wall=LineString([a,b])
         if wall.distance(marker)>EPS:continue
+        if frame is not None:wall=wall.intersection(room.boundary)
         g=wall.intersection(hall.boundary)
         if g.geom_type=="LineString":parts=[g]
         else:

@@ -2,18 +2,28 @@
 from html import escape
 from math import isclose
 from .metric_geometry import polygon
+from .metric_bridge import room_polygon,ring,free_deck
 
 def entities(c,layout):
     s=c.scenario;ox,oy=c.mapping["origin_m"];d=s.delta_m
     rings=[];labels=[];access=[]
+    free=free_deck(c.raw) if s.hull is not None else None
     def add(layer,spec):
         for r in [spec["shell"]]+spec["holes"]:rings.append((layer,[tuple(map(float,p)) for p in r[:-1]]))
     add("DECK",c.raw["boundary"]);add("CIRCULATION",c.raw["circulation"])
     for x in c.raw["exclusions"]:add("FIXED",x)
     for p in layout:
         x,y=ox+p.x*d,oy+p.y*d;w,h=p.w*d,p.h*d
-        rings.append(("ROOM",[(x,y),(x+w,y),(x+w,y+h),(x,y+h)]))
-        labels.append((p.room_id,(x+w/2,y+h/2)))
+        if s.hull is None:
+            rings.append(("ROOM",[(x,y),(x+w,y),(x+w,y+h),(x,y+h)]))
+            labels.append((p.room_id,(x+w/2,y+h/2)))
+        else:
+            # Rooms that follow the hull: the clipped outline, labelled at its
+            # centroid, or inside it when the outline is too curved for that.
+            g=room_polygon(c.raw,s,(ox,oy),p,free)
+            rings.append(("ROOM",[tuple(v) for v in ring(g)[:-1]]))
+            at=g.centroid if g.contains(g.centroid) else g.representative_point()
+            labels.append((p.room_id,(at.x,at.y)))
         access.append((ox+(p.access[0]+.5)*d,oy+(p.access[1]+.5)*d))
     return rings,labels,access
 
