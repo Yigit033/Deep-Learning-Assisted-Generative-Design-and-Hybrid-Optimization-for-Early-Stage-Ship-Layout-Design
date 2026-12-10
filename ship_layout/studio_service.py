@@ -11,6 +11,7 @@ from .concept_project import compile_project,VERSION,NETWORK_VERSION
 from .design_intelligence import DEFAULT,preferences
 from .suite import canonical_hash
 from .workspace_lock import WorkspaceLock
+from .takeoff import GRIDS
 
 API="studio-api-v1"
 MAX_BODY=512*1024
@@ -59,6 +60,10 @@ def validate_request(raw,model_ready):
         _fail(422,"INVALID_STRATEGY","Unknown strategy or AI switch.")
     if not isinstance(p,dict) or p.get("version") not in (VERSION,NETWORK_VERSION):
         _fail(422,"INVALID_PROJECT","Unsupported project schema.")
+    # Exact binary grid sizes only: otherwise solver cells and the independent
+    # audit disagree by ~1e-16 m and a job fails after the search.
+    if not isinstance(p.get("design"),dict) or p["design"].get("delta_m") not in GRIDS:
+        _fail(422,"INVALID_GRID","Grid resolution must be 1, 0.5, 0.25, 0.125 or 0.0625 m.")
     if strategy=="repair" and p["version"]!=NETWORK_VERSION:
         _fail(422,"INVALID_STRATEGY","Repair requires a network project.")
     if ai and (not model_ready or p["version"]!=NETWORK_VERSION or strategy=="nsga2"):
@@ -322,6 +327,34 @@ class Handler(BaseHTTPRequestHandler):
         try:return strict_json(raw)
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
+    def takeoff(self,action,payload):
+        """Room proposal from a click, or takeoff-to-project, against the server's own review.
+
+        Geometry is never taken from the browser's copy of the drawing: the
+        proposal reads the reviewed linework held here, and a takeoff must
+        name the review it was traced on and carry that drawing's hash.
+        """
+        from .takeoff import build_project,propose_room
+        from shapely.errors import GEOSException
+        s=self.server.studio;scan=s.gap_snapshot
+        if not isinstance(payload,dict) or not isinstance(payload.get("review_id"),str):
+            _fail(400,"INVALID_REQUEST","Expected an object with review_id.")
+        if not scan or payload["review_id"]!=scan["review_id"]:
+            _fail(409,"REVIEW_EXPIRED","The drawing review expired or changed; reload the drawing.")
+        if not s.cad_gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD operation is active.")
+        try:
+            if action=="propose":
+                if set(payload)!={"review_id","seed","meters_per_unit","layers","door_m"}:
+                    _fail(400,"INVALID_REQUEST","Expected review_id, seed, meters_per_unit, layers and door_m.")
+                p=propose_room(scan,payload["seed"],meters_per_unit=payload["meters_per_unit"],
+                               layers=payload["layers"],door_m=payload["door_m"])
+                return {"proposal":p}
+            if set(payload)!={"review_id","takeoff"}:_fail(400,"INVALID_REQUEST","Expected review_id and takeoff.")
+            return build_project(payload["takeoff"],review=scan)
+        except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:
+            _fail(422,"TAKEOFF_INVALID",str(e)[:600])
+        finally:s.cad_gate.release()
+
     def inspect_cad(self,review=False):
         gate=self.server.studio.cad_gate
         if not gate.acquire(blocking=False):_fail(409,"CAD_BUSY","Another CAD inspection is active.")
@@ -329,7 +362,7 @@ class Handler(BaseHTTPRequestHandler):
             value=self._inspect_cad(review)
             if review:
                 value["review_id"]=secrets.token_hex(16)
-                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","lines","sha256","original_sha256")}
+                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","lines","labels","sha256","original_sha256")}
         finally:gate.release()
         # Release the CAD slot before publishing a successful response, so a
         # sequential client can immediately begin another inspection.
@@ -420,6 +453,8 @@ class Handler(BaseHTTPRequestHandler):
                     except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:_fail(422,"REVISION_INPUT_INVALID",str(e)[:350])
                 finally:s.cad_gate.release()
                 return self.json(200,v)
+            if post and path in ("/api/v1/cad/takeoff/propose","/api/v1/cad/takeoff/project"):
+                return self.json(200,self.takeoff(path.rsplit("/",1)[1],self.body()))
             if post and path=="/api/v1/cad/conditional-rules":
                 from .gap_rules import evaluate
                 try:v=evaluate(self.body())
