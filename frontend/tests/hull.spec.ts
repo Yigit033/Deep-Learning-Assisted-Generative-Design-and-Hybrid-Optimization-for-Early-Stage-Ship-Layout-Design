@@ -25,7 +25,7 @@ function hullProject(){
 
 test("rooms follow a curved hull: program fields, room-shape switch and clipped 2D/3D results",async({page})=>{
  await page.goto("/studio/");
- await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
  await page.getByLabel("Import project JSON").setInputFiles({name:"bow.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(hullProject()))});
  await expect(page.getByRole("heading",{name:"bow",exact:true})).toBeVisible();
  const shape=page.getByRole("group",{name:"Room shape"});
@@ -76,12 +76,16 @@ test("rooms follow a curved hull: program fields, room-shape switch and clipped 
  await expect(plan.locator("[data-room]")).toHaveCount(6);
  const clipped=plan.locator('path[data-clipped="true"]');
  expect(await clipped.count()).toBeGreaterThan(0);
+ // Exactly the rooms the deck cuts are drawn clipped; the rest stay rectangles.
 
  // The drawn outline is the audited polygon of the alternative on screen.
  const shown=await area.locator('.alternative[aria-pressed="true"] b').textContent();
  const rows=[...report.designs.map((d:{id:string;audit:{rooms:unknown[]}})=>({id:d.id,rooms:d.audit.rooms})),
   ...(report.design_intelligence?.alternatives??[]).map((a:{id:string;assessment:{rooms:unknown[]}})=>({id:a.id,rooms:a.assessment.rooms}))];
  const audit=rows.find(r=>r.id===shown)!.rooms as {room_id:string;polygon_m?:Pt[];fill?:number}[];
+ const cut=audit.filter(r=>(r.fill??1)<1-1e-9).map(r=>r.room_id).sort();
+ expect((await clipped.evaluateAll(els=>els.map(e=>e.getAttribute("data-room")!))).sort()).toEqual(cut);
+ expect(await plan.locator("rect[data-room]").count()).toBe(6-cut.length);
  const rid=(await clipped.first().getAttribute("data-room"))!,row=audit.find(r=>r.room_id===rid)!;
  expect(row.polygon_m).toBeTruthy();
  const d=(await clipped.first().getAttribute("d"))!;

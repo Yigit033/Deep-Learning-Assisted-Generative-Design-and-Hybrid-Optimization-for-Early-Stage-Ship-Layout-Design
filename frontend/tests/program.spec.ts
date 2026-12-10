@@ -2,10 +2,10 @@ import {test,expect} from "@playwright/test";
 import {readFile} from "node:fs/promises";
 test("program editing, symmetric relationships and actual CAD request snapshot",async({page})=>{
   await page.goto("/studio/");
-  await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
   await page.getByLabel("Template",{exact:true}).selectOption("concept10");
   await page.getByRole("button",{name:"Load",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"concept-project-10"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"concept-project-10",exact:true})).toBeVisible();
   const form=page.getByRole("region",{name:"Room requirements"});
   await page.getByRole("button",{name:"Cabin-1",exact:true}).click();
   await form.getByLabel("Room ID").fill("Cabin-2");

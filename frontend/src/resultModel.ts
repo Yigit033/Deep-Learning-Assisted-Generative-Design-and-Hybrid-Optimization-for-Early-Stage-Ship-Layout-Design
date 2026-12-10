@@ -20,7 +20,7 @@ export function decodeResult(projectData:unknown,report:Report,expectedHash:stri
  const ids=new Set(project.design.rooms.map(r=>r.id));
  const clipped=followsDeck(project);
  // Clipped outlines come from the server audit: accept them only for rooms that follow the deck,
- // as closed finite rings inside their grid rectangle.
+ // as closed finite rings inside their grid rectangle, and draw them only where the deck cuts the room.
  function outlined(rr:Room[],rows:Outline[]):Room[]{
    const by=new Map(rows.map(r=>[r.room_id,r]));
    return rr.map(r=>{const o=by.get(r.id);if(!o?.polygon_m)return r;
@@ -29,7 +29,8 @@ export function decodeResult(projectData:unknown,report:Report,expectedHash:stri
      if(!Array.isArray(ring)||ring.length<4||!ring.every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite))||ring[0][0]!==ring[ring.length-1][0]||ring[0][1]!==ring[ring.length-1][1])throw Error("Invalid clipped room outline.");
      if(ring.some(([x,y])=>x<r.x-tol||y<r.y-tol||x>r.x+r.w+tol||y>r.y+r.h+tol))throw Error("Clipped room outside its rectangle.");
      if(typeof o.fill!=="number"||!(o.fill>0&&o.fill<=1+1e-9))throw Error("Invalid room fill.");
-     return {...r,outline:ring,fill:o.fill}});
+     // The audit lists every room of a v3 project; one the deck does not cut is its whole rectangle.
+     return o.fill<1-1e-9?{...r,outline:ring,fill:o.fill}:r});
  }
  function rooms(placements:Placement[]):Room[]{
    if(!Array.isArray(placements)||placements.length!==ids.size||new Set(placements.map(p=>p.room_id)).size!==ids.size)throw Error("Incomplete result room program.");

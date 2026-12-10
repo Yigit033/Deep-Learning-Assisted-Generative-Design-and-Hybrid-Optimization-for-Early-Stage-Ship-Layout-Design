@@ -46,7 +46,7 @@ Without the launcher, use `python -m ship_layout.studio_service --workspace resu
 
    The experimental AI ranker stays off for these projects. Relations go in a symmetric matrix: distance weight plus required or forbidden adjacency.
 3. **Generate.** Choose the search budget (1–120 s), seed, strategy and preference weights. **Robust** (default) adds an exact packing solver for tightly packed programmes; `legacy`, `repair` and `nsga2` remain available and unchanged. One job runs at a time and can be cancelled.
-4. **Results.** Every published alternative is shown from the job's verified bundle, never from the current draft. The 2D view shows exact metric geometry. A room that follows the deck is drawn as its audited clipped outline, and when it is selected, its grid rectangle is dashed. The inspector gives its real area and fill. The 3D view is a schematic extrusion. A Pareto explorer, same-scale comparison and preference re-ranking are available, and DXF and SVG downloads are hash-checked.
+4. **Results.** Every published alternative is shown from the job's verified bundle, never from the current draft. The 2D view shows exact metric geometry. A room the deck cuts is drawn as its audited clipped outline, and when it is selected, its grid rectangle is dashed. Rooms the deck does not cut stay whole rectangles. The inspector gives its real area and fill. The 3D view is a schematic extrusion. A Pareto explorer, same-scale comparison and preference re-ranking are available, and DXF and SVG downloads are hash-checked.
 
 Validation in the browser is advisory. The Python engine re-validates every submission, and every returned layout passes an independent audit before it is published.
 

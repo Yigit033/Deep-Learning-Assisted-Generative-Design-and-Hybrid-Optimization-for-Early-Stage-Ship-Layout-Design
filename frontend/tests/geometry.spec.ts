@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 test("actual metric editor, undo, validation and CAD job",async({page})=>{
   await page.goto("/studio/");
-  await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
   await expect(page.getByRole("img",{name:"Metric deck editor"}).or(page.locator('svg[aria-label="Metric deck editor"]'))).toBeVisible();
   await page.getByRole("button",{name:"Validate geometry"}).click();
   await expect(page.getByText("Engineering input validated.")).toBeVisible();
@@ -23,7 +23,7 @@ test("actual metric editor, undo, validation and CAD job",async({page})=>{
   await page.screenshot({path:"test-results/geometry-workspace.png",fullPage:true});
   await page.getByLabel("Template",{exact:true}).selectOption("concept10");
   await page.getByRole("button",{name:"Load",exact:true}).click();
-  await expect(page.getByRole("heading",{name:"concept-project-10"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"concept-project-10",exact:true})).toBeVisible();
   await page.getByLabel("Search seconds").fill("8");
   const submitted=page.waitForResponse(r=>r.url().endsWith("/api/v1/jobs")&&r.request().method()==="POST"&&r.status()===202);
   await page.getByRole("button",{name:"Generate alternatives"}).click();

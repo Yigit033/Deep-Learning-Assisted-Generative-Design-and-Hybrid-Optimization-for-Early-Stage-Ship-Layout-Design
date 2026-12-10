@@ -1,7 +1,7 @@
 import {test,expect} from "@playwright/test";
 test("canvas wheel zoom does not scroll the document; outside scroll still works",async({page})=>{
   await page.goto("/studio/");
-  await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
   const canvas=page.locator('svg[aria-label="Metric deck editor"]');
   await canvas.scrollIntoViewIfNeeded();
   await canvas.hover({position:{x:180,y:150}});

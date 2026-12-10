@@ -4,8 +4,8 @@ import {mkdtempSync,readFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 test("DXF source upload, explicit unit/role mapping and real engine validation",async({page})=>{
- await page.goto("/studio/");await expect(page.getByRole("heading",{name:"network-concept-24"})).toBeVisible();
- await page.getByLabel("Template",{exact:true}).selectOption("concept10");await page.getByRole("button",{name:"Load",exact:true}).click();await expect(page.getByRole("heading",{name:"concept-project-10"})).toBeVisible();
+ await page.goto("/studio/");await expect(page.getByRole("heading",{name:"network-concept-24",exact:true})).toBeVisible();
+ await page.getByLabel("Template",{exact:true}).selectOption("concept10");await page.getByRole("button",{name:"Load",exact:true}).click();await expect(page.getByRole("heading",{name:"concept-project-10",exact:true})).toBeVisible();
  const dir=mkdtempSync(join(tmpdir(),"studio-cad-"));const file=join(dir,"fixture.dxf");
  try{
  execFileSync("python",["-c",`import json,ezdxf,sys
