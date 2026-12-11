@@ -44,6 +44,129 @@ def _workers():
     return max(1, min(8, (os.cpu_count() or 2) // 2))
 
 
+def admissible_rectangles(c, deadline):
+    """Distinct rectangles per room, each with its admissible doors.
+
+    Returns ``(rects, status)``: ``rects[room_id]`` is a list of
+    ``[placement, mask, border, doors]`` (cell bitboards only for rooms in
+    required or forbidden pairs, else ``None``), and ``status`` is ``None``,
+    ``"TIME_LIMIT"`` or ``"NO_DOMAIN"`` (a room with no admissible rectangle).
+
+    ``accepts`` combines rectangle conditions (minimum side, zone, fill) with
+    door conditions (corridor path, and the contiguous corridor contact of the
+    wall the door is on, which differs between doors of one rectangle). Door
+    conditions are checked for every door; once a door passes them,
+    ``accepts`` depends on the rectangle only and is cached per rectangle.
+    """
+    s = c.scenario
+    rects = {}
+    d_m = s.delta_m
+    # Cell bitboards are only needed for required and forbidden pairs.
+    # On large decks they would dominate memory, so other rooms keep None.
+    paired = {rid for pair in s.required | s.forbidden for rid in pair}
+    for r in s.rooms:
+        keep = r.id in paired
+        rule = c.spec["rooms"][r.id]
+        max_path = rule["max_corridor_path_m"] + EPS
+        min_contact = rule["min_contact_m"] - EPS
+        by_rect, verdict = {}, {}
+        for p, mask, border in _domain(s, r):
+            if perf_counter() >= deadline:
+                return rects, "TIME_LIMIT"
+            if c.nearest[p.access] * d_m > max_path or c.contact(p) < min_contact:
+                continue
+            key = (p.x, p.y, p.w, p.h)
+            ok = verdict.get(key)
+            if ok is None:
+                ok = verdict[key] = c.accepts(p)
+            if not ok:
+                continue
+            entry = by_rect.get(key)
+            if entry is None:
+                by_rect[key] = [p, mask, border, [p.access]] if keep else [p, None, None, [p.access]]
+            else:
+                entry[3].append(p.access)
+        if not by_rect:
+            return rects, "NO_DOMAIN"
+        rects[r.id] = list(by_rect.values())
+    return rects, None
+
+
+def feasibility_model(s, rects, deadline):
+    """CP-SAT model: one rectangle per room in ``rects``, no overlap, and the
+    required and forbidden pairs among those rooms.
+
+    Returns ``(model, index_vars, status)``; ``status`` is ``None`` or, when
+    the model cannot be built, ``"TIME_LIMIT"`` or ``"NO_DOMAIN"`` (a pair
+    with no compatible rectangles).
+    """
+    from ortools.sat.python import cp_model
+    model = cp_model.CpModel()
+    idx, xi, yi = {}, [], []
+    for rid, opts in rects.items():
+        v = idx[rid] = model.new_int_var(0, len(opts) - 1, f"k_{rid}")
+
+        def element(values, name):
+            e = model.new_int_var(min(values), max(values), f"{name}_{rid}")
+            model.add_element(v, values, e)
+            return e
+
+        x = element([o[0].x for o in opts], "x")
+        y = element([o[0].y for o in opts], "y")
+        w = element([o[0].w for o in opts], "w")
+        h = element([o[0].h for o in opts], "h")
+        xe = element([o[0].x + o[0].w for o in opts], "xe")
+        ye = element([o[0].y + o[0].h for o in opts], "ye")
+        xi.append(model.new_interval_var(x, w, xe, f"ix_{rid}"))
+        yi.append(model.new_interval_var(y, h, ye, f"iy_{rid}"))
+    model.add_no_overlap_2d(xi, yi)
+    for a, b in sorted(s.required | s.forbidden):
+        if a not in rects or b not in rects:
+            continue
+        allowed = [(i, j) for i, (p, m, bd, _) in enumerate(rects[a])
+                   for j, (q, qm, _, _) in enumerate(rects[b]) if compatible(s, p, m, bd, q, qm)]
+        if perf_counter() >= deadline:
+            return model, idx, "TIME_LIMIT"
+        if not allowed:
+            return model, idx, "NO_DOMAIN"
+        model.add_allowed_assignments([idx[a], idx[b]], allowed)
+    return model, idx, None
+
+
+def related_rooms(s):
+    related = {r.id: [] for r in s.rooms}
+    for a, b, wgt in s.relations:
+        if wgt:
+            related[a].append((b, wgt))
+            related[b].append((a, wgt))
+    return related
+
+
+def assign_doors(s, rects, related, choice, deadline, dist, work):
+    """Coordinate descent on the weighted corridor-path objective, door by door."""
+    def distance(u, v):
+        if u not in dist:
+            dist[u] = distances(s.corridor, u)
+        return dist[u][v]
+    doors = {rid: rects[rid][k][3][0] for rid, k in choice.items()}
+    for _ in range(8):
+        work["door_passes"] += 1
+        changed = False
+        for rid, k in choice.items():
+            if perf_counter() >= deadline:
+                return doors
+            best, best_cost = doors[rid], None
+            for d in rects[rid][k][3]:
+                cost = sum(wgt * distance(d, doors[o]) for o, wgt in related[rid])
+                if best_cost is None or cost < best_cost:
+                    best, best_cost = d, cost
+            if best != doors[rid]:
+                doors[rid], changed = best, True
+        if not changed:
+            break
+    return doors
+
+
 class Packer:
     """Build the rectangle feasibility model once, then solve it (possibly in a thread).
 
@@ -61,115 +184,25 @@ class Packer:
                      "workers": workers or _workers(), "build_s": 0.0}
         self.status = None  # set when the model cannot be built
 
-        # 1. distinct rectangles, each with its admissible doors. ``accepts``
-        # combines rectangle conditions (minimum side, zone) with door
-        # conditions (corridor path, and the contiguous corridor contact of the
-        # wall the door is on, which differs between doors of one rectangle).
-        # Door conditions are checked for every door; once a door passes them,
-        # ``accepts`` depends on the rectangle only and is cached per rectangle.
-        # Every reported layout is still fully validated in ``run``.
-        rects = self.rects = {}
-        d_m = s.delta_m
-        # Cell bitboards are only needed for required and forbidden pairs.
-        # On large decks they would dominate memory, so other rooms keep None.
-        paired = {rid for pair in s.required | s.forbidden for rid in pair}
-        for r in s.rooms:
-            keep = r.id in paired
-            rule = c.spec["rooms"][r.id]
-            max_path = rule["max_corridor_path_m"] + EPS
-            min_contact = rule["min_contact_m"] - EPS
-            by_rect, verdict = {}, {}
-            for p, mask, border in _domain(s, r):
-                if perf_counter() >= deadline:
-                    self._stop("TIME_LIMIT", t0)
-                    return
-                if c.nearest[p.access] * d_m > max_path or c.contact(p) < min_contact:
-                    continue
-                key = (p.x, p.y, p.w, p.h)
-                ok = verdict.get(key)
-                if ok is None:
-                    ok = verdict[key] = c.accepts(p)
-                if not ok:
-                    continue
-                entry = by_rect.get(key)
-                if entry is None:
-                    by_rect[key] = [p, mask, border, [p.access]] if keep else [p, None, None, [p.access]]
-                else:
-                    entry[3].append(p.access)
-            if not by_rect:
-                self._stop("NO_DOMAIN", t0)
-                return
-            rects[r.id] = list(by_rect.values())
-            self.work["rectangles"] += len(by_rect)
+        # 1. distinct rectangles, each with its admissible doors
+        self.rects, status = admissible_rectangles(c, deadline)
+        if status is not None:
+            self._stop(status, t0)
+            return
+        self.work["rectangles"] = sum(len(v) for v in self.rects.values())
 
         # 2. feasibility model on rectangles only
-        model = self.model = cp_model.CpModel()
-        idx, xi, yi = {}, [], []
-        self.idx = idx
-        for rid, opts in rects.items():
-            v = idx[rid] = model.new_int_var(0, len(opts) - 1, f"k_{rid}")
-
-            def element(values, name):
-                e = model.new_int_var(min(values), max(values), f"{name}_{rid}")
-                model.add_element(v, values, e)
-                return e
-
-            x = element([o[0].x for o in opts], "x")
-            y = element([o[0].y for o in opts], "y")
-            w = element([o[0].w for o in opts], "w")
-            h = element([o[0].h for o in opts], "h")
-            xe = element([o[0].x + o[0].w for o in opts], "xe")
-            ye = element([o[0].y + o[0].h for o in opts], "ye")
-            xi.append(model.new_interval_var(x, w, xe, f"ix_{rid}"))
-            yi.append(model.new_interval_var(y, h, ye, f"iy_{rid}"))
-        model.add_no_overlap_2d(xi, yi)
-        for a, b in sorted(s.required | s.forbidden):
-            allowed = [(i, j) for i, (p, m, bd, _) in enumerate(rects[a])
-                       for j, (q, qm, _, _) in enumerate(rects[b]) if compatible(s, p, m, bd, q, qm)]
-            if perf_counter() >= deadline:
-                self._stop("TIME_LIMIT", t0)
-                return
-            if not allowed:
-                self._stop("NO_DOMAIN", t0)
-                return
-            model.add_allowed_assignments([idx[a], idx[b]], allowed)
-
-        self.related = {r.id: [] for r in s.rooms}
-        for a, b, wgt in s.relations:
-            if wgt:
-                self.related[a].append((b, wgt))
-                self.related[b].append((a, wgt))
+        self.model, self.idx, status = feasibility_model(s, self.rects, deadline)
+        if status is not None:
+            self._stop(status, t0)
+            return
+        self.related = related_rooms(s)
         self._dist = {}
         self.work["build_s"] = perf_counter() - t0
 
     def _stop(self, status, t0):
         self.status = status
         self.work["build_s"] = perf_counter() - t0
-
-    def _distance(self, u, v):
-        if u not in self._dist:
-            self._dist[u] = distances(self.s.corridor, u)
-        return self._dist[u][v]
-
-    def _assign_doors(self, choice, deadline):
-        rects, related = self.rects, self.related
-        doors = {rid: rects[rid][k][3][0] for rid, k in choice.items()}
-        for _ in range(8):
-            self.work["door_passes"] += 1
-            changed = False
-            for rid, k in choice.items():
-                if perf_counter() >= deadline:
-                    return doors
-                best, best_cost = doors[rid], None
-                for d in rects[rid][k][3]:
-                    cost = sum(wgt * self._distance(d, doors[o]) for o, wgt in related[rid])
-                    if best_cost is None or cost < best_cost:
-                        best, best_cost = d, cost
-                if best != doors[rid]:
-                    doors[rid], changed = best, True
-            if not changed:
-                break
-        return doors
 
     def run(self, deadline, seed=0, *, max_designs=6, on_incumbent=None, start=None):
         """Solve, assign doors, validate, cut, repeat. Times are relative to ``start``."""
@@ -197,7 +230,7 @@ class Packer:
             if status not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
                 return done("TIME_LIMIT")
             choice = {rid: solver.value(v) for rid, v in self.idx.items()}
-            doors = self._assign_doors(choice, deadline)
+            doors = assign_doors(s, self.rects, self.related, choice, deadline, self._dist, work)
             layout = tuple(sorted(Placement(rid, p.x, p.y, p.w, p.h, doors[rid])
                                   for rid, p in ((rid, self.rects[rid][k][0]) for rid, k in choice.items())))
             if violations(s, layout) or not c.validate(layout)["engineering_pass"]:

@@ -35,9 +35,9 @@ SECONDS = 60.0
 SALT = 7
 
 
-def project(root, grid, mode, fill):
+def project(root, grid, mode, fill, salt=SALT):
     """Return (project, witness, meta) on ``grid``; the witness is validated on that grid."""
-    base, meta, coarse = instance_with_witness(root, fill, mode, salt=SALT)
+    base, meta, coarse = instance_with_witness(root, fill, mode, salt=salt)
     p = copy.deepcopy(base)
     p["design"]["delta_m"] = grid
     c = compile_project(p)

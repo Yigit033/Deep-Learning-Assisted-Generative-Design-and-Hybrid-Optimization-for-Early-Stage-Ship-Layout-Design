@@ -26,7 +26,9 @@ NETWORK_VERSIONS=(NETWORK_VERSION,HULL_VERSION)
 # robust (product default): exact CP-SAT packing first, then constructive search,
 # NSGA-II and Pareto repair. legacy, repair and nsga2 are kept unchanged so
 # frozen thesis evaluations stay reproducible.
-STRATEGIES=("robust","legacy","repair","nsga2")
+# blocks (experimental): robust whose exact phase first splits the deck into
+# blocks separated by corridors and fixed spaces (``decompose``).
+STRATEGIES=("robust","legacy","repair","nsga2","blocks")
 HULL_SCOPE="Declared civilian single-deck concept geometry, fixed orthogonal corridor network; rooms are grid rectangles clipped by the deck outline and fixed spaces (straight bulkheads, outboard side following the hull); no certification."
 SCOPE="Civilian single-deck concept design, declared geometry and requirements only. Fixed rectangular corridor and rectangular rooms. No ship-class, escape, stability or structural certification."
 
@@ -52,7 +54,7 @@ def compile_project(project):
         raise ValueError("room minimum areas exceed grid capacity")
     return c
 
-def generate(project,seconds,seed,models=None,*,strategy="legacy",design_preferences=None):
+def generate(project,seconds,seed,models=None,*,strategy="legacy",design_preferences=None,block_guide=None):
     """Sequential multi-start portfolio; same absolute solver deadline across phases."""
     if strategy not in STRATEGIES:raise ValueError("unknown optimization strategy")
     network=project.get("version") in NETWORK_VERSIONS
@@ -72,7 +74,7 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
     import pymoo.optimize,pymoo.algorithms.moo.nsga2
     if models is not None:
         import torch
-    if strategy=="robust":
+    if strategy in ("robust","blocks"):
         from ortools.sat.python import cp_model  # noqa: F401  first import is ~1 s; keep it out of the budget
     warm_s=perf_counter()-t
     plan=(("local",.25),("nsga2",.75)) if models is None else (("local",.20),("pairwise",.25),("gnn",.25),("nsga2",.30))
@@ -85,18 +87,26 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
         # half the budget on tightly packed ones. Unused time flows onward to
         # constructive search, NSGA-II and Pareto repair.
         plan=(("pack",.50),(guide,.10),("nsga2",.10),("repair",.30)) if network else (("pack",.50),(guide,.20),("nsga2",.30))
+    elif strategy=="blocks":
+        guide="local" if models is None else "pairwise"
+        # Block decomposition first; monolithic packing only if it found nothing
+        # and proved nothing. A proof of infeasibility ends the search.
+        plan=(("decompose",.30),("pack",.20),(guide,.10),("nsga2",.10),("repair",.30)) if network else (("decompose",.30),("pack",.20),(guide,.20),("nsga2",.30))
     config=AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35,max_pair_checks=200000,call_limit_s=.12) if network else AdaptiveConfig(local_first=False,diverse_shortlist=True,total_fraction=.35)
     pool=None
     if design_preferences is not None:
         from .design_intelligence import ObservedPool,preferences
         preferences(design_preferences);pool=ObservedPool()
-    front={};origins={};phases=[];events=[];first=None
+    front={};origins={};phases=[];events=[];first=None;decomposed=None
     start=perf_counter();deadline=start+seconds;fraction=0.
     for i,(method,share) in enumerate(plan):
         fraction+=share;cutoff=min(deadline,start+seconds*fraction)
         remaining=cutoff-perf_counter()
         if remaining<=0:
             phases.append({"method":method,"status":"SKIPPED_DEADLINE","successful_ai_calls":0,"late_incumbents":0})
+            continue
+        if decomposed=="INFEASIBLE" or (method=="pack" and decomposed=="FOUND"):
+            phases.append({"method":method,"status":"SKIPPED_DECOMPOSED","successful_ai_calls":0,"late_incumbents":0})
             continue
         phase_start=perf_counter();late=0;phase_front={}
         def observe(elapsed,q,layout):
@@ -112,7 +122,12 @@ def generate(project,seconds,seed,models=None,*,strategy="legacy",design_prefere
             if front.get(q) is layout:
                 origins[q]=method
                 events.append({"elapsed_s":t-start,"method":method,"objectives":list(q)})
-        if method=="pack":
+        if method=="decompose":
+            from .decompose import solve_decomposed
+            # block_guide (research): a (room, block) scorer that orders the master, see assignment_model.
+            r=solve_decomposed(c,max(1e-9,cutoff-perf_counter()),seed+i,max_designs=3,on_incumbent=observe,guide=block_guide)
+            decomposed="FOUND" if r.archive else ("INFEASIBLE" if r.status=="INFEASIBLE" else None)
+        elif method=="pack":
             from .packing import solve_pack
             r=solve_pack(c,max(1e-9,cutoff-perf_counter()),seed+i,max_designs=3,on_incumbent=observe)
         elif method=="repair":
