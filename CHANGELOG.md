@@ -6,7 +6,10 @@
 - **Larger decks.** Corridor-network projects take up to 64 rooms and 28,000 grid cells, up from 32 rooms and 6,000 cells. The limits come from a capacity study (`docs/thesis/CAPACITY.md`), not assumption. With each room's zone declared, 60 rooms on 27,648 cells (0.25 m grid) give a first design within 20 s. The deck takeoff, the program editor and the validation API follow the same limits, which are defined once (`model.MAX_ROOMS`, `model.MAX_CELLS`).
 - **Faster preprocessing on large decks, with identical results.** Corridor contact is computed once per rectangle side instead of once per door. Zone membership is vectorised, and corridor distances use a cached adjacency list. The packing model keeps cell bitboards only for rooms in required or forbidden pairs, which bounds its memory. On 13,440 cells compile drops from 3.4 s to 0.9 s and candidate filtering from 10.5 s to 2.5 s. Every fast path is tested against a plain reference.
 
+- **Experimental `blocks` strategy** (CLI and API): exact block decomposition of the deck (logic-based Benders), then the `robust` phases. It can prove a programme infeasible. It is not the default and not offered in Studio: in the frozen blocks study it found fewer designs than `robust` overall.
+
 ### Thesis
+- `blocks-v1` (write-up in `docs/thesis/BLOCKS.md`), frozen protocol, 128 runs on witness-feasible decks of 20–59 rooms. Exact block decomposition found 15 of 32 feasible runs against 21 for `robust`; it was faster only on bay decks with slack. A bipartite graph-neural-network prior over room-to-block assignments, trained on 575 synthetic decks, found 10 of 32 and did not beat the unguided decomposition or a classical prior. Both are reported as negative results.
 - `capacity-v1` (write-up in `docs/thesis/CAPACITY.md`): 64 runs from 14 to 61 rooms on 0.5 m and 0.25 m grids. With bays assigned, every run is feasible. With free assignment, the default search fails above about 48 rooms on tight programmes and on every 48+ room programme on the 0.25 m grid: deciding which bay each room goes to is the hard part at scale.
 
 ## v0.46.0 (unreleased)

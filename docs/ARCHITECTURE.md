@@ -52,10 +52,13 @@ States are `QUEUED`, `RUNNING`, `CANCELLING`, `SUCCEEDED`, `FAILED`, `CANCELLED`
 | `legacy`, classical | local 25%, NSGA-II 75% |
 | `legacy`, with models | local 20%, pairwise 25%, GNN 25%, NSGA-II 30% |
 | `repair` (network projects) | local 20%, NSGA-II 40%, Pareto destroy-and-repair 40%; with models, repair alternates pairwise and GNN ordering |
+| `blocks` (experimental, CLI and API only) | block decomposition 30% → exact packing 20% (only if the decomposition found nothing and proved nothing) → then as `robust` |
 
 Each phase starts from a fresh state and seed and writes to one shared archive with a strict deadline; time a phase leaves unused flows to the next. Compile, imports (including the first CP-SAT import), model load, audit and export are timed separately and are not part of the budget.
 
 **Exact packing** (`packing.py`). The full CP model in `advanced` branches on every (rectangle, door) pair. Doors only affect the objective and the maximum-path filter, so the packing phase collapses each room to its admissible rectangles, solves pure feasibility (no-overlap plus required and forbidden adjacency) with CP-SAT, assigns doors by coordinate descent on the weighted path objective, and repeats with a no-good cut for up to three structurally different seeds. Every layout passes the independent validator and the full engineering audit before it is reported. `legacy`, `repair` and `nsga2` are kept byte-for-byte so frozen thesis evaluations stay reproducible.
+
+**Block decomposition** (`decompose.py`, strategy `blocks`). Corridors and fixed spaces split the deck into blocks (4-connected components of the cells rooms may use). Rooms in different blocks can neither overlap nor touch, so given a room-to-block assignment the problem separates exactly. A CP-SAT master assigns rooms to blocks under cell and corridor-frontage relaxations. Each block is packed separately, and proven-infeasible block contents are shrunk and cut from the master; with only proven cuts, an infeasible master proves the programme infeasible. In the frozen [blocks study](thesis/BLOCKS.md) it beat `robust` only on decks whose rooms fill their bay depth with some slack, and lost overall (15 against 21 feasible runs of 32). It therefore stays experimental and is not offered in Studio.
 
 ## Rooms that follow the deck
 

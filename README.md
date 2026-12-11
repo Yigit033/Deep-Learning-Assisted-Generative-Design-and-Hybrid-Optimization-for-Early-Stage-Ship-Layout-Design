@@ -6,7 +6,7 @@ Ship Layout Studio generates internal arrangement alternatives for a single civi
 
 The project is both a master's thesis and the foundation of a product. This repository is the working software. The research question and the evidence behind it are in [docs/THESIS.md](docs/THESIS.md).
 
-> **Status: v0.46 research prototype.** Local, single-user, Windows-first. It is not a class, SOLAS or flag-state compliance tool, and its output is a concept drawing, not a production drawing. One real vessel deck has been re-planned from its published drawing as a research retrodiction ([results](docs/thesis/RETRODICTION.md)); no deck has been validated for engineering use. See [Limitations](#limitations).
+> **Status: v0.47 research prototype.** Local, single-user, Windows-first. It is not a class, SOLAS or flag-state compliance tool, and its output is a concept drawing, not a production drawing. One real vessel deck has been re-planned from its published drawing as a research retrodiction ([results](docs/thesis/RETRODICTION.md)); no deck has been validated for engineering use. See [Limitations](#limitations).
 
 ## What it does
 

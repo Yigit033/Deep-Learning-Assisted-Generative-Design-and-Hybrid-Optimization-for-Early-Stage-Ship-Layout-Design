@@ -1,6 +1,6 @@
 # Block decomposition and a learned assignment prior on large decks (blocks-v1)
 
-> **Status: protocol frozen, main study not yet run.** This file was committed before the main run. Results are added below the protocol without changing it.
+> **Status: done (2026-12-12).** The protocol below was committed (`d42bbe6`) before the pilot and main runs, and has not changed since. Results follow it. **Verdict:** decomposition does not beat the product default, so `robust` stays the default. The learned prior gave no measurable benefit; it made the search worse.
 
 ## Questions
 
@@ -66,3 +66,62 @@ All instances are witness-feasible: a valid layout is built with each instance a
 - **Dataset.** 575 instances (25 of the 600 draws were outside 8–64 rooms), SHA-256 `cccb507f39b7adabe760261af18a6952b786b7032e553ea8b245d22194dc46b2`, regenerable with `python -m ship_layout.assignment_training --per-family 300 --seed 0`. The dataset itself, 20 MB, is not committed.
 - **Training.** 460 training and 115 validation instances, early stopping at epoch 30 of 34.
 - **Validation quality, known before the run.** Validation cross-entropy is **1.990**, against 2.082 for a uniform choice among each room's candidate blocks and 2.066 for the classical domain prior. Top-1 agreement with the witness block is 21%. The witness block is one feasible choice among several (rooms of equal size are interchangeable between bays), so the target is inherently ambiguous. The learned prior is only about 4% better than uniform in this sense. That is a weak signal, and the study tests whether it matters for search.
+
+## Results
+
+Each cell is 2 runs (seeds 11 and 29). The table gives feasible runs, the median time to the first audited design (a failure counts as 60 s) and the mean HV.
+
+| Family | Deck | Fill | Rooms | `robust` | `blocks` | `blocks_prior` | `blocks_learned` |
+|---|---|---|---|---|---|---|---|
+| blocks | 40 m | 0.95 | 20 | 2/2 · 4.6 s · .653 | 2/2 · 4.7 s · .637 | 2/2 · 23.3 s · .616 | 2/2 · 23.1 s · .666 |
+| blocks | 40 m | 1.00 | 23 | 2/2 · 5.5 s · .633 | 2/2 · 5.2 s · .645 | 2/2 · 22.5 s · .640 | 2/2 · 23.3 s · .627 |
+| blocks | 60 m | 0.95 | 32 | 2/2 · 8.9 s · .590 | 2/2 · 26.6 s · .563 | 2/2 · 26.7 s · .563 | 2/2 · 27.0 s · .563 |
+| blocks | 60 m | 1.00 | 33 | 2/2 · 7.9 s · .611 | 2/2 · 26.5 s · .626 | 2/2 · 26.9 s · .626 | 2/2 · 28.1 s · .580 |
+| blocks | 80 m | 0.95 | 42 | 2/2 · 13.5 s · .555 | 1/2 · 47.3 s · .255 | 2/2 · 31.5 s · .510 | 1/2 · 45.0 s · .255 |
+| blocks | 80 m | 1.00 | 45 | 2/2 · 12.1 s · .542 | 1/2 · 46.8 s · .259 | 2/2 · 29.4 s · .536 | 1/2 · 44.3 s · .259 |
+| blocks | 96 m | 0.95 | 50 | 2/2 · 14.4 s · .530 | 0/2 | 0/2 | 0/2 |
+| blocks | 96 m | 1.00 | 55 | 2/2 · 16.4 s · .530 | 1/2 · 33.8 s · .270 | 0/2 | 0/2 |
+| bays | 90 m, 0.5 m grid | 0.90 | 45 | 2/2 · 17.2 s · .707 | **2/2 · 3.5 s · .704** | 0/2 | 0/2 |
+| bays | 90 m, 0.5 m grid | 1.00 | 54 | 1/2 · 41.1 s · .355 | 0/2 | 0/2 | 0/2 |
+| bays | 108 m, 0.5 m grid | 0.90 | 55 | 2/2 · 20.8 s · .649 | **2/2 · 9.5 s · .663** | 0/2 | 0/2 |
+| bays | 108 m, 0.5 m grid | 1.00 | 59 | 0/2 | 0/2 | 0/2 | 0/2 |
+| bays | 90 / 108 m, 0.25 m grid | 0.90, 1.00 | 47–58 | 0/8 | 0/8 | 0/8 | 0/8 |
+| **Total** | | | | **21/32** | 15/32 | 12/32 | 10/32 |
+
+**Decision rules applied.**
+
+- **Decomposition: does not help.** `blocks` has fewer feasible runs than `robust` (15 against 21), and fewer in five cells. `robust` stays the product default, and `blocks` stays an experimental strategy.
+- **Learned prior: does not help.** `blocks_learned` has fewer feasible runs than both `blocks` (10 against 15) and `blocks_prior` (10 against 12). Its root-level HV comparison against `blocks` is 2 wins and 5 losses, and against `blocks_prior` 1 win and 4 losses. It is reported as no measurable benefit, with harm. The prior stays a research artefact and is not shipped.
+
+**What happened inside the runs.**
+
+- The decomposition phase itself produced a design in **4 of 32** `blocks` runs, all in the two 0.90-fill bays cells on the 0.5 m grid. There, it reached the first design 2–5 times faster than `robust`, with the same HV.
+- In every other successful `blocks`, `blocks_prior` and `blocks_learned` run, the design came from the monolithic packing fallback after the decomposition ran out of time. The fallback had less time than in `robust`, which explains the later first designs and the lost runs.
+- With a guide, the decomposition phase never produced a design (0 of 64 runs). Each guided master round has a 2 s limit, and the guided master proposed contents that subproblems could not pack or could not decide in time.
+- No run proved infeasibility, and 65 cuts were unproven (subproblem time-outs). Guide inference took at most 0.06 s, so it was not the cost.
+
+**Pilot** (classical arms, does not count). On a 25-room `block_family` deck, all three arms were feasible. On a 41-room deck and a 35-room bays deck, `robust` was feasible in 9–11 s and `blocks` was not. The pilot showed the same direction as the main study.
+
+## Findings
+
+1. **Exact decomposition is not a free win.** It separates the problem exactly, but the master's relaxations (cells and corridor frontage) are weak when rooms do not fill their bays or can rotate. The master then proposes many unpackable block contents, and each costs subproblem proofs. CP-SAT's monolithic model, with its own propagation over all rooms, is stronger on these decks.
+2. **Where the relaxation is tight, decomposition is fast.** On decks whose rooms fill their bay depth and which have slack (fill 0.90), it found designs 2–5 times faster. That is the only regime where it paid off.
+3. **The learned prior had too little signal to steer the search.** Its validation cross-entropy was only 4% below a uniform choice. That was known before the run, because room-to-block labels from witnesses are ambiguous. As a master objective it moved the search towards worse assignments than the unguided master found. The classical domain prior did the same.
+4. **Fresh instances mattered.** In development, on capacity-v1's salt-7 instances, the decomposition solved two 61-room programmes that `robust` could not. On the fresh salt 22–25 programmes of the same sizes, it did not. Results from development instances would have overstated it.
+5. **0.25 m grids with free assignment remain unsolved at 47–58 rooms by every arm.** Declaring zones, as the capacity study showed, remains the reliable route on large fine-grid decks.
+
+## What this means for the thesis
+
+This is the third controlled test of a learned component inside the search: ranking moves, ordering construction, and now assigning rooms to blocks. All three ran under frozen protocols, and none beats the strongest classical control. In all three the reason is the same. Where the decision has an exact, cheap formulation, the exact solver does better than a model that predicts it. Where it has no cheap formulation, the training labels carry too little signal. A learned component that pays off needs a target with unambiguous, information-rich labels. One example is predicting whether a block's room set can be packed at all (feasible or infeasible): it is decided exactly by the solver, so labels are free and unambiguous. Another is designer preference learned from real arrangements, which needs real data.
+
+## Reproduce
+
+```bash
+git checkout d42bbe6
+python -m ship_layout.assignment_training --output model --per-family 300 --seed 0   # optional: re-train (compare sha256)
+python -m ship_layout.blocks_study pilot --output pilot --workers 3
+python -m ship_layout.blocks_study run --output main --models docs/thesis/results/blocks-v1/model --workers 3
+```
+
+Raw runs, protocol and summaries are in `results/blocks-v1/{pilot,main}`, and code hashes in `results/blocks-v1/CODE_HASHES.txt`. Timings depend on the machine and on parallel load.
+

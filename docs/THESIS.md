@@ -58,6 +58,14 @@ Full report: [CAPACITY.md](thesis/CAPACITY.md). 64 runs of the default search fr
 
 The bottleneck motivates the next study: exact block decomposition of the deck, with the room-to-block assignment as the role tested for learned guidance.
 
+## Block decomposition and a learned assignment prior (done, 2026-12-12)
+
+Full report: [BLOCKS.md](thesis/BLOCKS.md). The protocol, decision rules and the learned checkpoint were frozen before the run: 128 runs on witness-feasible decks of 20–59 rooms, with fresh programmes.
+
+- **Exact decomposition does not beat the default.** Corridors split a deck into blocks, and the problem then separates exactly per block (logic-based Benders). It found designs in 15 of 32 runs against 21 for `robust`. It was 2–5 times faster only where rooms fill their bay depth with slack. The master's relaxations are weak when rooms rotate or leave depth unused.
+- **The learned prior does not help.** A bipartite graph neural network over rooms and blocks, trained on 575 synthetic decks, found designs in 10 of 32 runs. It lost to both the unguided decomposition and a classical prior. Its training signal was weak, 4% below uniform in validation cross-entropy, because witness labels of interchangeable rooms are ambiguous.
+- **Consequence for the research question.** Learned ranking of moves, learned construction order and now learned assignment all fail to beat the strongest classical control. Where the decision has an exact, cheap formulation, the solver wins. Where it does not, the labels are too weak. The next learned role should have unambiguous, information-rich labels. Two candidates are a solver-labelled packability classifier for block contents, and designer preferences from real arrangements.
+
 ## Retrodiction on a real vessel (done, 2026-12-10 and 2026-12-11)
 
 Full report: [RETRODICTION.md](thesis/RETRODICTION.md). The forward block of R/V Gunnerus 1-DECK was traced from NTNU's published GA (CC BY-NC 4.0, fetched by hash and never stored here). Its rooms were detected at their own labels by the product's takeoff, and the engine re-planned them in 36 runs.

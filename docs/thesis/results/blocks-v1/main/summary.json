@@ -1,0 +1,239 @@
+{
+ "fitting_performed": false,
+ "protocol_sha256": "0ed31493275e00faea9ed6c6db73e7397013097bd10229cae80220da66f5328d",
+ "real_vessel_validation": false,
+ "summary": [
+  {
+   "blocks_learned_vs_blocks": {
+    "mean_delta_hv": -0.34170795177728597,
+    "mean_first_s_saved": -26.737728224998136,
+    "root_hv_losses": 2,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_learned_vs_blocks_prior": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_hv_losses": 0,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_prior_vs_blocks": {
+    "mean_delta_hv": -0.34170795177728597,
+    "mean_first_s_saved": -26.737728224998136,
+    "root_hv_losses": 2,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_vs_robust": {
+    "mean_delta_hv": 0.0026936347300727803,
+    "mean_first_s_saved": 6.244273000000248,
+    "root_hv_losses": 1,
+    "root_hv_wins": 1,
+    "roots": 4
+   },
+   "family": "bays",
+   "fill": 0.9,
+   "methods": {
+    "blocks": {
+     "feasible": 4,
+     "mean_hv": 0.34170795177728597,
+     "median_first_s": 34.918116650005686,
+     "runs": 8
+    },
+    "blocks_learned": {
+     "feasible": 0,
+     "mean_hv": 0.0,
+     "median_first_s": 60.0,
+     "runs": 8
+    },
+    "blocks_prior": {
+     "feasible": 0,
+     "mean_hv": 0.0,
+     "median_first_s": 60.0,
+     "runs": 8
+    },
+    "robust": {
+     "feasible": 4,
+     "mean_hv": 0.3390143170472132,
+     "median_first_s": 41.0039855500072,
+     "runs": 8
+    }
+   }
+  },
+  {
+   "blocks_learned_vs_blocks": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_hv_losses": 0,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_learned_vs_blocks_prior": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_hv_losses": 0,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_prior_vs_blocks": {
+    "mean_delta_hv": 0.0,
+    "mean_first_s_saved": 0.0,
+    "root_hv_losses": 0,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_vs_robust": {
+    "mean_delta_hv": -0.08867461514116287,
+    "mean_first_s_saved": -4.730924874998891,
+    "root_hv_losses": 1,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "family": "bays",
+   "fill": 1.0,
+   "methods": {
+    "blocks": {
+     "feasible": 0,
+     "mean_hv": 0.0,
+     "median_first_s": 60.0,
+     "runs": 8
+    },
+    "blocks_learned": {
+     "feasible": 0,
+     "mean_hv": 0.0,
+     "median_first_s": 60.0,
+     "runs": 8
+    },
+    "blocks_prior": {
+     "feasible": 0,
+     "mean_hv": 0.0,
+     "median_first_s": 60.0,
+     "runs": 8
+    },
+    "robust": {
+     "feasible": 1,
+     "mean_hv": 0.08867461514116287,
+     "median_first_s": 60.0,
+     "runs": 8
+    }
+   }
+  },
+  {
+   "blocks_learned_vs_blocks": {
+    "mean_delta_hv": 0.007381255404969755,
+    "mean_first_s_saved": -4.125785262509453,
+    "root_hv_losses": 0,
+    "root_hv_wins": 2,
+    "roots": 4
+   },
+   "blocks_learned_vs_blocks_prior": {
+    "mean_delta_hv": -0.051072544773005435,
+    "mean_first_s_saved": -3.4116753625021374,
+    "root_hv_losses": 1,
+    "root_hv_wins": 1,
+    "roots": 4
+   },
+   "blocks_prior_vs_blocks": {
+    "mean_delta_hv": 0.05845380017797519,
+    "mean_first_s_saved": -0.7141099000073154,
+    "root_hv_losses": 1,
+    "root_hv_wins": 2,
+    "roots": 4
+   },
+   "blocks_vs_robust": {
+    "mean_delta_hv": -0.2180720290621669,
+    "mean_first_s_saved": -24.30575117499393,
+    "root_hv_losses": 4,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "family": "blocks",
+   "fill": 0.95,
+   "methods": {
+    "blocks": {
+     "feasible": 5,
+     "mean_hv": 0.363655374697894,
+     "median_first_s": 30.650075249985093,
+     "runs": 8
+    },
+    "blocks_learned": {
+     "feasible": 5,
+     "mean_hv": 0.37103663010286375,
+     "median_first_s": 28.87249170000723,
+     "runs": 8
+    },
+    "blocks_prior": {
+     "feasible": 6,
+     "mean_hv": 0.4221091748758692,
+     "median_first_s": 28.270588049999787,
+     "runs": 8
+    },
+    "robust": {
+     "feasible": 8,
+     "mean_hv": 0.5817274037600609,
+     "median_first_s": 10.698488700014423,
+     "runs": 8
+    }
+   }
+  },
+  {
+   "blocks_learned_vs_blocks": {
+    "mean_delta_hv": -0.08334627104891036,
+    "mean_first_s_saved": -10.840087125005084,
+    "root_hv_losses": 3,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_learned_vs_blocks_prior": {
+    "mean_delta_hv": -0.08378292264842936,
+    "mean_first_s_saved": -4.226799962496443,
+    "root_hv_losses": 3,
+    "root_hv_wins": 0,
+    "roots": 4
+   },
+   "blocks_prior_vs_blocks": {
+    "mean_delta_hv": 0.0004366515995190001,
+    "mean_first_s_saved": -6.613287162508641,
+    "root_hv_losses": 3,
+    "root_hv_wins": 1,
+    "roots": 4
+   },
+   "blocks_vs_robust": {
+    "mean_delta_hv": -0.12930791048161056,
+    "mean_first_s_saved": -17.611622612486826,
+    "root_hv_losses": 2,
+    "root_hv_wins": 2,
+    "roots": 4
+   },
+   "family": "blocks",
+   "fill": 1.0,
+   "methods": {
+    "blocks": {
+     "feasible": 6,
+     "mean_hv": 0.4497722298882457,
+     "median_first_s": 26.519905299996026,
+     "runs": 8
+    },
+    "blocks_learned": {
+     "feasible": 5,
+     "mean_hv": 0.3664259588393354,
+     "median_first_s": 28.4420214999991,
+     "runs": 8
+    },
+    "blocks_prior": {
+     "feasible": 6,
+     "mean_hv": 0.4502088814877647,
+     "median_first_s": 28.145791450006072,
+     "runs": 8
+    },
+    "robust": {
+     "feasible": 8,
+     "mean_hv": 0.5790801403698563,
+     "median_first_s": 9.803112450012122,
+     "runs": 8
+    }
+   }
+  }
+ ]
+}

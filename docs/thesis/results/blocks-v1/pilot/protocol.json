@@ -1,0 +1,106 @@
+{
+ "checkpoint": null,
+ "instances": {
+  "bays-[1, 0.5]-1.0": {
+   "fill": 1.0,
+   "grid_cells": 3360,
+   "grid_m": 0.5,
+   "mode": "free",
+   "occupancy": 0.9170204554226168,
+   "project_sha256": "fedef22077cd40a1676c1fff7ed5ed614151f7021e0443d0875607e9e82dbc5a",
+   "rooms": 35,
+   "root": [
+    60,
+    14,
+    [
+     12,
+     28,
+     44
+    ]
+   ],
+   "witness_objectives": [
+    666,
+    744
+   ]
+  },
+  "blocks-[44, 5.5, 4.5, [14, 28]]-1.0": {
+   "fill": 1.0,
+   "grid_cells": 2288,
+   "occupancy": 0.7390562819783968,
+   "project_sha256": "daa0599933b5b169aeb9d2695d26709927c363e60570b7c0d95f9aaac8477933",
+   "rooms": 25,
+   "root": [
+    44,
+    5.5,
+    4.5,
+    [
+     14,
+     28
+    ]
+   ]
+  },
+  "blocks-[72, 4.5, 6.0, [14, 30, 46]]-1.0": {
+   "fill": 1.0,
+   "grid_cells": 3888,
+   "occupancy": 0.7169686985172982,
+   "project_sha256": "99c0e18ef3c720899f85f65139bbe6b7f676549ba3eedeb33c76c2a8e750adbf",
+   "rooms": 41,
+   "root": [
+    72,
+    4.5,
+    6.0,
+    [
+     14,
+     30,
+     46
+    ]
+   ]
+  }
+ },
+ "logical_cpus": 28,
+ "methods": [
+  "robust",
+  "blocks",
+  "blocks_prior"
+ ],
+ "note": "Synthetic, witness-feasible instances; one fresh process per run. Failures are HV 0 and the full budget in time to first design. No tuning after results.",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "python": "3.12.6",
+ "roots": {
+  "bays": [
+   [
+    1,
+    0.5
+   ]
+  ],
+  "blocks": [
+   [
+    44,
+    5.5,
+    4.5,
+    [
+     14,
+     28
+    ]
+   ],
+   [
+    72,
+    4.5,
+    6.0,
+    [
+     14,
+     30,
+     46
+    ]
+   ]
+  ]
+ },
+ "seconds": 60.0,
+ "seeds": [
+  11
+ ],
+ "source_commit": "local",
+ "stage": "pilot",
+ "version": "blocks-study-v1",
+ "workers": 3
+}
