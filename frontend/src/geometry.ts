@@ -1,5 +1,5 @@
 import type {Point,Polygon,Project,Ref} from "./types";
-import {isNetwork,followsDeck} from "./types";
+import {isNetwork,followsDeck,capacity} from "./types";
 export function rect(x:number,y:number,w:number,h:number):Polygon{
   if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)throw Error("Rectangle dimensions must be positive finite metres.");
   return {shell:[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]],holes:[]};
@@ -24,7 +24,7 @@ export function checkProject(v:unknown):Project{
   if(!v||typeof v!=="object")throw Error("Expected project JSON object.");
   const p=v as Project,d=p.design,r=p.requirements;
   if(!["concept-project-v1","concept-project-v2","concept-project-v3"].includes(p.version)||!d||!r||d.units!=="m"||d.source_kind!=="declared_concept_design"||!Number.isFinite(d.delta_m)||d.delta_m<=0||!Array.isArray(d.rooms)||!r.zones||!r.rooms||!Array.isArray(d.exclusions)||!Array.isArray(d.access_points_m))throw Error("Unsupported metric concept project.");
-  if(d.rooms.length<1||d.rooms.length>(isNetwork(p)?32:20)||!Array.isArray(d.relations)||!Array.isArray(d.required)||!Array.isArray(d.forbidden))throw Error("Invalid room program.");
+  if(d.rooms.length<1||d.rooms.length>capacity(p)||!Array.isArray(d.relations)||!Array.isArray(d.required)||!Array.isArray(d.forbidden))throw Error("Invalid room program.");
   const ids=new Set<string>();
   for(const room of d.rooms){
     if(typeof room.id!=="string"||!room.id.trim()||ids.has(room.id)||!Object.hasOwn(r.rooms,room.id)||!Number.isFinite(room.min_area_m2)||!Array.isArray(room.shapes_m)||!room.shapes_m.length||room.shapes_m.some(v=>!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite)))throw Error("Invalid compartment data.");

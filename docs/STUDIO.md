@@ -102,11 +102,11 @@ results/studio/
 
 | Item | Limit |
 |---|---|
-| Concept project | 20 rooms and 2,500 cells (v1); 32 rooms and 6,000 cells for corridor-network projects |
+| Concept project | 20 rooms and 2,500 cells (v1); 64 rooms and 28,000 cells for corridor-network projects. Measured in the [capacity study](thesis/CAPACITY.md): with each room's zone declared, 60 rooms on 27,648 cells give a first design within 20 s; without zones, the search may find nothing within its budget above about 48 rooms |
 | Search budget | 1–120 s of search. Compile, model loading and export are not counted. The job watchdog allows budget + 180 s |
 | Request body | 512 KiB of strict JSON. Duplicate keys and non-finite numbers are rejected |
 | CAD upload | 64 MiB. Inspection 40 s, existing-GA review 60 s. 200k entities and 600 candidates |
-| Deck takeoff | Up to 96 traced rooms (32 after en-suite merging), 64 corridor rectangles, 400 fixed spaces, 16 access points. Grid 1, 0.5, 0.25, 0.125 or 0.0625 m. Rooms are detected within 30 m of the click |
+| Deck takeoff | Up to 192 traced rooms (64 after en-suite merging), 64 corridor rectangles, 400 fixed spaces, 16 access points. Grid 1, 0.5, 0.25, 0.125 or 0.0625 m. Rooms are detected within 30 m of the click |
 | Downloads | Only files listed in a succeeded job's manifest, hash-checked on every request, up to 32 MiB |
 
 ## Security model

@@ -148,6 +148,14 @@ class DeclaredCapacityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "invalid engine capacity"):
             parse_scenario({**base, "rooms": rooms[:1]}, max_rooms=MAX_ROOMS + 1)
 
+    def test_studio_and_takeoff_use_the_engine_capacity(self):
+        from pathlib import Path
+        from ship_layout import takeoff
+        from ship_layout.model import MAX_CELLS, MAX_ROOMS
+        self.assertEqual((takeoff.MAX_ROOMS, takeoff.MAX_CELLS), (MAX_ROOMS, MAX_CELLS))
+        types = (Path(__file__).resolve().parents[1] / "frontend" / "src" / "types.ts").read_text(encoding="utf-8")
+        self.assertIn(f"export const capacity=(p:Project)=>isNetwork(p)?{MAX_ROOMS}:20;", types)
+
     def test_cell_limit_is_enforced_exactly(self):
         from ship_layout.model import MAX_CELLS, parse_scenario
         with self.assertRaisesRegex(ValueError, "invalid engine capacity"):

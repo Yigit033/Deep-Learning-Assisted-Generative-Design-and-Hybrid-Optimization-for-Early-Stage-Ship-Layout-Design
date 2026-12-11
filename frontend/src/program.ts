@@ -1,11 +1,11 @@
 import type {Project,Point} from "./types";
-import {isNetwork,followsDeck} from "./types";
+import {isNetwork,followsDeck,capacity} from "./types";
 export type Room=Project["design"]["rooms"][number];
 export type Rule=Project["requirements"]["rooms"][string];
 export type Adjacency="none"|"required"|"forbidden";
 export type Pair=[string,string];
 export type RoomDraft={id:string;area:string;maxArea:string;fill:string;shapes:string;zone:string;side:string;contact:string;path:string};
-export const capacity=(p:Project)=>isNetwork(p)?32:20;
+export {capacity} from "./types";
 // Defaults when rooms start following the deck: up to 30% above the program
 // area, and at least 70% of a room's rectangle on free deck.
 export const AREA_SLACK=.3,MIN_FILL=.7;

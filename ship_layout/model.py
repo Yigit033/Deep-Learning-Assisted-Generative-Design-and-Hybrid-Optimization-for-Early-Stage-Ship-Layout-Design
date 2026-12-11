@@ -195,8 +195,9 @@ def distances(corridor, source):
 
 
 # Engine capacity for declared corridor-network projects (``metric_bridge``,
-# expanded). Measured, not assumed: see docs/thesis/results/capacity.
-MAX_CELLS=40000
+# expanded), set from measurements (docs/thesis/CAPACITY.md): the largest
+# measured deck has 60 rooms on 27,648 cells and peaks below 1.6 GiB.
+MAX_CELLS=28000
 MAX_ROOMS=64
 
 

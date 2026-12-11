@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.47.0 (unreleased)
+
+### Product
+- **Larger decks.** Corridor-network projects take up to 64 rooms and 28,000 grid cells, up from 32 rooms and 6,000 cells. The limits come from a capacity study (`docs/thesis/CAPACITY.md`), not assumption. With each room's zone declared, 60 rooms on 27,648 cells (0.25 m grid) give a first design within 20 s. The deck takeoff, the program editor and the validation API follow the same limits, which are defined once (`model.MAX_ROOMS`, `model.MAX_CELLS`).
+- **Faster preprocessing on large decks, with identical results.** Corridor contact is computed once per rectangle side instead of once per door. Zone membership is vectorised, and corridor distances use a cached adjacency list. The packing model keeps cell bitboards only for rooms in required or forbidden pairs, which bounds its memory. On 13,440 cells compile drops from 3.4 s to 0.9 s and candidate filtering from 10.5 s to 2.5 s. Every fast path is tested against a plain reference.
+
+### Thesis
+- `capacity-v1` (write-up in `docs/thesis/CAPACITY.md`): 64 runs from 14 to 61 rooms on 0.5 m and 0.25 m grids. With bays assigned, every run is feasible. With free assignment, the default search fails above about 48 rooms on tight programmes and on every 48+ room programme on the 0.25 m grid: deciding which bay each room goes to is the hard part at scale.
+
 ## v0.46.0 (unreleased)
 
 ### Product

@@ -30,13 +30,13 @@ import re
 from math import ceil, floor, hypot, isfinite
 
 from .engineering import HULL_RULE_VERSION
+from .model import MAX_CELLS, MAX_ROOMS  # engine capacity (expanded projects)
 from .metric_geometry import polygon
 
 SCHEMA = "deck-takeoff-v1"
 REPORT_SCHEMA = "deck-takeoff-report-v1"
 OVERLAP_M2 = 0.01    # traced shapes may touch, not overlap
-MAX_ROOMS = 32       # engine capacity (expanded projects)
-MAX_CELLS = 6000
+MAX_TRACED = 3 * MAX_ROOMS  # traced rooms before en-suite parts are merged
 MAX_SHAPES = 16
 CUT_SHAPES = 4       # of those, rectangles larger than the area slack allows, for rooms the hull cuts
 # Grid sizes whose multiples are exact in binary floating point. With a grid
@@ -157,7 +157,7 @@ def validate(takeoff):
                      "g": _ring(f["polygon"], f"fixed space {f['id']!r}")}
                     for f in _rows(takeoff["fixed"], "fixed", ("id", "name", "polygon"), 0, 400)]
     out["rooms"] = []
-    for r in _rows(takeoff["rooms"], "rooms", ("id", "name", "polygon", "printed_area_m2", "part_of"), 1, 96):
+    for r in _rows(takeoff["rooms"], "rooms", ("id", "name", "polygon", "printed_area_m2", "part_of"), 1, MAX_TRACED):
         printed = r["printed_area_m2"]
         if printed is not None:
             printed = _number(printed, "printed area", 0.01, 100000.0)

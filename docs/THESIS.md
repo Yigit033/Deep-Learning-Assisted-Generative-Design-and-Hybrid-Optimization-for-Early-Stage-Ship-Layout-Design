@@ -48,6 +48,16 @@ Full report: [DIFFICULTY_THRESHOLD.md](thesis/DIFFICULTY_THRESHOLD.md). 520 runs
 
 If licensing allows, also run the external ShipSpace-GA benchmark (Odendaal & de Winter, arXiv:2610.09585).
 
+## Engine capacity on large decks (done, 2026-12-11)
+
+Full report: [CAPACITY.md](thesis/CAPACITY.md). 64 runs of the default search from 14 to 61 rooms, on 0.5 m and 0.25 m grids (up to 27,648 cells), on witness-feasible instances.
+
+- **With bays assigned, every run succeeds.** 60 rooms on 27,648 cells give a first design within 20 s.
+- **Free assignment is the bottleneck.** Where both modes succeed, the free one takes 4–11 times longer. It fails above about 48 rooms on tight programmes, and in every 48+ room run on the 0.25 m grid.
+- **Limits are now measured.** The engine takes 64 rooms and 28,000 cells, up from 32 and 6,000. Preprocessing was made 2–4 times faster with results proven identical.
+
+The bottleneck motivates the next study: exact block decomposition of the deck, with the room-to-block assignment as the role tested for learned guidance.
+
 ## Retrodiction on a real vessel (done, 2026-12-10 and 2026-12-11)
 
 Full report: [RETRODICTION.md](thesis/RETRODICTION.md). The forward block of R/V Gunnerus 1-DECK was traced from NTNU's published GA (CC BY-NC 4.0, fetched by hash and never stored here). Its rooms were detected at their own labels by the product's takeoff, and the engine re-planned them in 36 runs.

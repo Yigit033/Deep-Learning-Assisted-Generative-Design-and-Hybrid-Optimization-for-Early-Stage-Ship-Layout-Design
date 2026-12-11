@@ -79,6 +79,7 @@ docs/            architecture, Studio guide, thesis, reproducibility, project hi
 ## Limitations
 
 - Single deck on a finite grid. Rooms are grid rectangles, optionally clipped by the hull and fixed spaces; free-form room shapes are not generated. There is no multi-deck synthesis, hull form, stability, structure, fire zoning, weight or HVAC analysis.
+- Up to 64 rooms and 28,000 grid cells per deck. With each room's zone declared, 60 rooms solve within 20 s. Without zones, tight programmes above about 48 rooms may find nothing within the budget ([capacity study](docs/thesis/CAPACITY.md)).
 - Only two optimization objectives are used: weighted access distance and bounding-box gap. Design-intelligence criteria are applied after the search.
 - No feasible result within the budget does **not** prove the problem infeasible.
 - Learned guidance is experimental. It helps randomised construction only on hard, densely packed programmes and hurts on easy ones (see [Thesis](docs/THESIS.md)), so classical search is the default.

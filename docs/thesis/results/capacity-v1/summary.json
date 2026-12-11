@@ -1,0 +1,263 @@
+{
+ "fitting_performed": false,
+ "protocol_sha256": "fa4138d480dd476837db0268768df71226623db0d71e4b3493032bbeb86b4607",
+ "real_vessel_validation": false,
+ "summary": [
+  {
+   "cells": 5760,
+   "compile_s_max": 0.4689753999991808,
+   "feasible": 4,
+   "first_s_max": 6.927108999982011,
+   "first_s_median": 5.366787599996314,
+   "grid_m": 0.25,
+   "mode": "free",
+   "peak_mib_max": 314.6,
+   "rooms": [
+    14,
+    17
+   ],
+   "root": 0,
+   "runs": 4
+  },
+  {
+   "cells": 5760,
+   "compile_s_max": 0.40490560000762343,
+   "feasible": 4,
+   "first_s_max": 0.5568848999973852,
+   "first_s_median": 0.5342309499974363,
+   "grid_m": 0.25,
+   "mode": "zoned",
+   "peak_mib_max": 143.4,
+   "rooms": [
+    14,
+    15
+   ],
+   "root": 0,
+   "runs": 4
+  },
+  {
+   "cells": 1440,
+   "compile_s_max": 0.09768840001197532,
+   "feasible": 4,
+   "first_s_max": 2.9906158999947365,
+   "first_s_median": 2.529096650003339,
+   "grid_m": 0.5,
+   "mode": "free",
+   "peak_mib_max": 194.1,
+   "rooms": [
+    14,
+    17
+   ],
+   "root": 0,
+   "runs": 4
+  },
+  {
+   "cells": 1440,
+   "compile_s_max": 0.09759069999563508,
+   "feasible": 4,
+   "first_s_max": 0.5624037999950815,
+   "first_s_median": 0.5269187499943655,
+   "grid_m": 0.5,
+   "mode": "zoned",
+   "peak_mib_max": 125.3,
+   "rooms": [
+    14,
+    15
+   ],
+   "root": 0,
+   "runs": 4
+  },
+  {
+   "cells": 13440,
+   "compile_s_max": 1.3036548999953084,
+   "feasible": 4,
+   "first_s_max": 23.62120789999608,
+   "first_s_median": 20.66174900000624,
+   "grid_m": 0.25,
+   "mode": "free",
+   "peak_mib_max": 1033.5,
+   "rooms": [
+    28,
+    35
+   ],
+   "root": 1,
+   "runs": 4
+  },
+  {
+   "cells": 13440,
+   "compile_s_max": 0.963358100008918,
+   "feasible": 4,
+   "first_s_max": 5.334149400005117,
+   "first_s_median": 5.017683600002783,
+   "grid_m": 0.25,
+   "mode": "zoned",
+   "peak_mib_max": 345.1,
+   "rooms": [
+    32,
+    35
+   ],
+   "root": 1,
+   "runs": 4
+  },
+  {
+   "cells": 3360,
+   "compile_s_max": 0.3328823000192642,
+   "feasible": 4,
+   "first_s_max": 19.404174700001022,
+   "first_s_median": 11.335915500007104,
+   "grid_m": 0.5,
+   "mode": "free",
+   "peak_mib_max": 608.3,
+   "rooms": [
+    28,
+    35
+   ],
+   "root": 1,
+   "runs": 4
+  },
+  {
+   "cells": 3360,
+   "compile_s_max": 0.26190670000505634,
+   "feasible": 4,
+   "first_s_max": 2.4914640999922995,
+   "first_s_median": 1.884022450001794,
+   "grid_m": 0.5,
+   "mode": "zoned",
+   "peak_mib_max": 189.5,
+   "rooms": [
+    32,
+    35
+   ],
+   "root": 1,
+   "runs": 4
+  },
+  {
+   "cells": 23040,
+   "compile_s_max": 2.047816000005696,
+   "feasible": 0,
+   "first_s_max": 60.0,
+   "first_s_median": 60.0,
+   "grid_m": 0.25,
+   "mode": "free",
+   "peak_mib_max": 841.6,
+   "rooms": [
+    48,
+    53
+   ],
+   "root": 2,
+   "runs": 4
+  },
+  {
+   "cells": 23040,
+   "compile_s_max": 3.4938306999974884,
+   "feasible": 4,
+   "first_s_max": 12.06396160001168,
+   "first_s_median": 11.348758150008507,
+   "grid_m": 0.25,
+   "mode": "zoned",
+   "peak_mib_max": 566.2,
+   "rooms": [
+    43,
+    49
+   ],
+   "root": 2,
+   "runs": 4
+  },
+  {
+   "cells": 5760,
+   "compile_s_max": 0.548893200000748,
+   "feasible": 3,
+   "first_s_max": 60.0,
+   "first_s_median": 21.620879900001455,
+   "grid_m": 0.5,
+   "mode": "free",
+   "peak_mib_max": 1211.0,
+   "rooms": [
+    48,
+    53
+   ],
+   "root": 2,
+   "runs": 4
+  },
+  {
+   "cells": 5760,
+   "compile_s_max": 0.5814994999964256,
+   "feasible": 4,
+   "first_s_max": 4.993012399994768,
+   "first_s_median": 4.481852200013236,
+   "grid_m": 0.5,
+   "mode": "zoned",
+   "peak_mib_max": 252.2,
+   "rooms": [
+    43,
+    49
+   ],
+   "root": 2,
+   "runs": 4
+  },
+  {
+   "cells": 27648,
+   "compile_s_max": 2.45282259999658,
+   "feasible": 0,
+   "first_s_max": 60.0,
+   "first_s_median": 60.0,
+   "grid_m": 0.25,
+   "mode": "free",
+   "peak_mib_max": 651.7,
+   "rooms": [
+    53,
+    61
+   ],
+   "root": 3,
+   "runs": 4
+  },
+  {
+   "cells": 27648,
+   "compile_s_max": 2.928122999990592,
+   "feasible": 4,
+   "first_s_max": 19.44117219999316,
+   "first_s_median": 17.66548850000254,
+   "grid_m": 0.25,
+   "mode": "zoned",
+   "peak_mib_max": 870.2,
+   "rooms": [
+    55,
+    60
+   ],
+   "root": 3,
+   "runs": 4
+  },
+  {
+   "cells": 6912,
+   "compile_s_max": 1.0476005999953486,
+   "feasible": 2,
+   "first_s_max": 60.0,
+   "first_s_median": 40.200842549995286,
+   "grid_m": 0.5,
+   "mode": "free",
+   "peak_mib_max": 1585.2,
+   "rooms": [
+    53,
+    61
+   ],
+   "root": 3,
+   "runs": 4
+  },
+  {
+   "cells": 6912,
+   "compile_s_max": 0.7955859000212513,
+   "feasible": 4,
+   "first_s_max": 6.019923999992898,
+   "first_s_median": 5.375158349997946,
+   "grid_m": 0.5,
+   "mode": "zoned",
+   "peak_mib_max": 314.0,
+   "rooms": [
+    55,
+    60
+   ],
+   "root": 3,
+   "runs": 4
+  }
+ ]
+}
