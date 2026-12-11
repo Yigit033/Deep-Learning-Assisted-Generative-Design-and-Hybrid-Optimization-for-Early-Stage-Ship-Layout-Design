@@ -4,7 +4,7 @@ Real CAD admission is deliberately not implemented. Grid feasibility is not
 engineering certification; decoded rectangles receive an independent polygon audit.
 """
 from math import ceil,floor,fsum,isfinite
-from .model import parse_scenario,Placement
+from .model import MAX_CELLS,MAX_ROOMS,parse_scenario,Placement
 from .metric_geometry import polygon
 from .validator import objectives
 
@@ -54,7 +54,7 @@ def compile_design(raw,*,expanded=False,hull=False):
     if raw["source_kind"] not in ("synthetic_design_demo","declared_concept_design") or raw["units"]!="m":
         raise ValueError("only explicit synthetic or user-declared metric concept inputs are admitted")
     if expanded and raw["source_kind"]!="declared_concept_design":raise ValueError("expanded capacity requires declared project")
-    max_cells,max_rooms=(6000,32) if expanded else (2500,20)
+    max_cells,max_rooms=(MAX_CELLS,MAX_ROOMS) if expanded else (2500,20)
     delta=raw["delta_m"]
     if type(delta) not in (int,float) or not isfinite(delta) or delta<=0:
         raise ValueError("invalid grid resolution")

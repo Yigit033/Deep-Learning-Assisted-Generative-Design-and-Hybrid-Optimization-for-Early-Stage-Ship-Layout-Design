@@ -145,22 +145,63 @@ class Placement:
                          for y in range(self.y,self.y+self.h))
 
 
+_GRAPHS = {}
+
+
+def _corridor_graph(corridor):
+    """Cells, index and 4-neighbour adjacency of a corridor; a few are cached."""
+    g = _GRAPHS.get(corridor)
+    if g is None:
+        cells = list(corridor)
+        index = {c: i for i, c in enumerate(cells)}
+        adj = [[index[n] for n in neighbors(c) if n in index] for c in cells]
+        g = (cells, index, adj)
+        if len(_GRAPHS) >= 8:
+            _GRAPHS.pop(next(iter(_GRAPHS)))
+        _GRAPHS[corridor] = g
+    return g
+
+
 def distances(corridor, source):
-    """Unweighted 4-neighbor path distances; no diagonal shortcuts."""
-    from collections import deque
-    dist = {source: 0}
-    queue = deque([source])
-    while queue:
-        c = queue.popleft()
-        for n in neighbors(c):
-            if n in corridor and n not in dist:
-                dist[n] = dist[c]+1
-                queue.append(n)
-    return dist
+    """Unweighted 4-neighbor path distances; no diagonal shortcuts.
+
+    Breadth-first from ``source``; the result (values and insertion order)
+    is that of a plain BFS over ``neighbors``. A source outside the corridor
+    reaches only corridor cells next to it, as before.
+    """
+    if not isinstance(corridor, frozenset) or source not in corridor:
+        from collections import deque
+        dist = {source: 0}
+        queue = deque([source])
+        while queue:
+            c = queue.popleft()
+            for n in neighbors(c):
+                if n in corridor and n not in dist:
+                    dist[n] = dist[c]+1
+                    queue.append(n)
+        return dist
+    cells, index, adj = _corridor_graph(corridor)
+    start = index[source]
+    depth = [-1]*len(cells)
+    depth[start] = 0
+    order = [start]
+    for i in order:  # the list grows while it is read: a FIFO queue
+        d = depth[i]+1
+        for j in adj[i]:
+            if depth[j] < 0:
+                depth[j] = d
+                order.append(j)
+    return {cells[i]: depth[i] for i in order}
+
+
+# Engine capacity for declared corridor-network projects (``metric_bridge``,
+# expanded). Measured, not assumed: see docs/thesis/results/capacity.
+MAX_CELLS=40000
+MAX_ROOMS=64
 
 
 def parse_scenario(d,*,max_cells=2500,max_rooms=20):
-    if type(max_cells) is not int or not 1<=max_cells<=6000 or type(max_rooms) is not int or not 1<=max_rooms<=32:
+    if type(max_cells) is not int or not 1<=max_cells<=MAX_CELLS or type(max_rooms) is not int or not 1<=max_rooms<=MAX_ROOMS:
         raise ValueError('invalid engine capacity')
     keys(d, ("id","width","height","delta_m","corridor","blocked","exits","rooms",
              "relations","required","forbidden"))

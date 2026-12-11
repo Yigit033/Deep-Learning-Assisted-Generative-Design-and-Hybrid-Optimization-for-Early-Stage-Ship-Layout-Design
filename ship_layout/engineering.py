@@ -56,6 +56,31 @@ def contact_run(s,p):
     while hi+1<len(seq) and ok(hi+1):hi+=1
     return (hi-lo+1)*s.delta_m
 
+def contact_runs(s,x,y,w,h):
+    """``contact_run`` for every door of one rectangle, as ``{door: metres}``.
+
+    Scans each side once instead of once per door; doors without contact are
+    absent. Large decks enumerate millions of (rectangle, door) pairs, and a
+    rectangle's doors are enumerated consecutively, so callers cache the last
+    rectangle's runs.
+    """
+    hull,corridor,d=s.hull,s.corridor,s.delta_m
+    out={}
+    def scan(pairs):
+        run=[]
+        for out_c,room in pairs:
+            if out_c in corridor and (hull is None or hull.side(out_c,room)>=1-EPS):
+                run.append(out_c)
+                continue
+            for c in run:out[c]=len(run)*d
+            run=[]
+        for c in run:out[c]=len(run)*d
+    scan([((i,y-1),(i,y)) for i in range(x,x+w)])
+    scan([((i,y+h),(i,y+h-1)) for i in range(x,x+w)])
+    scan([((x-1,j),(x,j)) for j in range(y,y+h)])
+    scan([((x+w,j),(x+w-1,j)) for j in range(y,y+h)])
+    return out
+
 @dataclass
 class EngineeringConstraints:
     scenario:object
@@ -73,9 +98,41 @@ class EngineeringConstraints:
         d=self.scenario.delta_m
         return (min(p.w,p.h)*d+EPS>=r["min_side_m"]
                 and self.nearest[p.access]*d<=r["max_corridor_path_m"]+EPS
-                and contact_run(self.scenario,p)+EPS>=r["min_contact_m"]
-                and (r["zone"] is None or p.cells()<=self.zone_cells[r["zone"]])
-                and ("min_fill" not in r or self.fills(p,r["min_fill"])))
+                and self.contact(p)+EPS>=r["min_contact_m"]
+                and self._rectangle_ok(p,r))
+
+    def contact(self,p):
+        """``contact_run(scenario, p)``, computed once per rectangle."""
+        key=(p.x,p.y,p.w,p.h)
+        cached=self.__dict__.get("_runs")
+        if cached is None or cached[0]!=key:
+            cached=self.__dict__["_runs"]=(key,contact_runs(self.scenario,*key))
+        return cached[1].get(p.access,0.)
+
+    def _rectangle_ok(self,p,r):
+        """Zone and fill, which depend on the room and rectangle, not the door."""
+        key=(p.room_id,p.x,p.y,p.w,p.h)
+        cached=self.__dict__.get("_rect")
+        if cached is not None and cached[0]==key:return cached[1]
+        ok=((r["zone"] is None or self._in_zone(p,r["zone"]))
+            and ("min_fill" not in r or self.fills(p,r["min_fill"])))
+        self.__dict__["_rect"]=(key,ok)
+        return ok
+
+    def _in_zone(self,p,zone):
+        """``p.cells() <= zone_cells[zone]``, row by row on bit rows."""
+        rows=self.__dict__.setdefault("_zone_rows",{}).get(zone)
+        if rows is None:
+            rows=[0]*self.scenario.height
+            for x,y in self.zone_cells[zone]:rows[y]|=1<<x
+            self.__dict__["_zone_rows"][zone]=rows
+        if p.x<0 or p.y<0 or p.y+p.h>len(rows):return False
+        want=((1<<p.w)-1)<<p.x
+        return all(rows[y]&want==want for y in range(p.y,p.y+p.h))
+
+    def __getstate__(self):
+        # Caches are rebuilt on demand; do not ship them to worker processes.
+        return {k:v for k,v in self.__dict__.items() if not k.startswith("_")}
 
     def fills(self,p,minimum):
         """Enough of the bounding rectangle is free deck (uncut rooms always are)."""
@@ -141,6 +198,28 @@ class EngineeringConstraints:
             out["adjacency"]=walls
         return out
 
+def _cell_pieces(raw,s,mapping,hull):
+    """Every grid cell's deck piece, for zone membership: ``(cells, geometries, empty)``.
+
+    A cell's piece is its square; with rooms that follow the hull, a cut cell's
+    piece is its free part, and a cell with no free part belongs to every zone.
+    Squares are built with the same float expressions as ``rectangle``.
+    """
+    import numpy as np,shapely
+    ox,oy=mapping["origin_m"];d=s.delta_m
+    cells=[(x,y) for x in range(s.width) for y in range(s.height)]
+    xs=np.array([c[0] for c in cells],dtype=np.int64);ys=np.array([c[1] for c in cells],dtype=np.int64)
+    x0=ox+xs*d;y0=oy+ys*d
+    geoms=shapely.box(x0,y0,x0+d,y0+d)
+    empty=np.zeros(len(cells),dtype=bool)
+    if hull:
+        free=free_deck(raw)
+        for i,c in enumerate(cells):
+            if s.hull.cell(c)<1:
+                geoms[i]=areal(geoms[i].intersection(free))
+                empty[i]=geoms[i].is_empty
+    return cells,geoms,empty
+
 def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False,hull=False):
     """Compile a frozen declared program. Only synthetic metric inputs accepted.
 
@@ -171,18 +250,10 @@ def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False,hull=Fa
         from .circulation_network import validate_segments
         network=validate_segments(raw,corridor_segments,min_width,mapping["origin_m"])
     boundary=polygon(raw["boundary"])
-    zones={};zone_cells={}; ox,oy=mapping["origin_m"];d=s.delta_m
-    if hull:
-        # A cut cell belongs to a zone when its free part does.
-        free=free_deck(raw)
-        def piece(x,y):
-            g=rectangle(ox+x*d,oy+y*d,d,d)
-            return g if s.hull.cell((x,y))>=1 else areal(g.intersection(free))
-    else:
-        def piece(x,y):
-            return rectangle(ox+x*d,oy+y*d,d,d)
+    zones={};zone_cells={}
     if not isinstance(spec["zones"],dict) or not isinstance(spec["rooms"],dict):
         raise ValueError("invalid zone or room rules")
+    pieces=None
     for name,data in spec["zones"].items():
         if not isinstance(name,str) or not name.strip():
             raise ValueError("invalid zone name")
@@ -191,9 +262,13 @@ def compile_engineering(raw,spec,*,corridor_segments=None,expanded=False,hull=Fa
         if not (boundary.buffer(1e-9) if hull else boundary).covers(g):
             raise ValueError("functional zone outside deck")
         zones[name]=g
+        if pieces is None:pieces=_cell_pieces(raw,s,mapping,hull)
+        cells,geoms,empty=pieces
+        import shapely
         cover=g.buffer(1e-9) if hull else g
-        zone_cells[name]=frozenset((x,y) for x in range(s.width) for y in range(s.height)
-                                    if (q:=piece(x,y)).is_empty or cover.covers(q))
+        shapely.prepare(cover)
+        inside=empty|shapely.covers(cover,geoms)
+        zone_cells[name]=frozenset(c for c,ok in zip(cells,inside.tolist()) if ok)
     if set(spec["rooms"])!={r.id for r in s.rooms}:
         raise ValueError("every room requires exactly one engineering rule")
     for r in spec["rooms"].values():

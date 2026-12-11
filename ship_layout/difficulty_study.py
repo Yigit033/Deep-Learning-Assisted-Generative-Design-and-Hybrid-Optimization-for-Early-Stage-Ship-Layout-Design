@@ -70,6 +70,12 @@ def _partition(total, rng):
 
 def instance(root, fill, mode, salt):
     """Return (project, meta). Raises if the constructive witness is not valid."""
+    project, meta, _ = instance_with_witness(root, fill, mode, salt)
+    return project, meta
+
+
+def instance_with_witness(root, fill, mode, salt):
+    """Return (project, meta, witness); the witness is never given to a solver."""
     if mode not in MODES or not 0 < fill <= 1:
         raise ValueError("invalid difficulty level")
     from shapely.ops import unary_union
@@ -136,7 +142,7 @@ def instance(root, fill, mode, salt):
                      "occupancy": area / c.mapping["available_continuous_area_m2"],
                      "grid_cells": c.scenario.width * c.scenario.height,
                      "project_sha256": canonical_hash(project),
-                     "witness_objectives": list(objectives(c.scenario, witness))}
+                     "witness_objectives": list(objectives(c.scenario, witness))}, witness
 
 
 _MODELS = None

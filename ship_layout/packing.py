@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from time import perf_counter
 
 from .advanced import compatible
-from .engineering import EPS, contact_run
+from .engineering import EPS
 from .search import _domain
 from .model import Placement, distances
 from .validator import objectives, violations
@@ -70,7 +70,11 @@ class Packer:
         # Every reported layout is still fully validated in ``run``.
         rects = self.rects = {}
         d_m = s.delta_m
+        # Cell bitboards are only needed for required and forbidden pairs.
+        # On large decks they would dominate memory, so other rooms keep None.
+        paired = {rid for pair in s.required | s.forbidden for rid in pair}
         for r in s.rooms:
+            keep = r.id in paired
             rule = c.spec["rooms"][r.id]
             max_path = rule["max_corridor_path_m"] + EPS
             min_contact = rule["min_contact_m"] - EPS
@@ -79,7 +83,7 @@ class Packer:
                 if perf_counter() >= deadline:
                     self._stop("TIME_LIMIT", t0)
                     return
-                if c.nearest[p.access] * d_m > max_path or contact_run(s, p) < min_contact:
+                if c.nearest[p.access] * d_m > max_path or c.contact(p) < min_contact:
                     continue
                 key = (p.x, p.y, p.w, p.h)
                 ok = verdict.get(key)
@@ -89,7 +93,7 @@ class Packer:
                     continue
                 entry = by_rect.get(key)
                 if entry is None:
-                    by_rect[key] = [p, mask, border, [p.access]]
+                    by_rect[key] = [p, mask, border, [p.access]] if keep else [p, None, None, [p.access]]
                 else:
                     entry[3].append(p.access)
             if not by_rect:
