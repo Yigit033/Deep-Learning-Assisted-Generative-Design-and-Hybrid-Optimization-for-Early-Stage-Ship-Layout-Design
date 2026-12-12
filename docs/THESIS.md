@@ -76,6 +76,14 @@ Full report: [RETRODICTION.md](thesis/RETRODICTION.md). The forward block of R/V
 - **Rooms that follow the hull close the gap (retrodiction-v2).** The engine now clips grid rectangles by the hull and fixed spaces. Whole rectangles (minimum fill 1.0) again need tolerance 0.25, and the closest design again reaches IoU 0.748. With minimum fill 0.55, which admits the 1-person cabin's built shape (65% fill), rooms keeping 95% of their traced area are feasible. In all six runs the engine re-finds the built arrangement at mean IoU 0.939, with every room at 0.91 or more and both adjacencies kept. The first design arrives in about 0.1 s. Exact programs (tolerance 0) remain proven infeasible.
 - **A real deck found a real bug.** The exact packing phase mishandled doors facing corridor runs of different length. It is fixed and pinned by a test, and the difficulty-threshold results are unaffected.
 
+## Real-deck corpus pilot (started, 2026-12-12)
+
+Full report: [DECK_CORPUS.md](thesis/DECK_CORPUS.md). The next learned role is a critic that ranks validator-approved alternatives by their resemblance to real arrangements, trained on real decks rather than solver output. No public dataset has room-level ship decks. The corpus is therefore traced in the product's takeoff from US Government general-arrangement booklets.
+
+- **Sources.** 16 sheets are pinned by SHA-256 and fetched at run time. Ten are by federal authors (USCG Naval Engineering, Military Sealift Command; no copyright under 17 U.S.C. 105). Six are NOAA sheets, kept to the thesis until their author is established.
+- **Tooling.** The takeoff now reads scanned sheets. It offers click proposals, wall-snapped boxes and traced outlines, and it records the tracing time. All 16 sheets review in 2.5–6.2 s.
+- **Open.** Human minutes per deck decide the corpus size. At about 300 decks the critic is trained; below about 100 the learned role falls back to preference learning.
+
 ## Open items
 
 - **Real vessels.** One real deck block (Gunnerus, above) has been re-planned as a retrodiction. It is a single case of four rooms, traced by one reader. Broader real-vessel evidence needs more decks, ideally ones with corridor-served cabins, a second reader for the takeoff, and the ShipSpace-GA benchmark if licensing allows.

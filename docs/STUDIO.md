@@ -50,7 +50,7 @@ Without the launcher, use `python -m ship_layout.studio_service --workspace resu
 
 Validation in the browser is advisory. The Python engine re-validates every submission, and every returned layout passes an independent audit before it is published.
 
-**Existing GA review.** Open a DXF (or a DWG, with `-OdaExe`) of up to 64 MiB. Studio parses it in an isolated subprocess and shows the linework with layer and elevation filters, candidate faces, text evidence and measurement. You can annotate rooms, protect source lines, record conditional numeric rules and draft bounded two- or three-room partition shifts, each with an export overlay. Everything here is a review aid. None of it is an engineering approval, and none of it feeds the concept solver.
+**Existing GA review.** Open a DXF (or a DWG, with `-OdaExe`) of up to 64 MiB, or a scanned sheet (PNG, JPEG or TIFF). Studio parses it in an isolated subprocess and shows the linework with layer and elevation filters, candidate faces, text evidence and measurement. You can annotate rooms, protect source lines, record conditional numeric rules and draft bounded two- or three-room partition shifts, each with an export overlay. Everything here is a review aid. None of it is an engineering approval, and none of it feeds the concept solver.
 
 **Deck takeoff: existing GA → new concept project.** The takeoff strip under the drawing turns one traced deck into a concept project the solver can re-plan.
 
@@ -62,6 +62,13 @@ Validation in the browser is advisory. The Python engine re-validates every subm
 6. Read the approximation report: traced against printed areas, traced vertices that lie on source vertices, area lost to grid cells cut by curved or skewed lines, and how much of the usable grid the program fills. Then **Open in concept editor**. The project opens with a provenance banner, and you validate and generate as usual.
 
 Rooms follow the deck: each is a grid rectangle clipped by the hull and fixed spaces, and its area is what remains. Corridor snapping and grid-aligned partitions still cost some area, so start with a tolerance of about 0.05. The report shows each room's as-built fill, the share of its bounding rectangle that it fills. A room whose as-built fill is below the minimum fill must become more rectangular, and it may then need a larger tolerance. On the Gunnerus retrodiction, lowering the minimum fill from 0.7 to 0.55 cut the tolerance needed from 0.20 to 0.05. If the rooms do not fit, the error names the smallest tolerance that would. **Download takeoff** saves the tracing and its report for review, and **Restore takeoff** reloads it on the same drawing (the SHA-256 must match). The result is a concept study of the traced deck. It is not an approved arrangement: walls, doors, fire, escape, stability and class rules are not evaluated.
+
+Scanned sheets work the same way. Studio shows the scan under the tracing, in working pixels, and nothing on it is recognised automatically. Pick the printed **Drawing scale** (1:48 is 1/4" = 1'-0"); it needs the scan's dpi, otherwise type metres per pixel. Furniture drawn against a wall can stop a click proposal short, so the takeoff adds two tools:
+
+- **Room box:** drag roughly over a room; each side snaps to the inner face of the nearest well-supported wall within 0.3 m and the card gives the wall support of the weakest side.
+- **Room trace** and **Outline trace:** click the corners; close on the first corner, double-click or press Enter. Backspace removes the last corner, Escape clears.
+
+Every room, however drawn, is named and accepted in its card (Enter accepts). **Download takeoff** also records how long the tracing took (active time, pauses over two minutes left out) and how many rooms came from each tool, for the corpus pilot ([DECK_CORPUS.md](thesis/DECK_CORPUS.md)).
 
 ## AI models (optional, experimental)
 
@@ -106,6 +113,7 @@ results/studio/
 | Search budget | 1–120 s of search. Compile, model loading and export are not counted. The job watchdog allows budget + 180 s |
 | Request body | 512 KiB of strict JSON. Duplicate keys and non-finite numbers are rejected |
 | CAD upload | 64 MiB. Inspection 40 s, existing-GA review 60 s. 200k entities and 600 candidates |
+| Scanned sheet | PNG, JPEG or TIFF, 64 MiB and 400 M pixels. Reviewed at up to 8,192 px on the longest side; review 120 s |
 | Deck takeoff | Up to 192 traced rooms (64 after en-suite merging), 64 corridor rectangles, 400 fixed spaces, 16 access points. Grid 1, 0.5, 0.25, 0.125 or 0.0625 m. Rooms are detected within 30 m of the click |
 | Downloads | Only files listed in a succeeded job's manifest, hash-checked on every request, up to 32 MiB |
 

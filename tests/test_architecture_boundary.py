@@ -26,7 +26,7 @@ PRODUCT_ALLOWLIST = frozenset({
     # core contract, independent validation and search
     "model", "validator", "search", "metrics", "suite",
     # classical optimisation and engineering constraints
-    "advanced", "packing", "decompose", "takeoff", "neighborhood", "engineering", "metric_geometry", "metric_bridge",
+    "advanced", "packing", "decompose", "takeoff", "raster_review", "neighborhood", "engineering", "metric_geometry", "metric_bridge",
     "circulation_network", "adaptive_policy", "hybrid",
     # optional learned guidance at inference time (no training code)
     "tabular_features", "engineering_features", "learning_data", "expert",

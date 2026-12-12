@@ -21,7 +21,7 @@ export const cancel=(id:string)=>call<Job>("jobs/"+id+"/cancel",{});
 export async function inspectCad<T>(file:File):Promise<T>{const r=await fetch("/api/v1/cad/inspect",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Studio-Token":token},body:file,signal:AbortSignal.timeout(90000)});const v=await r.json();if(!r.ok)throw Error(v.error?.message||"CAD inspection failed");return v as T}
 
 export const cadCapabilities=()=>call<{dwg_configured:boolean;max_bytes:number;review_only:boolean}>("cad/capabilities");
-export async function reviewGap<T>(file:File,format:"dwg"|"dxf"):Promise<T>{
+export async function reviewGap<T>(file:File,format:"dwg"|"dxf"|"png"|"jpeg"|"tiff"):Promise<T>{
   const r=await fetch("/api/v1/cad/gap-review",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Studio-Token":token,"X-Studio-CAD-Format":format},body:file,signal:AbortSignal.timeout(240000)});
   const v=await r.json();if(!r.ok)throw Error(v.error?.message||"GAP inspection failed");return v as T;
 }
@@ -36,3 +36,6 @@ export const multiPartitionDraft=<T>(body:unknown)=>call<T>("cad/multi-partition
 export const takeoffPropose=<T>(body:unknown)=>call<T>("cad/takeoff/propose",body);
 
 export const takeoffProject=<T>(body:unknown)=>call<T>("cad/takeoff/project",body);
+
+// Scans only: a dragged room rectangle moved onto the nearest wall faces.
+export const takeoffSnap=<T>(body:unknown)=>call<T>("cad/takeoff/snap",body);

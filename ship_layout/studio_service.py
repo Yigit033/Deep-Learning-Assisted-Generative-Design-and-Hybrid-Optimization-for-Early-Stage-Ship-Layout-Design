@@ -328,12 +328,14 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError,UnicodeError,RecursionError):_fail(400,"INVALID_JSON","Malformed or nonfinite JSON.")
 
     def takeoff(self,action,payload):
-        """Room proposal from a click, or takeoff-to-project, against the server's own review.
+        """Room proposal from a click, wall snapping of a dragged room, or takeoff-to-project.
 
         Geometry is never taken from the browser's copy of the drawing: the
-        proposal reads the reviewed linework held here, and a takeoff must
-        name the review it was traced on and carry that drawing's hash.
+        proposal reads the reviewed linework (or, for a scan, the ink) held
+        here, and a takeoff must name the review it was traced on and carry
+        that drawing's hash.
         """
+        from . import raster_review
         from .takeoff import build_project,propose_room
         from shapely.errors import GEOSException
         s=self.server.studio;scan=s.gap_snapshot
@@ -346,9 +348,18 @@ class Handler(BaseHTTPRequestHandler):
             if action=="propose":
                 if set(payload)!={"review_id","seed","meters_per_unit","layers","door_m"}:
                     _fail(400,"INVALID_REQUEST","Expected review_id, seed, meters_per_unit, layers and door_m.")
-                p=propose_room(scan,payload["seed"],meters_per_unit=payload["meters_per_unit"],
-                               layers=payload["layers"],door_m=payload["door_m"])
+                if "raster" in scan:
+                    p=raster_review.propose_room(scan["raster"],payload["seed"],meters_per_unit=payload["meters_per_unit"],
+                                                 door_m=payload["door_m"])
+                else:
+                    p=propose_room(scan,payload["seed"],meters_per_unit=payload["meters_per_unit"],
+                                   layers=payload["layers"],door_m=payload["door_m"])
                 return {"proposal":p}
+            if action=="snap":
+                if set(payload)!={"review_id","rect","meters_per_unit"}:
+                    _fail(400,"INVALID_REQUEST","Expected review_id, rect and meters_per_unit.")
+                if "raster" not in scan:_fail(409,"SNAP_UNSUPPORTED","Wall snapping applies to scanned drawings.")
+                return {"snap":raster_review.snap_rect(scan["raster"],payload["rect"],meters_per_unit=payload["meters_per_unit"])}
             if set(payload)!={"review_id","takeoff"}:_fail(400,"INVALID_REQUEST","Expected review_id and takeoff.")
             return build_project(payload["takeoff"],review=scan)
         except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:
@@ -362,7 +373,11 @@ class Handler(BaseHTTPRequestHandler):
             value=self._inspect_cad(review)
             if review:
                 value["review_id"]=secrets.token_hex(16)
-                self.server.studio.gap_snapshot={k:value[k] for k in ("review_id","faces","lines","labels","sha256","original_sha256")}
+                snap={k:value[k] for k in ("review_id","faces","lines","labels","sha256","original_sha256")}
+                if "mask" in value:  # a scan: proposals read the ink held here, never the browser's preview
+                    from .raster_review import unpack
+                    snap["raster"]={"ink":unpack(value.pop("mask"))}
+                self.server.studio.gap_snapshot=snap
         finally:gate.release()
         # Release the CAD slot before publishing a successful response, so a
         # sequential client can immediately begin another inspection.
@@ -376,7 +391,8 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:_fail(400,"INVALID_LENGTH","Invalid Content-Length.")
         if not 0<n<=MAX_BYTES:_fail(413,"CAD_LIMIT","CAD limit is 64 MiB.")
         kind=self.headers.get("X-Studio-CAD-Format","dxf")
-        if kind not in ("dxf","dwg") or (kind=="dwg" and not review):_fail(415,"CAD_FORMAT","Use GAP review for DWG; concept import accepts DXF.")
+        raster=kind in ("png","jpeg","tiff")
+        if kind not in ("dxf","dwg","png","jpeg","tiff") or (kind!="dxf" and not review):_fail(415,"CAD_FORMAT","Use GAP review for DWG and scans; concept import accepts DXF.")
         if kind=="dwg" and self.server.studio.oda_exe is None:_fail(409,"ODA_REQUIRED","Configure an installed ODA File Converter at Studio startup, or export a DXF copy in your CAD application.")
         with TemporaryDirectory() as tmp:
             src=Path(tmp)/("source."+kind);out=Path(tmp)/"inspection.json"
@@ -389,6 +405,10 @@ class Handler(BaseHTTPRequestHandler):
                     f.write(data);left-=len(data)
             original_digest=hashlib.sha256(src.read_bytes()).hexdigest()
             dxf=src
+            if raster:
+                from .raster_review import sniff
+                with src.open("rb") as f:
+                    if sniff(f.read(8))!=kind:_fail(422,"CAD_INVALID","The file is not the declared image format.")
             if kind=="dwg":
                 from .cad_convert import convert_once
                 with src.open("rb") as f:magic=f.read(6)
@@ -401,9 +421,9 @@ class Handler(BaseHTTPRequestHandler):
                 except (OSError,ValueError,subprocess.CalledProcessError) as exc:
                     self.server.studio.log.warning("DWG conversion failed: %r; stderr tail:\n%s",exc,_tail(getattr(exc,"stderr",None)))
                     _fail(422,"DWG_CONVERSION","Local DWG conversion failed. Check the installed converter and drawing.")
-            module="ship_layout.gap_review" if review else "ship_layout.cad_import"
+            module="ship_layout.raster_review" if raster else "ship_layout.gap_review" if review else "ship_layout.cad_import"
             log=self.server.studio.log
-            try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+            try:r=subprocess.run([sys.executable,"-m",module,str(dxf),str(out)],timeout=120 if raster else 60 if review else 40,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
             except subprocess.TimeoutExpired:
                 log.warning("CAD inspection timed out: worker=%s bytes=%d",module,n)
                 _fail(422,"CAD_TIMEOUT","CAD inspection timed out; isolate one deck.")
@@ -412,7 +432,7 @@ class Handler(BaseHTTPRequestHandler):
             limit=32*1024*1024 if review else 8*1024*1024
             if not out.is_file() or out.stat().st_size>limit:_fail(422,"CAD_INVALID","CAD inspection failed.")
             v=strict_json(out.read_bytes())
-            if r.returncode!=0:_fail(422,"CAD_INVALID",v.get("error","DXF inspection failed."))
+            if r.returncode!=0:_fail(422,"CAD_INVALID",v.get("error","Inspection failed."))
             if review:
                 if v.get("sha256")!=hashlib.sha256(dxf.read_bytes()).hexdigest():_fail(422,"CAD_INVALID","Inspection source digest mismatch.")
                 v.update(original_sha256=original_digest,original_format=kind,conversion_used=kind=="dwg")
@@ -453,7 +473,7 @@ class Handler(BaseHTTPRequestHandler):
                     except (ValueError,TypeError,KeyError,OverflowError,GEOSException) as e:_fail(422,"REVISION_INPUT_INVALID",str(e)[:350])
                 finally:s.cad_gate.release()
                 return self.json(200,v)
-            if post and path in ("/api/v1/cad/takeoff/propose","/api/v1/cad/takeoff/project"):
+            if post and path in ("/api/v1/cad/takeoff/propose","/api/v1/cad/takeoff/snap","/api/v1/cad/takeoff/project"):
                 return self.json(200,self.takeoff(path.rsplit("/",1)[1],self.body()))
             if post and path=="/api/v1/cad/conditional-rules":
                 from .gap_rules import evaluate

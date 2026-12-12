@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.48.0 (unreleased)
+
+### Product
+- **Scanned drawings in the deck takeoff.** The existing-GA review accepts PNG, JPEG and TIFF sheets up to 64 MiB and 400 M pixels, as well as DXF and DWG. A sheet's magic bytes must match its declared format. The scan is reviewed in the isolated worker and shown under the tracing in working pixels. Nothing on it is recognised automatically. A *Drawing scale* list (1:20 to 1:200) sets metres per pixel from the scan's dpi.
+- **Rooms on scans.** Clicking inside a room proposes its outline from the structural walls; free-standing furniture and text are ignored, and dashed joiner bulkheads bound the room. Two new tools handle rooms whose walls carry furniture: *Room box*, whose sides snap to the inner wall faces within 0.3 m (new endpoint `POST /api/v1/cad/takeoff/snap`, scans only), and *Room trace*, which takes an outline clicked corner by corner. The deck outline can be traced the same way. Every room, however drawn, is named and accepted in its proposal card. The scan path builds the same `concept-project-v3` as a DXF.
+- **Tracing record.** **Download takeoff** adds a `takeoff-tracing-v1` block: active tracing time, accepted rooms per tool and discarded proposals.
+- The scale field no longer shows floating-point noise (0.019999… for 0.02).
+- New runtime dependencies for scans: Pillow and SciPy (`requirements-real-data.txt`, pinned in `constraints.txt`).
+
+### Thesis
+- **Real-deck corpus pilot** (`docs/thesis/DECK_CORPUS.md`, `ship_layout/deck_corpus.py`). Sixteen general-arrangement sheets from US Government booklets on archive.org are pinned by SHA-256 and sorted by the author named on each title block: ten by federal authors and six NOAA sheets kept to the thesis. A summary command turns saved takeoffs into minutes per deck and the hours needed for 100–300 decks. Tracing time is not yet measured.
+
 ## v0.47.0 (unreleased)
 
 ### Product

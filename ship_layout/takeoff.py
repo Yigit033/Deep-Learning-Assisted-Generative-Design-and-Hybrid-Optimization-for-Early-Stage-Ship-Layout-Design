@@ -758,7 +758,7 @@ def build_project(takeoff, review=None):
         warnings.append("no printed room areas to cross-check the declared scale")
 
     vertex_check = None
-    if review is not None:
+    if review is not None and "raster" not in review:  # a scan has no source vertices
         import numpy as np
         pts = np.array([p for line in review["lines"] for p in line["xy"]], dtype=float)
         traced_pts = [p for r in t["rooms"] for p in r["g"].exterior.coords[:-1]] + \

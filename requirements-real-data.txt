@@ -1,3 +1,8 @@
 # Direct pins. Install with -c constraints.txt for the full tested lock.
 ezdxf==1.4.2
 shapely==2.1.2
+# Scanned drawings (raster review)
+pillow==12.3.0 ; python_version < "3.11"
+pillow==13.0.0 ; python_version >= "3.11"
+scipy==1.15.3 ; python_version < "3.11"
+scipy==1.17.1 ; python_version >= "3.11"
